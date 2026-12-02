@@ -1,6 +1,6 @@
 # Cinelogic
 
-> Cinelogic is an AI-assisted filmmaking and creative studio. It produces work from concept and script through direction, production, editing, sound and final delivery.
+> Cinelogic (سينيلوجيك) is an AI-assisted video production and creative studio based in Damascus, Syria, founded by Joudx Deeb. It produces commercials, product and corporate films, from concept and script through direction, production, editing, sound and final delivery.
 
 ## Main pages
 - [Arabic home](https://cinelogic.net/)
