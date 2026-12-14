@@ -1,0 +1,15 @@
+.watch-main { padding-block: 22px 32px; }
+.watch-heading { margin-bottom: 18px; }
+.watch-heading h1 { font-size: clamp(1.5rem, 3.4vw, 2.25rem); margin: 4px 0 0; line-height: 1.4; }
+.watch-player { margin: 0 auto; width: 100%; }
+.watch-player video, .watch-player iframe { display: block; width: 100%; height: auto; aspect-ratio: var(--video-ratio, 16/9); background: #050505; object-fit: contain; border: 1px solid var(--line); border-radius: 12px; }
+.watch-player-portrait { width: min(100%, 420px); }
+.watch-player figcaption { font-size: .875rem; margin-block: 8px 18px; }
+.watch-description { max-width: 800px; margin-inline: auto; color: var(--muted); }
+.watch-description p { margin-block: 14px; }
+.watch-description a { color: var(--link); }
+.watch-credit { border-block-start: 1px solid var(--line); padding-block-start: 14px; font-size: .875rem; }
+.watch-footer { border-block-start: 1px solid var(--line); padding-block: 22px; font-size: .875rem; }
+.watch-footer a { color: var(--link); }
+.watch-footer p { color: var(--muted); }
+@media (max-width: 650px) { .watch-main { padding-top: 16px; } .watch-player-portrait { width: min(100%, 340px); } }
