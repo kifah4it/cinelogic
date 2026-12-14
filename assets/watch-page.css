@@ -1,6 +1,6 @@
 .watch-main { padding-block: 22px 32px; }
 .watch-heading { margin-bottom: 18px; }
-.watch-heading h1 { font-size: clamp(1.5rem, 3.4vw, 2.25rem); margin: 4px 0 0; line-height: 1.4; }
+.watch-heading h1 { font-size: clamp(1.5rem, 3.4vw, 2.25rem); margin: 4px 0 0; line-height: 1.4; overflow-wrap: anywhere; }
 .watch-player { margin: 0 auto; width: 100%; }
 .watch-player video, .watch-player iframe { display: block; width: 100%; height: auto; aspect-ratio: var(--video-ratio, 16/9); background: #050505; object-fit: contain; border: 1px solid var(--line); border-radius: 12px; }
 .watch-player-portrait { width: min(100%, 420px); }
