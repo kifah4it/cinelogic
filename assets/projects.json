@@ -1,5 +1,59 @@
 [
   {
+    "slug": "chanax",
+    "name": ["CHANAX", "CHANAX"],
+    "category": "design",
+    "services": "",
+    "poster": "https://i.ytimg.com/vi/l41fm48OtZI/hqdefault.jpg",
+    "alt": ["غلاف فيلم التصور البصري لترميم قوس نوى", "Cover for the Nawa Arch restoration visualization"],
+    "summary": ["تصوّر بصري لمشروع ترميم قوس نوى في درعا، يعرض كيف يمكن أن يبدو القوس ومحيطه بعد التنفيذ.", "A visualization of the proposed Nawa Arch restoration in Daraa, showing how the arch and its surroundings could look after the work is completed."],
+    "projects": [
+      {
+        "slug": "nawa-arch-restoration",
+        "title": ["ترميم قوس نوى في درعا", "Nawa Arch Restoration in Daraa"],
+        "films": [
+          {
+            "youtube": "l41fm48OtZI",
+            "slug": "restoration-visualization",
+            "title": { "ar": "قوس نوى بعد الترميم | تصوّر بصري", "en": "Nawa Arch After Restoration | A Visualization" },
+            "description": {
+              "ar": "انطلقنا من اللقطة الأصلية وبنينا عليها مشاهد بالذكاء الاصطناعي تُظهر تجديد الواجهة ورصف الأرصفة بالبازلت وإضاءة القوس ليلاً. استخدمنا هذا التصوّر لمساعدة الجمهور على تخيّل أثر الترميم قبل تنفيذه.",
+              "en": "Starting from the original shot, we created AI-assisted scenes showing the proposed façade renewal, basalt paving and nighttime lighting. The film helps viewers picture the impact of the restoration before work begins."
+            },
+            "production": { "ar": "تولّى سينيلوجيك الفكرة والسيناريو والإخراج والإنتاج البصري والمونتاج والتسليم.", "en": "Cinelogic handled the concept, script, direction, visual production, editing and delivery." }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "joudx-store",
+    "name": ["JOUDX STORE", "JOUDX STORE"],
+    "category": "digital",
+    "services": "",
+    "poster": "https://i.ytimg.com/vi/_GzOy7d8ZeU/hqdefault.jpg",
+    "alt": ["غلاف إعلان JOUDX STORE للخدمات الرقمية", "Cover for the JOUDX STORE digital services commercial"],
+    "summary": ["فيلم إعلاني يقدّم JOUDX STORE من خلال خدماته في إدارة الحملات الإعلانية والأدوات والاشتراكات الرقمية.", "A commercial introducing JOUDX STORE through its campaign management, digital tools and subscription services."],
+    "projects": [
+      {
+        "slug": "digital-services-commercial",
+        "title": ["إعلان الخدمات الرقمية", "Digital Services Commercial"],
+        "films": [
+          {
+            "youtube": "_GzOy7d8ZeU",
+            "slug": "joudx-store-commercial",
+            "title": { "ar": "JOUDX STORE | خدمات رقمية في مكان واحد", "en": "JOUDX STORE | Digital Services in One Place" },
+            "description": {
+              "ar": "جمعنا الخدمات المتنوعة تحت فكرة واحدة تساعد المشاهد على فهم ما يقدّمه المتجر، من إدارة الحملات الإعلانية إلى أدوات العمل والاشتراكات الرقمية.",
+              "en": "We brought a broad range of services under one idea to make the store’s offering easy to understand, from ad campaign management to digital tools and subscriptions."
+            },
+            "production": { "ar": "تولّى سينيلوجيك الفكرة والسيناريو والإخراج والإنتاج والمونتاج والتسليم.", "en": "Cinelogic handled the concept, script, direction, production, editing and delivery." }
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "royal-clean",
     "name": [
       "Royal Clean",
