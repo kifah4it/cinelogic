@@ -139,3 +139,5 @@ figcaption { margin-block-start: 8px; text-align: center; font-size: .8125rem }
 .client-film video { display:block; width:min(100%,360px); height:auto; aspect-ratio:9/16; margin-inline:auto; background:#0B0B0C; border:1px solid var(--line); border-radius:16px }
 .film-production { margin-top:14px!important; padding-top:14px; border-top:1px solid var(--line); font-size:.875rem }
 .client-films:has(>.client-film:only-child) { grid-template-columns:minmax(0,1fr); max-width:680px; margin-inline:auto }
+.film-watch-link { display: block; padding: 10px 14px; margin-bottom: 20px; border: 1px solid var(--link); border-radius: 8px; color: var(--link); text-align: center; font-weight: 700; text-decoration: none; }
+.film-watch-link:hover { background: var(--bg); }
