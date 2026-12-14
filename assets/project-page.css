@@ -69,6 +69,18 @@ h1 { margin: 8px 0 14px; font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.22
   border-radius: 16px;
 }
 .case-video-link { display: block; text-align: center; color: var(--link); font-size: .8125rem; margin-block-start: 8px }
+.case-film > .case-video-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 270px);
+  min-height: 44px;
+  margin: 0 auto 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+}
 figcaption { margin-block-start: 8px; text-align: center; font-size: .8125rem }
 .case-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
 .case-notes section { padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel) }
