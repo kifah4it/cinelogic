@@ -39,3 +39,5 @@ require('./seo-polish.cjs');
 
 const localize = require('./localize-home.cjs');
 for(const en of [false,true]){const p=en?'en/index.html':'index.html';let html=fs.readFileSync(p,'utf8');if(en)html=html.replace(/((?:property="og:image:alt"|name="twitter:image:alt") content=")[^"]*/g,'$1Cinelogic — We don’t make ads. We create experiences.');fs.writeFileSync(p,localize(html,en));}
+
+require('./build-watch.cjs');
