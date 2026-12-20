@@ -106,5 +106,9 @@
   "/assets/cinelogic-wordmark-light-bg.svg": {
     "width": 710,
     "height": 100
+  },
+  "https://i.ytimg.com/vi/Y9R473pqJTc/hqdefault.jpg": {
+    "width": 480,
+    "height": 360
   }
 }

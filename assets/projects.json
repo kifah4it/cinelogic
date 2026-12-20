@@ -1,26 +1,134 @@
 [
   {
+    "slug": "cinelogic-originals",
+    "name": [
+      "أعمال Cinelogic الأصلية",
+      "Cinelogic Originals"
+    ],
+    "category": "originals",
+    "services": "story short",
+    "summary": [
+      "أفلام قصيرة من إنتاج الاستوديو، تجمع الدراما والأكشن والكوميديا الشامية والتجارب البصرية بالذكاء الاصطناعي.",
+      "Original short films from the studio, spanning drama, action, Damascene comedy and AI-assisted visual experiments."
+    ],
+    "projects": [
+      {
+        "slug": "short-films",
+        "title": [
+          "أفلام قصيرة",
+          "Short Films"
+        ],
+        "films": [
+          {
+            "youtube": "Y9R473pqJTc",
+            "slug": "love-and-longing",
+            "title": {
+              "ar": "بين الحب والحنين",
+              "en": "Between Love and Longing"
+            },
+            "description": {
+              "ar": "مشهد درامي قصير يستعيد لحظات دافئة بين شخصين، ويروي الحنين عبر تعابير الوجه والإضاءة.",
+              "en": "A short dramatic scene that revisits warm memories between two people, using facial expressions and lighting to convey longing."
+            }
+          },
+          {
+            "youtube": "0Cgb2I5ZeP8",
+            "slug": "joudx-in-the-battle",
+            "title": {
+              "ar": "JOUDX وسط المعركة",
+              "en": "JOUDX in the Battle"
+            },
+            "description": {
+              "ar": "فيلم أكشن قصير يضع JOUDX في معركة خيالية، ويركز على الحركة وتصميم الأجواء والإيقاع البصري.",
+              "en": "A short action film that places JOUDX in an imagined battle, using movement, atmosphere and visual pacing to build tension."
+            }
+          }
+        ]
+      },
+      {
+        "slug": "vertical-shorts",
+        "title": [
+          "فيديوهات عمودية",
+          "Vertical Shorts"
+        ],
+        "films": [
+          {
+            "youtube": "LtHCvjMZG3U",
+            "slug": "al-idaashari-in-advertising",
+            "title": {
+              "ar": "الادعشري قرر يفوت بالاعلانات",
+              "en": "Al-Idaashari Gets Into Advertising"
+            },
+            "description": {
+              "ar": "مشهد كوميدي يجمع أجواء الحارة الشامية مع لقاء قصير مع JOUDX يقدم استوديو Cinelogic.",
+              "en": "A short comedy that brings the atmosphere of a Damascene neighborhood into a meeting with JOUDX that introduces Cinelogic."
+            }
+          },
+          {
+            "youtube": "-nFuWTozvEo",
+            "slug": "joudx-drift-scene",
+            "title": {
+              "ar": "تفحيط وراه… وهو ولا على باله",
+              "en": "JOUDX Stays Cool as a Car Drifts Behind Him"
+            },
+            "description": {
+              "ar": "سيارة سوداء تثير الغبار خلف JOUDX، فيما يبقى جالسا بهدوء. تقوم اللقطة على التباين بين حركة السيارة وثبات الشخصية.",
+              "en": "A black car raises a cloud of dust behind JOUDX as he sits calmly. The shot plays on the contrast between the moving car and the still character."
+            }
+          }
+        ]
+      }
+    ],
+    "poster": "https://i.ytimg.com/vi/Y9R473pqJTc/hqdefault.jpg",
+    "alt": [
+      "لقطة من فيلم بين الحب والحنين",
+      "A still from Between Love and Longing"
+    ],
+    "contribution": {
+      "ar": "أعمال من تطوير وإخراج وإنتاج Cinelogic بالذكاء الاصطناعي.",
+      "en": "Developed, directed and produced by Cinelogic using AI-assisted filmmaking."
+    }
+  },
+  {
     "slug": "chanax",
-    "name": ["CHANAX", "CHANAX"],
+    "name": [
+      "CHANAX",
+      "CHANAX"
+    ],
     "category": "design",
     "services": "",
     "poster": "https://i.ytimg.com/vi/l41fm48OtZI/hqdefault.jpg",
-    "alt": ["غلاف فيلم التصور البصري لترميم قوس نوى", "Cover for the Nawa Arch restoration visualization"],
-    "summary": ["تصوّر بصري لمشروع ترميم قوس نوى في درعا، يعرض كيف يمكن أن يبدو القوس ومحيطه بعد التنفيذ.", "A visualization of the proposed Nawa Arch restoration in Daraa, showing how the arch and its surroundings could look after the work is completed."],
+    "alt": [
+      "غلاف فيلم التصور البصري لترميم قوس نوى",
+      "Cover for the Nawa Arch restoration visualization"
+    ],
+    "summary": [
+      "تصوّر بصري لمشروع ترميم قوس نوى في درعا، يعرض كيف يمكن أن يبدو القوس ومحيطه بعد التنفيذ.",
+      "A visualization of the proposed Nawa Arch restoration in Daraa, showing how the arch and its surroundings could look after the work is completed."
+    ],
     "projects": [
       {
         "slug": "nawa-arch-restoration",
-        "title": ["ترميم قوس نوى في درعا", "Nawa Arch Restoration in Daraa"],
+        "title": [
+          "ترميم قوس نوى في درعا",
+          "Nawa Arch Restoration in Daraa"
+        ],
         "films": [
           {
             "youtube": "l41fm48OtZI",
             "slug": "restoration-visualization",
-            "title": { "ar": "قوس نوى بعد الترميم | تصوّر بصري", "en": "Nawa Arch After Restoration | A Visualization" },
+            "title": {
+              "ar": "قوس نوى بعد الترميم | تصوّر بصري",
+              "en": "Nawa Arch After Restoration | A Visualization"
+            },
             "description": {
               "ar": "انطلقنا من اللقطة الأصلية وبنينا عليها مشاهد بالذكاء الاصطناعي تُظهر تجديد الواجهة ورصف الأرصفة بالبازلت وإضاءة القوس ليلاً. استخدمنا هذا التصوّر لمساعدة الجمهور على تخيّل أثر الترميم قبل تنفيذه.",
               "en": "Starting from the original shot, we created AI-assisted scenes showing the proposed façade renewal, basalt paving and nighttime lighting. The film helps viewers picture the impact of the restoration before work begins."
             },
-            "production": { "ar": "تولّى سينيلوجيك الفكرة والسيناريو والإخراج والإنتاج البصري والمونتاج والتسليم.", "en": "Cinelogic handled the concept, script, direction, visual production, editing and delivery." }
+            "production": {
+              "ar": "تولّى سينيلوجيك الفكرة والسيناريو والإخراج والإنتاج البصري والمونتاج والتسليم.",
+              "en": "Cinelogic handled the concept, script, direction, visual production, editing and delivery."
+            }
           }
         ]
       }
@@ -28,26 +136,44 @@
   },
   {
     "slug": "joudx-store",
-    "name": ["JOUDX STORE", "JOUDX STORE"],
+    "name": [
+      "JOUDX STORE",
+      "JOUDX STORE"
+    ],
     "category": "digital",
     "services": "",
     "poster": "https://i.ytimg.com/vi/_GzOy7d8ZeU/hqdefault.jpg",
-    "alt": ["غلاف إعلان JOUDX STORE للخدمات الرقمية", "Cover for the JOUDX STORE digital services commercial"],
-    "summary": ["فيلم إعلاني يقدّم JOUDX STORE من خلال خدماته في إدارة الحملات الإعلانية والأدوات والاشتراكات الرقمية.", "A commercial introducing JOUDX STORE through its campaign management, digital tools and subscription services."],
+    "alt": [
+      "غلاف إعلان JOUDX STORE للخدمات الرقمية",
+      "Cover for the JOUDX STORE digital services commercial"
+    ],
+    "summary": [
+      "فيلم إعلاني يقدّم JOUDX STORE من خلال خدماته في إدارة الحملات الإعلانية والأدوات والاشتراكات الرقمية.",
+      "A commercial introducing JOUDX STORE through its campaign management, digital tools and subscription services."
+    ],
     "projects": [
       {
         "slug": "digital-services-commercial",
-        "title": ["إعلان الخدمات الرقمية", "Digital Services Commercial"],
+        "title": [
+          "إعلان الخدمات الرقمية",
+          "Digital Services Commercial"
+        ],
         "films": [
           {
             "youtube": "_GzOy7d8ZeU",
             "slug": "joudx-store-commercial",
-            "title": { "ar": "JOUDX STORE | خدمات رقمية في مكان واحد", "en": "JOUDX STORE | Digital Services in One Place" },
+            "title": {
+              "ar": "JOUDX STORE | خدمات رقمية في مكان واحد",
+              "en": "JOUDX STORE | Digital Services in One Place"
+            },
             "description": {
               "ar": "جمعنا الخدمات المتنوعة تحت فكرة واحدة تساعد المشاهد على فهم ما يقدّمه المتجر، من إدارة الحملات الإعلانية إلى أدوات العمل والاشتراكات الرقمية.",
               "en": "We brought a broad range of services under one idea to make the store’s offering easy to understand, from ad campaign management to digital tools and subscriptions."
             },
-            "production": { "ar": "تولّى سينيلوجيك الفكرة والسيناريو والإخراج والإنتاج والمونتاج والتسليم.", "en": "Cinelogic handled the concept, script, direction, production, editing and delivery." }
+            "production": {
+              "ar": "تولّى سينيلوجيك الفكرة والسيناريو والإخراج والإنتاج والمونتاج والتسليم.",
+              "en": "Cinelogic handled the concept, script, direction, production, editing and delivery."
+            }
           }
         ]
       }
@@ -361,10 +487,35 @@
     "services": "product cinematic",
     "source": 5,
     "summary": [
-      "مشروعان بثلاثة أفلام: إعلان للتونر، وإعلان للميسلار، وفيلم موسيقي يستعرض مجموعة المنتجات.",
-      "Two projects across three films: a toner commercial, a micellar water commercial and a music-led product range film."
+      "أربعة أفلام لشركة I، من إعلانات التونر والميسلار والمعطر إلى فيلم موسيقي يستعرض مجموعة المنتجات.",
+      "Four films for Company I, from toner, micellar water and fragrance commercials to a music-led product range film."
     ],
     "projects": [
+      {
+        "slug": "fragrance",
+        "title": [
+          "المعطر",
+          "Fragrance"
+        ],
+        "films": [
+          {
+            "youtube": "UVI8JpKxbLw",
+            "slug": "fragrance-commercial",
+            "title": {
+              "ar": "إعلان المعطر",
+              "en": "Fragrance Commercial"
+            },
+            "description": {
+              "ar": "إعلان سينمائي لمعطر شركة I. تتبع الكاميرا حركة السائل الذهبي وتفاصيل عبوة الرش، مع إضاءة ذهبية على خلفية داكنة.",
+              "en": "A cinematic commercial for Company I’s fragrance spray. The film follows the movement of golden liquid and the details of the spray bottle against a dark background."
+            },
+            "production": {
+              "ar": "إنتاج وإخراج Cinelogic بالذكاء الاصطناعي.",
+              "en": "AI-assisted production and direction by Cinelogic."
+            }
+          }
+        ]
+      },
       {
         "slug": "toner-micellar-ads",
         "title": [
