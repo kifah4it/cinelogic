@@ -68,6 +68,7 @@ h1 { margin: 8px 0 14px; font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.22
   border: 1px solid var(--line);
   border-radius: 16px;
 }
+.case-film iframe.case-film-landscape { width: 100%; aspect-ratio: 16 / 9 }
 .case-video-link { display: block; text-align: center; color: var(--link); font-size: .8125rem; margin-block-start: 8px }
 .case-film > .case-video-link {
   display: flex;
