@@ -36,3 +36,28 @@ for(const f of files.filter(f=>!f.includes('boarding-passes'))){
 }
 for(const slug of ['royal-clean','smart-touch'])for(const prefix of ['','en/'])if(!fs.readFileSync(prefix+'projects/'+slug+'/index.html','utf8').includes('/services/cinematic-advertising/'))throw Error('Missing related service '+slug);
 console.log('PASS x-default, image dimensions, localized breadcrumbs and related-service regression checks.');
+
+// Public quote paths and deferred hero must survive regeneration.
+const assert = require('node:assert/strict');
+const services = require('../assets/services.json');
+for (const prefix of ['', 'en/']) {
+  const home = fs.readFileSync(prefix+'index.html','utf8');
+  assert.match(home, /<video id="showreel"[^>]*data-src="[^"]+"[^>]*preload="none"/);
+  assert.doesNotMatch(home, /<video id="showreel"[^>]*\s(?:src=|autoplay)/);
+  assert.match(home, /class="quote-links"[\s\S]*?href="#briefForm"/);
+  assert.match(home, /<form[^>]+id="briefForm"/);
+  assert.match(home, /src="\/assets\/brief.js"/);
+  assert.doesNotMatch(home, /document\.title\s*=/);
+  for (const service of services) {
+    const html = fs.readFileSync(prefix+'services/'+service.slug+'/index.html','utf8');
+    assert(html.includes('href="/'+prefix+'#briefForm"'));
+    assert(html.includes('class="service-work"'));
+  }
+}
+for (const file of files.filter(f => /^(en\/)?watch\//.test(f.replaceAll('\\','/')))) {
+  const html = fs.readFileSync(file,'utf8');
+  const prefix = file.startsWith('en') ? '/en/' : '/';
+  assert(html.includes('href="'+prefix+'#briefForm"'), file);
+  assert(services.some(s => html.includes('href="'+prefix+'services/'+s.slug+'/"')), file);
+}
+console.log('PASS bilingual service and film quote links and click-to-load home reel.');

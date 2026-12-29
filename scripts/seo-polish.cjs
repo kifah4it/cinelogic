@@ -1,7 +1,30 @@
 const fs=require('fs'),path=require('path');const dims=JSON.parse(fs.readFileSync('assets/image-dimensions.json'));const data=JSON.parse(fs.readFileSync('assets/projects.json'));const services=JSON.parse(fs.readFileSync('assets/services.json'));
 const pages=['index.html','en/index.html',...data.flatMap(g=>['projects/'+g.slug+'/index.html','en/projects/'+g.slug+'/index.html']),...services.flatMap(s=>['services/'+s.slug+'/index.html','en/services/'+s.slug+'/index.html'])];
 for(const p of pages){let s=fs.readFileSync(p,'utf8');s=s.replace(/<img\b[^>]*>/g,tag=>{const src=tag.match(/\bsrc="([^"]+)"/)?.[1];const key=src?.startsWith('https://cinelogic.net/')?'/'+src.slice('https://cinelogic.net/'.length):src?.startsWith('assets/')?'/'+src:src;const size=dims[key];if(!size)return tag;let next=tag;if(!/\bwidth=/.test(tag))next=next.replace('>',' width="'+size.width+'">');if(!/\bheight=/.test(tag))next=next.replace('>',' height="'+size.height+'">');return next;});if(['index.html','en/index.html'].includes(p)&&!s.includes('rel="preload" as="image"'))s=s.replace('</head>','<link rel="preload" as="image" href="/assets/posters/cinelogicc-showreel-current.jpg" fetchpriority="high"></head>');s=s.replace('name="twitter:card" content="summary_large_image"','name="twitter:card" content="summary_large_image"');fs.writeFileSync(p,s);}
-const lines=['# Cinelogic','', '> Cinelogic (سينيلوجيك) is an AI-assisted video production and creative studio based in Damascus, Syria, founded by Joudx Deeb. It produces commercials, product and corporate films, from concept and script through direction, production, editing, sound and final delivery.','', '## Main pages','- [Arabic home](https://cinelogic.net/)','- [English home](https://cinelogic.net/en/)','','## Services',...services.map(s=>'- ['+s.title.en+'](https://cinelogic.net/en/services/'+s.slug+'/)'),'','## Client portfolios',...data.map(g=>'- ['+g.name[1]+'](https://cinelogic.net/en/projects/'+g.slug+'/)'),'','## Contact','- Email: info@cinelogic.net','- YouTube: https://www.youtube.com/@Cinelogicc','','## Accuracy','- Portfolio descriptions describe creative work and do not assert measured business outcomes.','- Project scope and delivery requirements are agreed after reviewing a brief.',''];fs.writeFileSync('llms.txt',lines.join('\n'));
+// Include an Arabic and an English route for every service and portfolio.
+const pair = (path, ar, en) => {
+  const base = 'https://cinelogic.net/';
+  return `- [${en}](${base}en/${path}) · [${ar}](${base}${path})`;
+};
+const lines = [
+  '# Cinelogic | سينيلوجيك', '',
+  '> Cinelogic is an AI-assisted commercial and video production studio based in Damascus, Syria, founded by Joudx Deeb. The studio develops concepts and scripts, directs films, edits video and produces sound for brands and agencies. سينيلوجيك استوديو لإنتاج الإعلانات وأفلام المنتجات والشركات بالذكاء الاصطناعي في دمشق، أسسه جودكس ديب.',
+  '', '## Studio', pair('', 'الاستوديو', 'Studio'), pair('#founder', 'المؤسس', 'Founder'),
+  pair('#process', 'مراحل الإنتاج', 'Production process'),
+  '', '## Services', ...services.map(s => pair('services/'+s.slug+'/', s.heading.ar, s.heading.en)),
+  '', '## Selected films',
+  pair('watch/company-i/fragrance-commercial/', 'إعلان المعطر لشركة I', 'Company I fragrance commercial'),
+  pair('watch/fly-cham/boarding-pass-launch-ad/', 'إطلاق بطاقات الصعود لفلاي شام', 'Fly Cham boarding pass launch'),
+  pair('watch/fly-cham/fare-classes-motion-film/', 'شرح فئات البطاقات', 'Fly Cham fare classes explainer'),
+  pair('watch/royal-clean/one-call/', 'حملة رويال كلين في كولن', 'Royal Clean in Cologne, Germany'),
+  pair('watch/cinelogic/showreel/', 'مختارات الاستوديو', 'Studio reel'),
+  '', '## Quotes and scope',
+  '- Quotes depend on the creative brief, shots, versions, formats and approvals. Film lengths are running times, not production timelines.',
+  '- Email: info@cinelogic.net', '- [YouTube](https://www.youtube.com/@Cinelogicc)',
+  pair('#briefForm', 'طلب عرض سعر', 'Request a quote'), pair('#faq', 'أسئلة العملاء', 'FAQ'),
+  '', '## Portfolios and studio originals', ...data.map(g => pair('projects/'+g.slug+'/', ...g.name)), ''
+];
+fs.writeFileSync('llms.txt', lines.join('\n'));
 console.log('SEO polish: image dimensions, hero poster priority and factual llms.txt generated.');
 
 // Describe the locally hosted Noor film in the video sitemap without inventing dates.
