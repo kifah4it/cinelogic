@@ -1,4 +1,8 @@
-const homeTemplate = require('fs').readFileSync('templates/home.html','utf8');
+// Include the shared font declarations in the homepage HTML to remove a blocking round trip.
+const fontCss = require('fs').readFileSync('assets/fonts/fonts.css','utf8')
+  .replaceAll('url(', 'url(/assets/fonts/');
+const homeTemplate = require('fs').readFileSync('templates/home.html','utf8')
+  .replace('<link rel="stylesheet" href="/assets/fonts/fonts.css">', () => '<style>'+fontCss+'</style>');
 require('fs').writeFileSync('index.html',homeTemplate);
 const fs=require('fs');const serviceData=JSON.parse(fs.readFileSync('assets/services.json'));const clients=JSON.parse(fs.readFileSync('assets/projects.json'));const root='https://cinelogic.net';const e=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');const serviceURL=(s,en)=>root+'/'+(en?'en/':'')+'services/'+s.slug+'/';
 // Use a single build entry point so client links, language routes and sitemap stay synchronized.
@@ -22,7 +26,7 @@ if(!home.includes('hreflang="x-default"'))home=home.replace('<link rel="canonica
 home=home.replace(/<a class="btn-outline" href="\/projects\/fly-cham\/#boarding-pass-launch"><span class="ar">دراسة حالة فلاي شام<\/span><span class="en">Fly Cham case study<\/span><\/a>/,'<a class="btn-outline ar" href="/projects/fly-cham/#boarding-pass-launch">دراسة حالة فلاي شام</a><a class="btn-outline en" href="/en/projects/fly-cham/#boarding-pass-launch">Fly Cham case study</a>');
 fs.writeFileSync('index.html',home);
 let english=home.replace('<html lang="ar" dir="rtl">','<html lang="en" dir="ltr">').replace('<body>','<body class="english">').replace('<link rel="canonical" href="https://cinelogic.net/">','<link rel="canonical" href="https://cinelogic.net/en/">');
-const enTitle='AI Commercial Production Studio in Damascus | Cinelogic',enDesc='Cinelogic is a Damascus-based AI video studio for brands and agencies. Explore Fly Cham and Company I films, then request a quote for your campaign.';
+const enTitle='AI Commercial Production Studio in Damascus | Cinelogic',enDesc='Cinelogic produces AI commercials in Damascus, with projects starting at $35. See four Company I product films and plan your campaign budget.';
 english=english.replace(/<title>[^<]*<\/title>/,`<title>${enTitle}</title>`).replace(/(<meta[^>]*(?:name="description"|property="og:description"|name="twitter:description")[^>]*content=")[^"]*(")/g,`$1${enDesc}$2`).replace(/(<meta[^>]*(?:property="og:title"|name="twitter:title")[^>]*content=")[^"]*(")/g,`$1${enTitle}$2`).replace('<meta property="og:url" content="https://cinelogic.net/">','<meta property="og:url" content="https://cinelogic.net/en/">');
 english=english.replace(/(<a class="work-preview" href=")\/projects\//g,'$1/en/projects/').replace(/(<a class="service" href=")\/services\//g,'$1/en/services/');
 english=english.replace(/<a class="lang-btn" id="langBtn"[^>]*>EN<\/a>/,'<a class="lang-btn" id="langBtn" href="/" lang="ar" hreflang="ar" aria-label="التبديل إلى العربية">عربي</a>');
