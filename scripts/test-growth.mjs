@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import worker from '../worker.mjs';
+const read=p=>readFileSync(p,'utf8');
+const routes=[...read('sitemap.xml').matchAll(/<loc>https:\/\/cinelogic\.net(\/[^<]*)<\/loc>/g)].map(m=>m[1]);
+assert.equal(new Set(routes).size,routes.length);
+const newPages=routes.filter(p=>/\/(industries|case-studies|estimate)\//.test(p));
+assert.equal(newPages.length,14);
+for(const route of newPages){
+  const html=read('.'+route+'index.html');
+  const en=route.startsWith('/en/');
+  assert(html.includes('lang="'+(en?'en':'ar')+'" dir="'+(en?'ltr':'rtl')+'"'));
+  assert(html.includes('<link rel="canonical" href="https://cinelogic.net'+route+'">'));
+  assert.equal(html.match(/<h1>/g)?.length,1);
+  assert(html.includes('src="/assets/brief.js"'));
+  assert(read('llms.txt').includes('https://cinelogic.net'+route));
+  if(route.endsWith('/estimate/'))assert(html.includes('id="planner"')&&html.includes('35'));
+  if(route.includes('case-studies/'))assert.equal(html.match(/class="growth-film"/g)?.length,4);
+  assert(!html.includes('undefined'));
+}
+const endpoint='https://cinelogic.net/_events/lead';
+const event={event:'whatsapp_click',channel:'planner',language:'ar',section:'estimate',sector:'products'};
+const post=(payload,origin='https://cinelogic.net')=>worker.fetch(new Request(endpoint,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(payload)}),{});
+const old=console.log, logs=[];
+try{
+  console.log=data=>logs.push(data);
+  assert.equal((await post(event)).status,204);
+  assert.equal((await post({...event,budget:100})).status,400);
+  assert.equal((await post({...event,channel:'free text'})).status,400);
+  assert.equal((await post(event,'https://example.org')).status,403);
+  assert.equal((await post({...event,sector:'x'.repeat(400)})).status,413);
+  assert.deepEqual(logs,[{message:'cinelogic_funnel',...event}]);
+}finally{console.log=old}
+console.log('PASS growth page pairs, content, discovery, conversion event validation and privacy filters.');
