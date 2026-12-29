@@ -18,3 +18,4 @@ package*.json
 .gitignore
 .assetsignore
 .wrangler/**
+assets/cinelogic-original-logo.png
