@@ -84,6 +84,7 @@ for (const i of [0,1]) {
     const {width,height}=dimensions[src];
     return `<a class="growth-poster" href="${base}projects/${id}/"><img width="${width}" height="${height}" src="${src}" alt="${esc(client(id).name[i])}" fetchpriority="high"><span>${t('شاهد أعمال','View work for')} ${esc(client(id).name[i])} ↗</span></a>`;
   };
+  const guide=link('ai-vs-traditional-ads/',t('تكلفة إعلان AI مقابل التصوير التقليدي','AI vs. traditional filming costs'));
   function page(path,title,desc,body,type='WebPage',faqs=[]){
     const self=root+base+path, ar=root+'/'+path, english=root+'/en/'+path;
     const name=title+t(' | سينيلوجيك',' | Cinelogic');
@@ -145,10 +146,11 @@ for (const i of [0,1]) {
   <a class="quote-action" data-plan href="https://wa.me/963994412211" rel="noreferrer noopener" target="_blank">${t('راجع الطلب في واتساب','Review in WhatsApp')} ↗</a>
   <p>${t('ستظهر اختياراتك والميزانية المدخلة في مسودة واتساب عند الضغط. يمكنك تعديلها قبل الإرسال.','Your selections and any budget you enter will appear in WhatsApp when you click. Edit the draft before sending.')}</p></div></form>
   <noscript>${t('فعل جافاسكربت للحساب أو راسلنا مباشرة.','Enable JavaScript to calculate or contact us directly.')} <a href="https://wa.me/963994412211">WhatsApp</a></noscript>
-  <div class="growth-links">${stories.map(storyLink).join('')}</div>`,'WebPage',[[t('هل سعر إعلان 30 ثانية هو 35 دولارا؟','Does a 30-second commercial cost US$35?'),t('35 دولارا هو سعر البداية للمشاريع. قد يحتاج إعلان قصير بحركة معقدة إلى عمل أكثر من إعلان أطول بلقطات بسيطة. أرسل المدة وصور المنتج لنحدد السعر.','US$35 is the studio starting price. A short, complex animation can take more work than a longer sequence of simple shots. Share your duration and product references for a quote.')]]);
+  <div class="growth-links">${stories.map(storyLink).join('')}${guide}</div>`,'WebPage',[[t('هل سعر إعلان 30 ثانية هو 35 دولارا؟','Does a 30-second commercial cost US$35?'),t('35 دولارا هو سعر البداية للمشاريع. قد يحتاج إعلان قصير بحركة معقدة إلى عمل أكثر من إعلان أطول بلقطات بسيطة. أرسل المدة وصور المنتج لنحدد السعر.','US$35 is the studio starting price. A short, complex animation can take more work than a longer sequence of simple shots. Share your duration and product references for a quote.')]]);
   const file='.'+base+'index.html';
+  require('./comparison.cjs')({t,page,link,esc});
   const cards=sectors.map((s,n)=>`<a href="${base}industries/${s.slug}/"><b>0${n+1} ↗</b><strong>${s.label[i]}</strong><small>${s.line[i]}</small></a>`).join('');
-  const block=`<section id="industries" class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">CINELOGIC</div><h2>${t('اختر قطاعك','Explore your industry')}</h2></div></div><div class="sector-list">${cards}</div><div class="entry-tools">${stories.map(storyLink).join('')}${link('estimate/',title)}</div></div></section>`;
+  const block=`<section id="industries" class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">CINELOGIC</div><h2>${t('اختر قطاعك','Explore your industry')}</h2></div></div><div class="sector-list">${cards}</div><div class="entry-tools">${stories.map(storyLink).join('')}${link('estimate/',title)}${guide}</div></div></section>`;
   let home=fs.readFileSync(file,'utf8');
   if(!home.includes('<!-- industry-links -->'))throw Error('Missing industry slot');
   fs.writeFileSync(file,home.replace('<!-- industry-links -->',block));
@@ -164,7 +166,7 @@ for (const i of [0,1]) {
   }
 }
 const map=fs.readFileSync('sitemap.xml','utf8').replace('</urlset>',extraMap+'</urlset>');
-if(paths.length!==14 || paths.some(p=>map.split('<loc>'+p+'</loc>').length!==2))throw Error('Growth sitemap mismatch');
+if(paths.length!==16 || paths.some(p=>map.split('<loc>'+p+'</loc>').length!==2))throw Error('Growth sitemap mismatch');
 fs.writeFileSync('sitemap.xml',map);
 fs.appendFileSync('llms.txt',directory);
-console.log('Built 8 industry pages, 4 case studies and 2 budget planners.');
+console.log('Built 8 industry pages, 4 case studies, 2 budget planners and 2 comparison guides.');

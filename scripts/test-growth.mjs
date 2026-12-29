@@ -4,8 +4,8 @@ import worker from '../worker.mjs';
 const read=p=>readFileSync(p,'utf8');
 const routes=[...read('sitemap.xml').matchAll(/<loc>https:\/\/cinelogic\.net(\/[^<]*)<\/loc>/g)].map(m=>m[1]);
 assert.equal(new Set(routes).size,routes.length);
-const newPages=routes.filter(p=>/\/(industries|case-studies|estimate)\//.test(p));
-assert.equal(newPages.length,14);
+const newPages=routes.filter(p=>/\/(industries|case-studies|estimate|ai-vs-traditional-ads)\//.test(p));
+assert.equal(newPages.length,16);
 for(const route of newPages){
   const html=read('.'+route+'index.html');
   const en=route.startsWith('/en/');
@@ -16,6 +16,18 @@ for(const route of newPages){
   assert(read('llms.txt').includes('https://cinelogic.net'+route));
   if(route.endsWith('/estimate/'))assert(html.includes('id="planner"')&&html.includes('35'));
   if(route.includes('case-studies/'))assert.equal(html.match(/class="growth-film"/g)?.length,4);
+  const prefix=en?'/en/':'/';
+  if(route.endsWith('/ai-vs-traditional-ads/')){
+    assert.equal(html.match(/class="compare-summary">([^<]+)/)[1].trim().split(/\s+/).length,50);
+    assert(html.includes('href="'+prefix+'estimate/"'));
+    assert.equal(html.match(/<th scope="row">/g).length,4);
+    const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph'];
+    const faq=graph.find(n=>n['@type']==='FAQPage');
+    assert.equal(faq.mainEntity.length,4);
+    const visible=html.split('<main')[1];
+    for(const q of faq.mainEntity)assert(visible.includes('<h2>'+q.name+'</h2><p>'+q.acceptedAnswer.text+'</p>'));
+    for(const path of ['','estimate/'])assert(read('.'+prefix+path+'index.html').includes('href="'+prefix+'ai-vs-traditional-ads/"'));
+  }
   assert(!html.includes('undefined'));
 }
 const endpoint='https://cinelogic.net/_events/lead';

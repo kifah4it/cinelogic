@@ -183,3 +183,23 @@ figcaption { margin-block-start: 8px; text-align: center; font-size: .8125rem }
 .planner [hidden] {display:none}
 @media(max-width:800px){.growth-top,.planner:not([hidden]){grid-template-columns:minmax(0,1fr)}.growth-poster img{max-height:380px;object-fit:contain;background:var(--panel)}}
 @media(max-width:530px){.film-list,.planner .inputs{grid-template-columns:minmax(0,1fr);gap:10px}.totals{padding:18px}.growth-top{gap:8px}.growth h1{font-size:1.85rem}.growth-links{gap:8px 14px}}
+
+/* Bilingual production guide */
+.compare h1{max-width:34ch}
+.compare p.compare-summary{color:var(--text);font-size:clamp(1.08rem,2vw,1.27rem)}
+.compare table{width:100%;border-collapse:collapse;table-layout:fixed;line-height:1.65}
+.compare caption{text-align:start;font-weight:700;font-size:1.25rem;padding-block:12px}
+.compare :is(td,th){text-align:start;vertical-align:top;border:1px solid var(--line);padding:clamp(8px,1.6vw,18px)}
+.compare th:first-child{width:20%}
+.compare thead{background:var(--panel)}
+.compare thead th:nth-child(2),.compare h3,.compare-note a{color:var(--link)}
+.compare p.compare-note{font-size:.94rem;max-width:none}
+.compare-choices{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))}
+.compare-choices>div{background:var(--panel);border-radius:14px;padding:20px}
+.compare-choices h3{margin:0}
+.compare-choices p:last-child{margin-bottom:0}
+@media(max-width:530px){
+  .compare table{font-size:.9rem;hyphens:auto}
+  .compare th:first-child{width:25%}
+  .compare :is(td,th){padding:10px 5px}
+}
