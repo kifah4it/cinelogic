@@ -61,7 +61,16 @@
       "en": "What should the audience remember? Share the brand, audience, offer and publishing channels, together with available identity assets and references."
     },
     "metaDescription": {
-      "en": "Cinematic commercials with a clear idea, purposeful storytelling and distinctive visual direction, developed by Cinelogic from script to final delivery."
+      "ar": "من فكرة الحملة إلى إعلان جاهز للنشر. شاهد أمثلة لإعلانات الطيران والتوصيل واطلب عرض سعر يشمل السيناريو والإخراج والصوت والمقاسات المطلوبة.",
+      "en": "Launch a brand campaign with a directed AI commercial. Explore airline and delivery ads, then request a quote for the script, production, sound and final cuts."
+    },
+    "pageTitle": {
+      "ar": "إنتاج إعلانات سينمائية بالذكاء الاصطناعي | سينيلوجيك",
+      "en": "AI Commercial Production for Brands | Cinelogic"
+    },
+    "heading": {
+      "ar": "إنتاج إعلانات سينمائية بالذكاء الاصطناعي",
+      "en": "Cinematic AI commercials for brand campaigns"
     }
   },
   {
@@ -90,6 +99,10 @@
     "works": [
       [
         "company-i",
+        "fragrance"
+      ],
+      [
+        "company-i",
         "toner-micellar-ads"
       ],
       [
@@ -104,6 +117,18 @@
     "brief": {
       "ar": "صور واضحة للمنتج والعبوة، ملفات الهوية، أسماء المنتجات والمعلومات المعتمدة عنها، وأي عبارات مطلوبة في الإعلان.",
       "en": "Clear product and packaging references, brand assets, approved product names and information, and any required advertising copy."
+    },
+    "pageTitle": {
+      "ar": "إنتاج فيديو منتجات بالذكاء الاصطناعي للمتاجر | سينيلوجيك",
+      "en": "AI Product Video Production for Ecommerce | Cinelogic"
+    },
+    "heading": {
+      "ar": "إنتاج فيديو إعلاني لمنتجك بالذكاء الاصطناعي",
+      "en": "AI product video production for ecommerce brands"
+    },
+    "metaDescription": {
+      "ar": "حول صور العبوة إلى فيديو لمنتجك. شاهد إعلان معطر شركة I وكيف نراجع الشعار واللون بين اللقطات، ثم أرسل صور المنتج واطلب عرض سعر.",
+      "en": "Turn packaging photos into product ads. Watch the Company I fragrance film, learn how we check labels and colours, and request a quote for your product."
     }
   },
   {
@@ -142,6 +167,18 @@
     "brief": {
       "ar": "قصة العلامة ومحطاتها وموقفها، والجمهور الذي تخاطبه، والحقائق والأسماء التي تسمح بذكرها، مع مواد الهوية المتاحة.",
       "en": "The brand’s story, milestones and point of view, its audience, approved facts and names, and available identity materials."
+    },
+    "pageTitle": {
+      "ar": "إنتاج أفلام قصص العلامات التجارية | سينيلوجيك",
+      "en": "Brand Story Film Production | Cinelogic"
+    },
+    "heading": {
+      "ar": "إنتاج فيلم يروي قصة علامتك التجارية",
+      "en": "Brand storytelling films for companies"
+    },
+    "metaDescription": {
+      "ar": "من بداية الشركة إلى ما يميزها اليوم. شاهد قصة الفرح غورميه وأرسل محطات علامتك والجمهور المستهدف للحصول على عرض إنتاج فيلمك.",
+      "en": "See how Al Farah Gourmet’s story became a brand film. Share your milestones, audience and launch plans for a creative treatment and quote."
     }
   },
   {
@@ -167,7 +204,20 @@
       "ar": "نعم، عبر نطاق عمل متفق عليه يشمل التخطيط الدوري والصيغ المطلوبة والمراجعة والتطوير.",
       "en": "Yes, through an agreed scope covering recurring planning, required formats, review and refinement."
     },
-    "works": [],
+    "works": [
+      [
+        "cinelogic-originals",
+        "vertical-shorts"
+      ],
+      [
+        "cinelogic-originals",
+        "short-films"
+      ],
+      [
+        "joudx-store",
+        "digital-services-commercial"
+      ]
+    ],
     "scope": {
       "ar": "نطوّر الأفكار والنصوص والبناء البصري بما يلائم المنصة وطريقة المشاهدة. نحدد عدد المواد وإيقاع تسليمها والمقاسات واللغات والمراجعات قبل بدء العمل.",
       "en": "We develop ideas, scripts and visual structure for the platform and viewing context. Asset counts, delivery cadence, formats, languages and reviews are defined before work begins."
@@ -175,6 +225,18 @@
     "brief": {
       "ar": "المنصات المستهدفة، وموضوعات المحتوى، وطبيعة الجمهور، وتكرار النشر المتوقع، وأمثلة على النبرة المناسبة للعلامة.",
       "en": "Target platforms, content themes, audience, expected publishing frequency and examples of the brand’s preferred tone."
+    },
+    "pageTitle": {
+      "ar": "إنتاج إعلانات ريلز وفيديوهات قصيرة بالذكاء الاصطناعي | سينيلوجيك",
+      "en": "Short-Form AI Video Ads for Reels & TikTok | Cinelogic"
+    },
+    "heading": {
+      "ar": "إنتاج إعلانات ريلز وفيديوهات قصيرة بالذكاء الاصطناعي",
+      "en": "Short-form AI video ads for Reels and TikTok"
+    },
+    "metaDescription": {
+      "ar": "اطلب فيديو عموديا لمنتجك أو مجموعة إعلانات قصيرة لحملتك. حدد المنصة ومدة كل نسخة والجمهور لنقترح افتتاحية ومقاسات تناسب النشر.",
+      "en": "Plan vertical ads for your next campaign. Share your audience, platforms and desired cut lengths for a quote covering hooks, editing and delivery."
     }
   },
   {
@@ -225,6 +287,18 @@
     "brief": {
       "ar": "تعريف المؤسسة وخدماتها، والجمهور والهدف من الفيلم، والمعلومات المعتمدة للنشر، وملفات الهوية والمواد المرجعية المتاحة.",
       "en": "An overview of the institution and its services, the film’s audience and purpose, approved information and available brand and reference materials."
+    },
+    "pageTitle": {
+      "ar": "إنتاج أفلام تعريفية للشركات والمؤسسات التعليمية | سينيلوجيك",
+      "en": "Corporate & Educational Video Production | Cinelogic"
+    },
+    "heading": {
+      "ar": "إنتاج فيديو تعريفي للشركات والمؤسسات التعليمية",
+      "en": "Corporate films and educational video production"
+    },
+    "metaDescription": {
+      "ar": "قدم خدمات شركتك أو رسالة مؤسستك في فيلم تعريفي. شاهد أعمالنا في التعليم والرعاية الصحية واطلب عرض سعر للإنتاج والتعليق والمونتاج.",
+      "en": "Explore films for schools and healthcare organisations. Request a corporate video quote covering the message, voice-over, editing and final delivery."
     }
   },
   {
@@ -252,6 +326,10 @@
     },
     "works": [
       [
+        "chanax",
+        "nawa-arch-restoration"
+      ],
+      [
         "fly-cham",
         "boarding-pass-launch",
         "fare-classes-motion-film"
@@ -268,6 +346,18 @@
     "brief": {
       "ar": "المعلومات المطلوب شرحها بترتيب أولوياتها، والنصوص والأرقام المعتمدة، وأصول الهوية، واللغة والمقاس ومدة العرض المستهدفة.",
       "en": "The information to explain in priority order, approved copy and figures, brand assets, language, format and target running time."
+    },
+    "pageTitle": {
+      "ar": "إنتاج فيديو موشن غرافيك للشركات | سينيلوجيك",
+      "en": "Motion Graphics & Explainer Video Studio | Cinelogic"
+    },
+    "heading": {
+      "ar": "إنتاج موشن غرافيك لشرح الخدمات والمنتجات",
+      "en": "Motion graphics and animated explainer videos"
+    },
+    "metaDescription": {
+      "ar": "اشرح فئات خدمتك أو مزايا منتجك بالموشن غرافيك. شاهد كيف قدمنا فئات بطاقات فلاي شام وأرسل المعلومات المعتمدة لطلب عرض سعر.",
+      "en": "Explain service tiers or product features through motion design. Watch the Fly Cham fare classes video and get a quote based on your approved content."
     }
   }
 ]

@@ -1,4 +1,5 @@
 const fs = require('fs');
+const services = require('../assets/services.json');
 const clients = JSON.parse(fs.readFileSync('assets/projects.json', 'utf8'));
 const metadata = JSON.parse(fs.readFileSync('assets/video-metadata.json', 'utf8'));
 const root = 'https://cinelogic.net';
@@ -7,7 +8,7 @@ const json = d => JSON.stringify(d, null, 2).replaceAll('<', '\\u003c');
 const route = (film, en) => `/${en ? 'en/' : ''}watch/${film.client}/${film.slug}/`;
 const duration = seconds => `PT${Math.floor(seconds / 60)}M${seconds % 60}S`;
 const films = clients.flatMap(g => g.projects.flatMap(p => p.films.filter(f => f.youtube || f.localFile).map(f => ({
-  ...f, client: g.slug, clientName: g.name, projectTitle: p.title,
+  ...f, project: p.slug, client: g.slug, clientName: g.name, projectTitle: p.title,
   thumbnail: f.youtube ? `https://i.ytimg.com/vi/${f.youtube}/hqdefault.jpg` : root + '/' + g.poster,
   metadata: metadata[f.youtube || f.localFile]
 }))));
@@ -30,7 +31,7 @@ function render(f, en) {
   const source = f.localFile ? root + '/' + f.localFile : `https://www.youtube-nocookie.com/embed/${f.youtube}?playsinline=1`;
   const clientRoute = f.client === 'cinelogic' ? (en ? '/en/#work' : '/#work') : `/${en ? 'en/' : ''}projects/${f.client}/`;
   const video = {'@type': 'VideoObject', '@id': self + '#video', name, description, thumbnailUrl: [f.thumbnail], uploadDate: m.uploadDate,
-    duration: duration(m.durationSeconds), inLanguage: lang, url: self, mainEntityOfPage: {'@id': self + '#webpage'},
+    duration: duration(m.durationSeconds), url: self, mainEntityOfPage: {'@id': self + '#webpage'},
     ...(f.localFile ? {contentUrl: source} : {embedUrl: source}),
     creator: {'@type': 'Organization', '@id': root + '/#organization', name: 'Cinelogic', url: root + '/'}
   };
@@ -43,6 +44,13 @@ function render(f, en) {
       {'@type': 'ListItem', position: 3, name: f.title[lang], item: self}
     ]}
   ]};
+  // Page locale and audio language are independent. Only label verified audio.
+  if (m.audioLanguage) video.inLanguage = m.audioLanguage;
+  const matches = services.filter(s => s.works.some(([client]) => client === f.client));
+  const service = matches.find(s => s.works.some(([c, p, film]) => c === f.client && p === f.project && film === f.slug))
+    || matches.find(s => s.works.some(([c, p]) => c === f.client && p === f.project))
+    || matches[0] || services.find(s => s.key === 'cinematic');
+  const home = en ? '/en/' : '/';
   const player = f.localFile
     ? `<video controls playsinline preload="metadata" poster="${esc(f.thumbnail)}" width="${width}" height="${height}" aria-label="${esc(name)}"><source src="/${f.localFile}" type="video/mp4"><a href="/${f.localFile}">${en ? 'Open the video' : 'افتح الفيديو'}</a></video>`
     : `<iframe src="${esc(source)}" title="${esc(name)}" width="${width}" height="${height}" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
@@ -59,9 +67,13 @@ function render(f, en) {
 <header class="case-header"><nav class="case-wrap case-nav" aria-label="${en ? 'Main navigation' : 'التنقل الرئيسي'}"><a class="case-brand" href="${en ? '/en/' : '/'}" aria-label="Cinelogic"><img class="case-logo" src="/assets/cinelogic-wordmark.svg" alt="Cinelogic" width="710" height="100"><img class="case-logo case-logo-light" src="/assets/cinelogic-wordmark-light-bg.svg" alt="Cinelogic" width="710" height="100"></a><div class="case-nav-links"><a href="${clientRoute}">${en ? 'Client portfolio' : 'ملف الأعمال'}</a><a class="case-language" href="${route(f, !en)}" lang="${en ? 'ar' : 'en'}" hreflang="${en ? 'ar' : 'en'}">${en ? 'العربية' : 'English'}</a></div></nav></header>
 <main class="watch-main case-wrap"><article><div class="watch-heading"><p class="case-kicker">${esc(f.clientName[i])}</p><h1>${esc(f.title[lang])}</h1></div>
 <figure class="watch-player${height > width ? ' watch-player-portrait' : ''}" style="--video-ratio:${width}/${height}">${player}<figcaption>${esc(name)}</figcaption></figure>
-<div class="watch-description"><p>${esc(description)}</p>${f.production ? `<p class="watch-credit">${esc(f.production[lang])}</p>` : ''}<p><a href="${clientRoute}">${en ? 'Explore the client portfolio' : 'استعرض ملف الأعمال'}</a>${f.youtube ? ` · <a href="https://www.youtube.com/watch?v=${f.youtube}" target="_blank" rel="noopener noreferrer">${en ? 'Watch on YouTube' : 'شاهد على يوتيوب'}</a>` : ''}</p></div>
+<div class="watch-description">
+<div class="film-next">
+<a class="quote-action" href="${home}#briefForm">${en ? 'Get a quote for a similar film' : 'اطلب عرض سعر لفيلم مشابه'}</a>
+<a href="${home}services/${service.slug}/">${esc(service.heading[lang])}</a>
+</div><p>${esc(description)}</p>${f.production ? `<p class="watch-credit">${esc(f.production[lang])}</p>` : ''}<p><a href="${clientRoute}">${en ? 'Explore the client portfolio' : 'استعرض ملف الأعمال'}</a>${f.youtube ? ` · <a href="https://www.youtube.com/watch?v=${f.youtube}" target="_blank" rel="noopener noreferrer">${en ? 'Watch on YouTube' : 'شاهد على يوتيوب'}</a>` : ''}</p></div>
 </article></main><footer class="case-wrap watch-footer"><a href="${en ? '/en/#contact' : '/#contact'}">${en ? 'Discuss a project with Cinelogic' : 'ناقش مشروعك مع سينيلوجيك'}</a><p>CINELOGIC · AI FILMMAKING &amp; CREATIVE STUDIO</p></footer>
-</body></html>\n`;
+<script defer src="/assets/brief.js"></script></body></html>\n`;
 }
 
 let videoSitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n';
