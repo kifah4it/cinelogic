@@ -20,7 +20,8 @@ const lines = [
   pair('watch/cinelogic/showreel/', 'مختارات الاستوديو', 'Studio reel'),
   '', '## Quotes and scope',
   '- Quotes depend on the creative brief, shots, versions, formats and approvals. Film lengths are running times, not production timelines.',
-  '- Email: info@cinelogic.net', '- [YouTube](https://www.youtube.com/@Cinelogicc)',
+  '- Email: info@cinelogic.net', '- [YouTube · Cinelogic](https://www.youtube.com/channel/UCGO_V4oyDXbZM0ylQEtKlvA)',
+  '- [Instagram](https://www.instagram.com/cinelogicc/)', '- [Facebook](https://www.facebook.com/Cinelogicc/)',
   pair('#briefForm', 'طلب عرض سعر', 'Request a quote'), pair('#faq', 'أسئلة العملاء', 'FAQ'),
   '', '## Portfolios and studio originals', ...data.map(g => pair('projects/'+g.slug+'/', ...g.name)), ''
 ];

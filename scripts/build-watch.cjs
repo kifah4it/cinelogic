@@ -14,17 +14,21 @@ const films = clients.flatMap(g => g.projects.flatMap(p => p.films.filter(f => f
 }))));
 films.push({
   client: 'cinelogic', slug: 'showreel', clientName: ['Cinelogic', 'Cinelogic'],
-  title: {ar: 'مختارات سينيلوجيك | العرض السينمائي', en: 'Cinelogic Showreel | Selected Films'},
+  title: {ar: 'مختارات سينيلوجيك | إعلانات وأفلام بالذكاء الاصطناعي', en: 'Cinelogic Showreel | AI Commercials and Short Films'},
   description: {ar: 'شاهد مختارات من أفلام وإعلانات سينيلوجيك في عرض يجمع أسلوب الاستوديو في الصورة والحركة والسرد البصري.', en: 'Watch selected Cinelogic films and commercials in a showreel of the studio’s approach to imagery, motion and visual storytelling.'},
   localFile: 'assets/videos/cinelogicc-showreel-web.mp4',
   thumbnail: root + '/assets/posters/cinelogicc-showreel-current.jpg',
   metadata: metadata['assets/videos/cinelogicc-showreel-web.mp4']
 });
 
+// Use a single film name in social previews, player labels, schema and the video sitemap.
+const filmName = (film, lang) => film.youtube === 'LtHCvjMZG3U'
+  ? film.clientName[lang === 'en' ? 1 : 0] + ' | ' + film.title[lang]
+  : film.title[lang];
 function render(f, en) {
   const lang = en ? 'en' : 'ar', i = en ? 1 : 0;
-  const self = root + route(f, en), name = f.clientName[i] + ' | ' + f.title[lang];
-  const title = name + ' | Cinelogic', description = f.description[lang];
+  const self = root + route(f, en), name = filmName(f, lang);
+  const title = f.client === 'cinelogic' ? name : name + ' | Cinelogic', description = f.description[lang];
   const m = f.metadata;
   if (!m || m.error || !m.uploadDate || !m.durationSeconds) throw Error('Missing verified video metadata: ' + f.slug);
   const width = m.width || 1280, height = m.height || 720;
@@ -33,6 +37,7 @@ function render(f, en) {
   const video = {'@type': 'VideoObject', '@id': self + '#video', name, description, thumbnailUrl: [f.thumbnail], uploadDate: m.uploadDate,
     duration: duration(m.durationSeconds), url: self, mainEntityOfPage: {'@id': self + '#webpage'},
     ...(f.localFile ? {contentUrl: source} : {embedUrl: source}),
+    ...(f.youtube && f.youtube !== 'LtHCvjMZG3U' ? {sameAs: 'https://www.youtube.com/watch?v=' + f.youtube} : {}),
     creator: {'@type': 'Organization', '@id': root + '/#organization', name: 'Cinelogic', url: root + '/'}
   };
   const graph = {'@context': 'https://schema.org', '@graph': [
@@ -51,6 +56,8 @@ function render(f, en) {
     || matches.find(s => s.works.some(([c, p]) => c === f.client && p === f.project))
     || matches[0] || services.find(s => s.key === 'cinematic');
   const home = en ? '/en/' : '/';
+  const study = ['company-i', 'fly-cham'].includes(f.client)
+    ? '<a href="' + home + 'case-studies/' + f.client + '/">' + (en ? 'Explore the case study' : 'اقرأ دراسة الحالة') + '</a>' : '';
   const player = f.localFile
     ? `<video controls playsinline preload="metadata" poster="${esc(f.thumbnail)}" width="${width}" height="${height}" aria-label="${esc(name)}"><source src="/${f.localFile}" type="video/mp4"><a href="/${f.localFile}">${en ? 'Open the video' : 'افتح الفيديو'}</a></video>`
     : `<iframe src="${esc(source)}" title="${esc(name)}" width="${width}" height="${height}" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
@@ -70,7 +77,7 @@ function render(f, en) {
 <div class="watch-description">
 <div class="film-next">
 <a class="quote-action" href="${home}#briefForm">${en ? 'Get a quote for a similar film' : 'اطلب عرض سعر لفيلم مشابه'}</a>
-<a href="${home}services/${service.slug}/">${esc(service.heading[lang])}</a>
+<a href="${home}services/${service.slug}/">${esc(service.heading[lang])}</a>${study}
 </div><p>${esc(description)}</p>${f.production ? `<p class="watch-credit">${esc(f.production[lang])}</p>` : ''}<p><a href="${clientRoute}">${en ? 'Explore the client portfolio' : 'استعرض ملف الأعمال'}</a>${f.youtube ? ` · <a href="https://www.youtube.com/watch?v=${f.youtube}" target="_blank" rel="noopener noreferrer">${en ? 'Watch on YouTube' : 'شاهد على يوتيوب'}</a>` : ''}</p></div>
 </article></main><footer class="case-wrap watch-footer"><a href="${en ? '/en/#contact' : '/#contact'}">${en ? 'Discuss a project with Cinelogic' : 'ناقش مشروعك مع سينيلوجيك'}</a><p>CINELOGIC · AI FILMMAKING &amp; CREATIVE STUDIO</p></footer>
 <script defer src="/assets/brief.js"></script></body></html>\n`;
@@ -82,7 +89,7 @@ for (const f of films) for (const en of [false, true]) {
   const lang = en ? 'en' : 'ar', self = root + route(f, en), dir = route(f, en).slice(1);
   fs.mkdirSync(dir, {recursive: true}); fs.writeFileSync(dir + 'index.html', render(f, en));
   links.push(`<url><loc>${self}</loc><xhtml:link rel="alternate" hreflang="ar" href="${root + route(f, false)}"/><xhtml:link rel="alternate" hreflang="en" href="${root + route(f, true)}"/><xhtml:link rel="alternate" hreflang="x-default" href="${root + route(f, false)}"/></url>`);
-  videoSitemap += `<url><loc>${self}</loc><video:video><video:thumbnail_loc>${esc(f.thumbnail)}</video:thumbnail_loc><video:title>${esc(f.clientName[en ? 1 : 0] + ' | ' + f.title[lang])}</video:title><video:description>${esc(f.description[lang])}</video:description><video:duration>${f.metadata.durationSeconds}</video:duration><video:publication_date>${f.metadata.uploadDate}</video:publication_date>${f.localFile ? `<video:content_loc>${root}/${f.localFile}</video:content_loc>` : `<video:player_loc>${esc(`https://www.youtube-nocookie.com/embed/${f.youtube}?playsinline=1`)}</video:player_loc>`}</video:video></url>\n`;
+  videoSitemap += `<url><loc>${self}</loc><video:video><video:thumbnail_loc>${esc(f.thumbnail)}</video:thumbnail_loc><video:title>${esc(filmName(f, lang))}</video:title><video:description>${esc(f.description[lang])}</video:description><video:duration>${f.metadata.durationSeconds}</video:duration><video:publication_date>${f.metadata.uploadDate}</video:publication_date>${f.localFile ? `<video:content_loc>${root}/${f.localFile}</video:content_loc>` : `<video:player_loc>${esc(`https://www.youtube-nocookie.com/embed/${f.youtube}?playsinline=1`)}</video:player_loc>`}</video:video></url>\n`;
 }
 fs.writeFileSync('video-sitemap.xml', videoSitemap + '</urlset>\n');
 // Advertise videos on their primary watch URLs, rather than collection pages.
