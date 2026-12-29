@@ -4,19 +4,76 @@
   const track = (event, channel) => {
     // Only categorical events. Never send form answers or WhatsApp URLs to analytics.
     (window.dataLayer ||= []).push({event, channel, page_lang: en ? 'en' : 'ar', page_path: location.pathname});
+    if (!window.fetch || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+    const parts = location.pathname.replace(/^\/(en\/)?/,'').split('/');
+    const section = parts[0] || 'home';
+    const sector = document.getElementById('planner')?.elements.sector.value ||
+      (section === 'industries' ? parts[1] : 'other');
+    // Send enumerated labels only. No query strings, referrer, cookies, budgets or form text.
+    fetch('/_events/lead',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
+      keepalive:true,mode:'same-origin',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({event,language:en?'en':'ar',section,sector,channel})
+    }).catch(()=>{});
   };
   document.addEventListener('click', event => {
     const a = event.target.closest('a[href]');
     if (!a) return;
     if (a.hash === '#briefForm' || a.hash === '#contact') track('quote_click', a.dataset.cta || 'contact');
-    else if (a.hostname === 'wa.me') track('whatsapp_click', a.hasAttribute('data-wa') ? 'brief' : 'direct');
+    else if (a.origin === location.origin && /\/estimate\/$/.test(a.pathname)) track('planner_click','planner');
+    else if (a.hostname === 'wa.me') track('whatsapp_click', a.hasAttribute('data-plan') ? 'planner' : a.hasAttribute('data-wa') ? 'brief' : 'direct');
     else if (a.protocol === 'mailto:') track('email_click', 'direct');
   });
+  const planner = document.querySelector('#planner');
+  if (planner) {
+    const fields = planner.elements;
+    const key = new URLSearchParams(location.search).get('sector');
+    if (key && Array.from(fields.sector.options).some(o => o.value === key)) {
+      fields.sector.value = key;
+      const alt = document.querySelector('a.case-language');
+      if (alt) alt.search = '?sector=' + key;
+    }
+    const t = (ar, english) => en ? english : ar;
+    const result = planner.querySelector('output');
+    const send = planner.querySelector('[data-plan]');
+    const usd = x => 'USD ' + x.toFixed(2);
+    function recalculate() {
+      const count = Number(fields.ads.value);
+      const sec = Number(fields.seconds.value);
+      const versions = count * ({pair:2,all:3}[fields.format.value] || 1) * (fields.language.value === 'both' ? 2 : 1);
+      const budget = fields.budget.valueAsNumber;
+      const hasBudget = Number.isFinite(budget);
+      const valid = fields.budget.validity.valid;
+      const output = [t('عدد النسخ للتسليم','Final files') + ' · ' + versions,
+        t('مدة المحتوى قبل نسخ اللغات والمقاسات','Original footage before adaptations') + ' · ' + (sec*count) + t(' ثانية',' sec')];
+      if (!valid) output.push(t('تحقق من الميزانية المدخلة.','Check the budget amount.'));
+      else if (hasBudget && budget < 35) output.push(t('ميزانيتك أقل من سعر البداية البالغ 35 دولارا.','Your budget is below the US$35 starting price.'));
+      else if (hasBudget) output.push(t('حصة كل إعلان من ميزانيتك بالتساوي','Your budget per ad if split evenly') + ' · ' + usd(budget/count));
+      else output.push(t('السعر المبدئي للمشروع · 35 دولارا','Project starting price · US$35'));
+      result.textContent = output.join('\n');
+      send.hidden = !valid;
+      if (!valid) {send.removeAttribute('href');return;}
+      const lines = [t('مرحبا سينيلوجيك، أريد عرض سعر لهذه الخطة.','Hello Cinelogic, please quote this plan.')];
+      for (const field of planner.querySelectorAll('select')) {
+        lines.push(field.parentElement.firstChild.textContent.trim()+' · '+field.selectedOptions[0].textContent);
+      }
+      lines.push(output[0]);
+      if (hasBudget) lines.push(t('ميزانيتي الإجمالية المقترحة','Proposed total budget')+' · '+usd(budget));
+      const link = new URL('https://wa.me/963994412211');
+      link.searchParams.set('text',lines.join('\n'));
+      send.href=link.href;
+    }
+    planner.addEventListener('submit',e => e.preventDefault());
+    planner.addEventListener('input',recalculate);
+    planner.addEventListener('change',recalculate);
+    planner.addEventListener('input',()=>track('planner_start','planner'),{once:true});
+    recalculate();
+    planner.hidden=false;
+  }
   if (!form) return;
 
   // Carry only a first-party public film or service path, never the query string.
   const from = document.referrer ? new URL(document.referrer) : null;
-  const reference = from?.origin === location.origin && /^\/(?:en\/)?(?:watch\/[a-z0-9-]+|services)\/[a-z0-9-]+\/$/.test(from.pathname)
+  const reference = from?.origin === location.origin && /^\/(?:en\/)?(?:watch\/[a-z0-9-]+|services|industries|case-studies)\/[a-z0-9-]+\/$/.test(from.pathname)
     ? from.pathname : '';
   const link = form.querySelector('[data-wa]');
   const submit = form.querySelector('button[type=submit]');

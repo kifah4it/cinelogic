@@ -1,6 +1,37 @@
-// Only video requests invoke this worker; pages retain native static-asset routing.
+// Static pages keep native asset routing. Record only allowlisted funnel categories.
+const fields = {
+  event: ['quote_click','whatsapp_click','email_click','brief_start','brief_ready','planner_click','planner_start','diagnostic'],
+  language: ['ar','en'],
+  section: ['home','estimate','projects','services','watch','case-studies','industries'],
+  channel: ['contact','hero','brief','direct','form','planner','service','watch','film','diagnostic'],
+  sector: ['products','real-estate','restaurants','ecommerce','other']
+};
+async function lead(request, url) {
+  const end = status => new Response(null,{status,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+  if (request.method !== 'POST') return end(405);
+  if (request.headers.get('Origin') !== url.origin || url.search) return end(403);
+  if (request.headers.get('Content-Type') !== 'application/json') return end(415);
+  if (!request.body || Number(request.headers.get('Content-Length')) > 300) return end(413);
+  const stream=request.body.getReader();
+  let raw='';
+  for (;;) {
+    const {done,value}=await stream.read();
+    if (done) break;
+    if (raw.length+value.length>300) {stream.cancel();return end(413)}
+    raw+=new TextDecoder().decode(value);
+  }
+  let data;
+  try {data=JSON.parse(raw)} catch {return end(400)}
+  if (!data || Object.keys(data).length!==Object.keys(fields).length ||
+      !Object.entries(fields).every(([k,allowed])=>allowed.includes(data[k]))) return end(400);
+  if ((data.event==='diagnostic')!==(data.channel==='diagnostic')) return end(400);
+  console.log({message:data.event==='diagnostic'?'cinelogic_test':'cinelogic_funnel',...data});
+  return end(204);
+}
 export default {
   async fetch(request, env) {
+    const url=new URL(request.url);
+    if (url.pathname==='/_events/lead') return lead(request,url);
     const fullRequest = new Request(request);
     fullRequest.headers.delete('Range');
     fullRequest.headers.delete('If-Range');
