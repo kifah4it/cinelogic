@@ -157,8 +157,8 @@
     }
   ]
 }</script>
-  <link rel="preload" as="font" href="/assets/fonts/cairo-latin.woff2" type="font/woff2" crossorigin>
   <link class="ar" rel="preload" as="font" href="/assets/fonts/cairo-arabic.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="/assets/fonts/cairo-latin.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts/fonts.css">
   <style>
     :root{
@@ -436,7 +436,17 @@
 .hero .quote-links .btn-gold{color:#101010;background:#efb678}
 .hero .quote-links a:hover{box-shadow:0 0 0 2px #fff}
 .hero .hero-reel-actions a{color:#fff}
-.hero .hero-kicker,.hero-intro p{text-wrap:balance}
+@media(min-width:701px){.hero .hero-kicker,.hero-intro p{text-wrap:balance}}
+/* Keep the first mobile layout on one type family. Avoid repeated shaping
+   while the variable face loads and offscreen cards become visible. */
+@media(max-width:700px){
+  :root{--mono:var(--ar)}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero-intro p{font-weight:400}
+  .hero .hero-kicker,.hero-intro p{max-inline-size:34rem}
+  .hero-center{min-width:0;width:100%}
+  .service-grid>.service{content-visibility:auto;contain-intrinsic-block-size:auto 235px}
+}
 #briefForm{scroll-margin-top:20px}
 #briefForm :is(input,select){font-size:1rem;min-height:48px}
 #briefForm label{font-size:.9rem}
@@ -463,6 +473,7 @@
     body[data-theme="cream"] :is(.sector-list b,.entry-tools a){color:#784311}
     .entry-tools{display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap;margin-block:22px}
     .entry-tools a{font-weight:700;text-decoration:underline;text-underline-offset:5px;padding-block:9px}
+    .hero .hero-price{display:block;color:#ffdab3;font-weight:700;font-size:1.17em;margin-bottom:5px;text-decoration:underline;text-underline-offset:4px}
     .hero .start-price{display:inline-block;color:#ffdab3;font-size:.9rem;font-weight:700;margin-top:12px;margin-bottom:14px;text-underline-offset:4px;text-decoration:underline}
     @media(max-width:540px){.hero .start-price{margin-top:6px}.hero-center{padding-bottom:56px}}
   </style>
@@ -487,12 +498,12 @@
         </div>
         <div class="hero-intro">
           <h1 class="hero-kicker" id="heroTitle"><span class="ar">إنتاج إعلانات بالذكاء الاصطناعي للمنتجات والعلامات التجارية</span><span class="en">AI commercial production for brands and agencies</span></h1>
-          <p><span class="ar">من صورة منتجك إلى إعلان جاهز للنشر. نكتب الفكرة ونخرج المشاهد ونراجع تفاصيل العبوة معك.</span><span class="en">From product photos to a campaign-ready film. We write the concept, direct each shot and check product details with you.</span></p>
+          <p><span class="ar">من صورة منتجك إلى إعلان جاهز للنشر. نكتب الفكرة ونخرج المشاهد ونراجع تفاصيل العبوة معك.</span><span class="en"><a class="hero-price" href="/en/estimate/">Projects starting at $35</a>For Company I, we followed a fragrance from the bottle to the first spray.</span></p>
           <div class="quote-links">
             <a class="btn-gold" data-cta="hero" href="#briefForm"><span class="ar">اطلب عرض سعر</span><span class="en">Request a quote</span></a>
-            <a class="btn-outline" href="#work"><span class="ar">شاهد أعمالنا</span><span class="en">Explore our work</span></a>
+            <a class="btn-outline ar" href="#work">شاهد أعمالنا</a><a class="btn-outline en" href="/en/case-studies/company-i/">Company I case study</a>
           </div>
-          <a class="start-price ar" href="/estimate/">تبدأ المشاريع من 35 دولارا · خطط لميزانيتك</a><a class="start-price en" href="/en/estimate/">Projects from US$35 · Plan your budget</a>
+          <a class="start-price ar" href="/estimate/">تبدأ المشاريع من 35 دولارا · خطط لميزانيتك</a><a class="start-price en" href="/en/estimate/">Plan your budget</a>
         </div>
         <div class="hero-reel-actions">
           <button class="hero-audio-btn" id="showreelPlayback" type="button"><span class="ar">تشغيل العرض</span><span class="en">Play reel</span></button>
@@ -737,17 +748,21 @@
       showreel.cancelVideoFrameCallback(wordmarkFrame);
       wordmarkFrame = null;
     }
-    new ResizeObserver(([entry]) => {
-      const scale = Math.min(devicePixelRatio, 1.5);
-      wordmarkCanvas.width = Math.max(1, Math.round(entry.contentRect.width * scale));
-      wordmarkCanvas.height = Math.max(1, Math.round(entry.contentRect.height * scale));
-      drawWordmarkFrame();
-    }).observe(wordmark);
-    new IntersectionObserver(([entry]) => {
-      reelOnScreen = entry.isIntersecting;
-      if (reelOnScreen) startWordmarkFrames();
-      else stopWordmarkFrames();
-    }).observe(wordmark);
+    // Poster-only visits never need canvas buffers or frame observers.
+    function observeReel() {
+      new ResizeObserver(([entry]) => {
+        const scale = Math.min(devicePixelRatio, 1.5);
+        wordmarkCanvas.width = Math.max(1, Math.round(entry.contentRect.width * scale));
+        wordmarkCanvas.height = Math.max(1, Math.round(entry.contentRect.height * scale));
+        drawWordmarkFrame();
+      }).observe(wordmark);
+      new IntersectionObserver(([entry]) => {
+        reelOnScreen = entry.isIntersecting;
+        if (reelOnScreen) startWordmarkFrames();
+        else stopWordmarkFrames();
+      }).observe(wordmark);
+    }
+    showreel.addEventListener('loadedmetadata', observeReel, {once:true});
     showreel.addEventListener('loadeddata', drawWordmarkFrame);
     showreel.addEventListener('playing', startWordmarkFrames);
     showreel.addEventListener('pause', stopWordmarkFrames);
