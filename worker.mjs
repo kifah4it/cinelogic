@@ -2,7 +2,7 @@
 const fields = {
   event: ['quote_click','whatsapp_click','email_click','brief_start','brief_ready','planner_click','planner_start','diagnostic'],
   language: ['ar','en'],
-  section: ['home','estimate','projects','services','watch','case-studies','industries'],
+  section: ['home','estimate','projects','services','watch','case-studies','industries','ai-vs-traditional-ads'],
   channel: ['contact','hero','brief','direct','form','planner','service','watch','film','diagnostic'],
   sector: ['products','real-estate','restaurants','ecommerce','other']
 };
