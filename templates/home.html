@@ -99,7 +99,7 @@
           "name": "كم يكلف إعلان بالذكاء الاصطناعي مدته 30 ثانية؟",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "يعتمد السعر على عدد المشاهد ودقة ظهور المنتج والحركة والصوت والنسخ المطلوبة. لتسعير إعلان مدته 30 ثانية، أرسل صورة المنتج والمنصة واللغة وموعد الإطلاق، وحدد إن كنت تحتاج نسخة واحدة أو أكثر."
+            "text": "تبدأ أسعار المشاريع من 35 دولارا. يعتمد سعر إعلان مدته 30 ثانية على عدد المشاهد ودقة ظهور المنتج والحركة والصوت والنسخ المطلوبة. لتسعير إعلان مدته 30 ثانية، أرسل صورة المنتج والمنصة واللغة وموعد الإطلاق، وحدد إن كنت تحتاج نسخة واحدة أو أكثر."
           }
         },
         {
@@ -157,6 +157,8 @@
     }
   ]
 }</script>
+  <link rel="preload" as="font" href="/assets/fonts/cairo-latin.woff2" type="font/woff2" crossorigin>
+  <link class="ar" rel="preload" as="font" href="/assets/fonts/cairo-arabic.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts/fonts.css">
   <style>
     :root{
@@ -442,6 +444,27 @@
 #briefForm a{margin-block-start:10px}
 #briefForm [hidden]{display:none!important}
 @media(max-width:600px){.hero-center{padding:88px 14px 82px}.hero-intro{margin-top:16px}.hero .hero-reel-actions>*{padding:6px 8px}.hero .quote-links a{font-size:.9rem}.hero .hero-reel-actions{row-gap:4px}}
+    /* Keep hash targets in the layout, skip initial shaping of offscreen text. */
+    @supports (content-visibility:auto){
+      main>:is(.section,.contact,.brand-strip,.ticker):not(:target):not(:focus-within){content-visibility:auto;contain-intrinsic-block-size:auto 680px}
+      .ticker{contain-intrinsic-block-size:auto 65px}.brand-strip{contain-intrinsic-block-size:auto 160px} #contact{contain-intrinsic-block-size:auto 950px}
+      #work{contain-intrinsic-block-size:auto 1120px}
+      @media(max-width:700px){
+        #services,#process,#work{contain-intrinsic-block-size:auto 1880px}
+        #plans,#about,#founder{contain-intrinsic-block-size:auto 920px}
+      }
+    }
+    .sector-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px}
+    .sector-list a{display:grid;gap:8px;border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--panel)}
+    .sector-list a:hover,.sector-list a:focus-visible{border-color:var(--gold)}
+    .sector-list small{color:var(--text);font-size:.9rem}
+    .sector-list strong{font-size:1.18rem}
+    .sector-list b,.entry-tools a{color:var(--gold2)}
+    body[data-theme="cream"] :is(.sector-list b,.entry-tools a){color:#784311}
+    .entry-tools{display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap;margin-block:22px}
+    .entry-tools a{font-weight:700;text-decoration:underline;text-underline-offset:5px;padding-block:9px}
+    .hero .start-price{display:inline-block;color:#ffdab3;font-size:.9rem;font-weight:700;margin-top:12px;margin-bottom:14px;text-underline-offset:4px;text-decoration:underline}
+    @media(max-width:540px){.hero .start-price{margin-top:6px}.hero-center{padding-bottom:56px}}
   </style>
 <link rel="preload" as="image" href="/assets/posters/cinelogicc-showreel-current.jpg" fetchpriority="high"><link rel="preload" as="image" href="/assets/cinelogic-wordmark.svg" fetchpriority="high"></head>
 <body>
@@ -451,7 +474,7 @@
       <img class="brand-wordmark light-bg" src="/assets/cinelogic-wordmark-light-bg.svg" alt="" width="710" height="100">
     </a>
     <button class="menu-btn" id="menuBtn" type="button" aria-controls="navLinks" aria-expanded="false"><span class="ar">القائمة</span><span class="en">Menu</span></button>
-    <nav class="nav-links" id="navLinks"><a href="#services"><span class="ar">خدماتنا</span><span class="en">Services</span></a><a href="#work"><span class="ar">أعمالنا</span><span class="en">Selected Work</span></a><a href="#process"><span class="ar">طريقة العمل</span><span class="en">Process</span></a><a href="#founder"><span class="ar">المؤسس</span><span class="en">Founder</span></a><a href="#plans"><span class="ar">نماذج التعاون</span><span class="en">Engagement</span></a><a class="nav-cta" href="#contact"><span class="ar">ابدأ مشروعك ←</span><span class="en">Start a Project →</span></a><a class="lang-btn" id="langBtn" href="/en/" lang="en" hreflang="en" aria-label="EN — Switch to English">EN</a><button class="theme-btn" id="themeBtn" type="button" aria-label="التبديل إلى المظهر الكريمي" title="التبديل إلى المظهر الكريمي" aria-pressed="false"><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.4A8.5 8.5 0 0 1 8.6 3.6 8.5 8.5 0 1 0 20.4 15.4Z"/></svg></button></nav>
+    <nav class="nav-links" id="navLinks"><a href="#services"><span class="ar">خدماتنا</span><span class="en">Services</span></a><a href="#work"><span class="ar">أعمالنا</span><span class="en">Selected Work</span></a><a href="#industries"><span class="ar">القطاعات</span><span class="en">Industries</span></a><a href="#founder"><span class="ar">المؤسس</span><span class="en">Founder</span></a><a href="#plans"><span class="ar">نماذج التعاون</span><span class="en">Engagement</span></a><a class="nav-cta" href="#contact"><span class="ar">ابدأ مشروعك ←</span><span class="en">Start a Project →</span></a><a class="lang-btn" id="langBtn" href="/en/" lang="en" hreflang="en" aria-label="EN — Switch to English">EN</a><button class="theme-btn" id="themeBtn" type="button" aria-label="التبديل إلى المظهر الكريمي" title="التبديل إلى المظهر الكريمي" aria-pressed="false"><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.4A8.5 8.5 0 0 1 8.6 3.6 8.5 8.5 0 1 0 20.4 15.4Z"/></svg></button></nav>
   </div></header>
   <main>
     <section class="hero" id="home" tabindex="-1" aria-labelledby="heroTitle">
@@ -469,6 +492,7 @@
             <a class="btn-gold" data-cta="hero" href="#briefForm"><span class="ar">اطلب عرض سعر</span><span class="en">Request a quote</span></a>
             <a class="btn-outline" href="#work"><span class="ar">شاهد أعمالنا</span><span class="en">Explore our work</span></a>
           </div>
+          <a class="start-price ar" href="/estimate/">تبدأ المشاريع من 35 دولارا · خطط لميزانيتك</a><a class="start-price en" href="/en/estimate/">Projects from US$35 · Plan your budget</a>
         </div>
         <div class="hero-reel-actions">
           <button class="hero-audio-btn" id="showreelPlayback" type="button"><span class="ar">تشغيل العرض</span><span class="en">Play reel</span></button>
@@ -491,6 +515,7 @@
         <a class="service" href="/services/motion-design/" data-service-ar="/services/motion-design/" data-service-en="/en/services/motion-design/"><span class="num"><span class="ar">06 / موشن</span><span class="en">06 / MOTION</span></span><span class="service-icon" aria-hidden="true">↗</span><h3><span class="ar">موشن غرافيك وحلول بصرية</span><span class="en">Motion Design & Visuals</span></h3><p><span class="ar">عناصر متحركة ومشاهد توضيحية تعزّز الفكرة وتخدم هوية المشروع.</span><span class="en">Motion elements and visual explainers that support the idea and project identity.</span></p><span class="service-action"><span class="ar">اكتشف الخدمة</span><span class="en">Explore the service</span><span aria-hidden="true">↓</span></span></a>
       </div>
     </div></section>
+    <!-- industry-links -->
     <section class="section work-section" id="work" tabindex="-1" aria-labelledby="workHeading"><div class="wrap">
       <div class="section-head"><div><div class="eyebrow"><span class="ar">مختارات من أعمالنا</span><span class="en">SELECTED PROJECTS</span></div><h2 id="workHeading"><span class="ar">أفكار صُممت لتُرى وتُحكى.</span><span class="en">Ideas made to be seen and remembered.</span></h2></div><p><span class="ar">هذه نماذج مختارة من أرشيف أوسع، ولا تشمل جميع أعمالنا. اخترنا مشاريع متنوعة لتعطيك لمحة عن أسلوب Cinelogic في الإعلان والسرد والطيران.</span><span class="en">These selected examples offer a glimpse of Cinelogic’s wider portfolio and approach to advertising, storytelling and aviation.</span></p></div>
       <div class="filter-row" role="group" aria-label="تصفية الأعمال" data-aria-en="Filter projects"><button class="filter active" data-filter="all"><span class="ar">الكل</span><span class="en">All</span></button><button class="filter" data-filter="aviation"><span class="ar">الطيران</span><span class="en">Aviation</span></button><button class="filter" data-filter="corporate"><span class="ar">مؤسسات وخدمات</span><span class="en">Organizations & Services</span></button><button class="filter" data-filter="digital"><span class="ar">رقمي وسياحي</span><span class="en">Digital & Tourism</span></button><button class="filter" data-filter="beauty"><span class="ar">الجمال والعناية</span><span class="en">Beauty &amp; Care</span></button><button class="filter" data-filter="design"><span class="ar">ديكور وإضاءة</span><span class="en">Interiors</span></button><button class="filter" data-filter="health"><span class="ar">صحة ورعاية</span><span class="en">Healthcare</span></button><button class="filter" data-filter="brand"><span class="ar">قصص العلامات</span><span class="en">Brand Stories</span></button><button class="filter" data-filter="originals"><span class="ar">أعمالنا الأصلية</span><span class="en">Originals</span></button></div>
@@ -547,7 +572,7 @@
     <section class="section founder" id="founder"><div class="wrap founder-grid"><div class="founder-photo"><img src="/assets/joudx-deeb.webp" alt="Joudx Deeb" loading="lazy" width="1152" height="1536"></div><div class="founder-copy"><div class="eyebrow"><span class="ar">العقل الإبداعي خلف Cinelogic</span><span class="en">THE CREATIVE MIND BEHIND CINELOGIC</span></div><h2>Joudx Deeb</h2><div class="founder-role"><span class="ar">المؤسس والمدير الإبداعي</span><span class="en">FOUNDER & CREATIVE DIRECTOR</span></div><blockquote class="founder-quote"><span class="quote-mark" aria-hidden="true">“</span><span class="ar"><strong class="quote-lead">أؤمن بأن التقنية لا تصنع الفن، بل تمنحه أجنحة؛</strong> والذكاء الاصطناعي بلا رؤية إخراجية مجرد أداة صامتة. في Cinelogic، نمنح الخيال روحاً، ونسخّر أدوات المستقبل لنصنع حكايات بصرية متماسكة تترك أثراً حقيقياً في وجدان المشاهد.</span><span class="en"><strong class="quote-lead">Technology doesn’t create art—it gives it wings.</strong> Without deliberate direction, AI is just a silent tool. At Cinelogic, we bring vision to life, leveraging cutting-edge technology to craft cinematic stories that truly resonate.</span></blockquote><p><span class="ar">يقود جودكس ديب تطوير الأفكار والإخراج الإبداعي في Cinelogic، من صياغة المعالجة والسيناريو إلى توجيه المشاهد ومراجعة اتساق الهوية. يدمج أدوات الذكاء الاصطناعي ضمن سير إنتاج مدروس، لتبقى القصة والقرار الإبداعي في المقدمة.</span><span class="en">Joudx Deeb leads creative development and direction at Cinelogic, from shaping treatments and scripts to guiding scenes and reviewing visual continuity. He integrates AI tools into a deliberate production workflow, keeping story and creative judgment at the center.</span></p><div class="founder-signature">CINELOGIC · JOUDX DEEB</div></div></div></section>
 <section class="section" id="faq" aria-labelledby="faqTitle"><div class="wrap"><div class="section-head"><div><div class="eyebrow"><span class="ar">أسئلة قبل البداية</span><span class="en">BEFORE WE START</span></div><h2 id="faqTitle"><span class="ar">عن الاستوديو وإنتاج مشروعك</span><span class="en">About the studio and your project</span></h2></div></div><div class="faq-list">
 <details open><summary><span class="ar">ما الذي ينتجه استوديو سينيلوجيك؟</span><span class="en">What does Cinelogic produce?</span></summary><p><span class="ar">سينيلوجيك استوديو في دمشق أسسه جودكس ديب لإنتاج الإعلانات وأفلام المنتجات والشركات بالذكاء الاصطناعي. يشمل العمل تطوير الفكرة والسيناريو والإخراج والمونتاج والصوت والتسليم.</span><span class="en">Cinelogic is a Damascus-based studio founded by Joudx Deeb. We produce AI-assisted commercials, product videos and corporate films, from concept and script to direction, editing, sound and delivery.</span></p></details>
-<details><summary><span class="ar">كم يكلف إعلان بالذكاء الاصطناعي مدته 30 ثانية؟</span><span class="en">How much does a 30-second AI commercial cost?</span></summary><p><span class="ar">يعتمد السعر على عدد المشاهد ودقة ظهور المنتج والحركة والصوت والنسخ المطلوبة. لتسعير إعلان مدته 30 ثانية، أرسل صورة المنتج والمنصة واللغة وموعد الإطلاق، وحدد إن كنت تحتاج نسخة واحدة أو أكثر.</span><span class="en">The quote depends on shot count, product accuracy, motion, sound and the number of versions. Send a product image, target platform, language and launch date, plus the number of cuts you need.</span></p></details>
+<details><summary><span class="ar">كم يكلف إعلان بالذكاء الاصطناعي مدته 30 ثانية؟</span><span class="en">How much does a 30-second AI commercial cost?</span></summary><p><span class="ar">تبدأ أسعار المشاريع من 35 دولارا. يعتمد سعر إعلان مدته 30 ثانية على عدد المشاهد ودقة ظهور المنتج والحركة والصوت والنسخ المطلوبة. لتسعير إعلان مدته 30 ثانية، أرسل صورة المنتج والمنصة واللغة وموعد الإطلاق، وحدد إن كنت تحتاج نسخة واحدة أو أكثر.</span><span class="en">Projects start at US$35. A 30-second ad is quoted based on shot count, product accuracy, motion, sound and the number of versions. Send a product image, target platform, language and launch date, plus the number of cuts you need.</span></p></details>
 <details><summary><span class="ar">كم يستغرق إنتاج الإعلان؟</span><span class="en">How long does production take?</span></summary><p><span class="ar">نحدد موعد التسليم بعد مراجعة عدد المشاهد والنسخ ومواعيد الموافقة. إذا كان لديك موعد إطلاق ثابت، اذكره في الطلب لنحدد موعد اعتماد الفكرة والنسخة الأولى والتسليم النهائي.</span><span class="en">We schedule production after reviewing the shots, versions and approval windows. Share your launch date so we can plan concept approval, the first cut and final delivery.</span></p></details>
 <details><summary><span class="ar">كيف تحافظون على شكل المنتج وشعاره؟</span><span class="en">How do you keep the product and logo accurate?</span></summary><p><span class="ar">نبدأ بصور العبوة وملف الشعار والنص المعتمد. نراجع اللون والشكل والكتابة بين اللقطات. عندما تتطلب اللقطة تطابقا دقيقا، يمكن تركيب صورة المنتج الأصلية في المشهد ضمن نطاق متفق عليه.</span><span class="en">We work from packaging photos, original artwork and approved copy. We check shape, colour and lettering across shots. Where exact reproduction matters, compositing the real pack into the scene can be scoped separately.</span></p></details>
 <details><summary><span class="ar">متى أختار التصوير التقليدي أو الذكاء الاصطناعي؟</span><span class="en">Should I choose live action or AI?</span></summary><p><span class="ar">اختر التصوير لتوثيق أداء منتج فعلي أو شهادة عميل حقيقية. يناسب الذكاء الاصطناعي المشاهد التخيلية والبيئات التي يصعب تصويرها. ويمكن دمج المنتج المصور مع خلفية مولدة.</span><span class="en">Use live action to document actual product performance or a real customer testimonial. AI works well for imagined settings and hard-to-stage scenes. A hybrid approach can place a filmed product in a generated environment.</span></p></details>
@@ -681,12 +706,14 @@
     const reelError = document.getElementById('showreelError');
     const wordmark = document.getElementById('heroWordmark');
     const wordmarkCanvas = document.getElementById('heroWordmarkVideo');
-    const wordmarkContext = wordmarkCanvas.getContext('2d');
+    let wordmarkContext;
     let wordmarkFrame = null;
     let reelOnScreen = true;
 
     function drawWordmarkFrame() {
-      if (!wordmarkContext || !wordmark.naturalWidth || showreel.readyState < 2) return;
+      if (!wordmark.naturalWidth || showreel.readyState < 2) return;
+      wordmarkContext ||= wordmarkCanvas.getContext('2d');
+      if (!wordmarkContext) return;
       const { width, height } = wordmarkCanvas;
       const scale = Math.max(width / showreel.videoWidth, height / showreel.videoHeight);
       const videoWidth = showreel.videoWidth * scale;
