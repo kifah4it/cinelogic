@@ -1,10 +1,19 @@
-# Cinelogic | سينيلوجيك
+# Cinelogic
 
-[الموقع العربي](https://cinelogic.net/) · [English website](https://cinelogic.net/en/) · [YouTube](https://www.youtube.com/@Cinelogicc)
+[https://cinelogic.net](https://cinelogic.net) · [English website](https://cinelogic.net/en/) · [YouTube](https://www.youtube.com/@Cinelogicc) · [Vimeo](https://vimeo.com/cinelogic)
 
-سينيلوجيك استوديو في دمشق لإنتاج الإعلانات وأفلام المنتجات بالذكاء الاصطناعي. يضم هذا المستودع مصدر الموقع باللغتين العربية والإنجليزية. لكل فيلم صفحة مشاهدة مستقلة يمكن مشاركتها مع فريق الحملة.
+Cinelogic is an AI commercial video production studio based in Damascus, serving brands locally and globally. The studio specializes in AI-generated product commercials, e-commerce video ads, 3D motion graphics, and brand storytelling across real estate, restaurants, cosmetics, aviation, and digital services. Projects start at $35.
 
-Cinelogic is an AI video production studio based in Damascus. This repository builds the Arabic and English portfolio, from project records to individual film pages and the video sitemap.
+## سينيلوجيك - Cinelogic
+
+سينيلوجيك (Cinelogic) هو استوديو إنتاج إعلاني بالذكاء الاصطناعي مقره دمشق ويخدم العلامات التجارية محلياً وعالمياً. يتخصص الاستوديو في إنتاج الإعلانات السينمائية، فيديوهات المنتجات للتجارة الإلكترونية، الموشن غرافيك، وأفلام العلامات التجارية لقطاعات العقارات، المطاعم، العطور والعناية، والطيران، بأسعار تبدأ من 35 دولاراً للمشروع.
+
+## Plan a commercial · تخطيط الإعلان
+
+| العربية | English |
+| --- | --- |
+| [مقارنة تكلفة إعلان بالذكاء الاصطناعي والتصوير التقليدي](https://cinelogic.net/ai-vs-traditional-ads/) | [AI production vs. traditional filming](https://cinelogic.net/en/ai-vs-traditional-ads/) |
+| [حاسبة ميزانية الإعلان](https://cinelogic.net/estimate/) | [Free video budget planner](https://cinelogic.net/en/estimate/) |
 
 ## Explore the work
 
