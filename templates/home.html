@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preload" as="image" href="/assets/videos/hero-preview.webp" fetchpriority="high">
   <meta name="theme-color" id="themeColor" content="#0B0B0C">
   <link rel="canonical" href="https://cinelogic.net/">
   <link rel="alternate" hreflang="ar" href="https://cinelogic.net/"><link rel="alternate" hreflang="en" href="https://cinelogic.net/en/"><link rel="alternate" hreflang="x-default" href="https://cinelogic.net/">
@@ -420,7 +421,16 @@
     body:not(.english) .en{display:none!important}body.english .ar{display:none!important}
     @media(max-width:700px){.faq-list{grid-template-columns:1fr}.faq-list details{padding:20px}}
 
-.hero{height:auto;min-height:100svh;max-height:none}
+.hero{position:relative;height:auto;min-height:100svh;max-height:none;background:var(--studio-black) url("/assets/videos/hero-preview.webp") center/cover no-repeat}
+.hero-video{opacity:0}
+.hero-video.has-frame{opacity:1}
+@media(max-width:760px){
+  header{background:var(--bg);backdrop-filter:none}
+  .hero-word{filter:none}
+  .hero-center{contain:layout}
+  .hero .hero-kicker,.hero-intro p{text-wrap:wrap}
+}
+
 .hero-center{padding:105px 16px 98px}
 .hero .hero-word{width:min(65%,440px)}
 .hero .hero-kicker{font:700 clamp(1.35rem,3.6vw,2.8rem)/1.45 var(--ar);max-width:860px;margin:auto;letter-spacing:normal}
@@ -454,18 +464,28 @@
 #briefForm details{margin:10px 0}
 #briefForm details .brief-fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
 #briefForm .brief-hint{font-size:.9rem!important;color:var(--muted)!important}
-.reel-proof{display:flex;gap:12px 32px;flex-wrap:wrap;justify-content:center;text-align:center;padding:22px 16px;border-block:1px solid var(--line);font-weight:700}
+.reel-proof{background:var(--panel2);padding:clamp(28px,4vw,56px) 0 25px;border-block:1px solid var(--line);text-align:center}
+.studio-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:980px;margin:0 auto}
+.studio-stat{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.studio-stat+.studio-stat:before{content:"";position:absolute;inset-inline-start:0;top:10%;height:80%;width:1px;background:var(--line)}
+.studio-stat dt{font-size:clamp(.8rem,1.6vw,1.1rem);line-height:1.6;color:var(--text);font-weight:600}
+.studio-stat dd{order:-1;color:var(--gold2);margin:0;width:100%;font:700 clamp(2.35rem,7vw,4.8rem)/1.1 Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.045em;contain:layout paint}
+.stat-value{display:block}
+.stat-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.studio-markets{display:flex;align-items:center;justify-content:center;gap:16px;margin:20px 0 0;color:var(--text);font-size:clamp(.84rem,1.35vw,1rem)}
+.studio-markets:before,.studio-markets:after{content:"";width:clamp(24px,7vw,90px);height:1px;background:var(--line)}
+@media(max-width:400px){.studio-stat dt{font-size:.75rem}.studio-stat dd{font-size:2.2rem}}
 .motion-example{display:grid;gap:clamp(22px,5vw,68px);grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;padding-block:clamp(28px,5vw,65px)}
 .motion-example h2{font-size:clamp(1.65rem,3vw,2.6rem);line-height:1.4;margin-bottom:12px}
 .motion-example p{font-size:1rem;color:var(--muted);margin-bottom:20px;line-height:1.85}
 .motion-example .entry-tools{margin-top:15px}
 .frame-window{--split:50%;position:relative;aspect-ratio:16/9;border-radius:var(--radius-frame);overflow:hidden;background:#171717}
 .frame-window :is(video,img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.frame-window img{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.frame-window video[src]+img{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
 .frame-window:after{content:"";position:absolute;left:var(--split);height:100%;border-left:2px solid white}
 .frame-range{display:block;width:100%;min-height:44px;accent-color:var(--amber);cursor:ew-resize;margin:0}
 .frame-labels{display:flex;justify-content:space-between;font-size:.9rem}
-@media(max-width:760px){.motion-example{grid-template-columns:minmax(0,1fr)}.reel-proof{font-size:.85rem;gap:8px 18px}}
+@media(max-width:760px){.motion-example{grid-template-columns:minmax(0,1fr)}}
 #briefForm :is(input,select){font-size:1rem;min-height:48px}
 #briefForm label{font-size:.9rem}
 #briefForm button,#briefForm a{min-height:44px;font-size:.9rem;padding:10px 16px}
@@ -474,7 +494,7 @@
 @media(max-width:600px){.hero-center{padding:88px 14px 82px}.hero-intro{margin-top:16px}.hero .hero-reel-actions>*{padding:6px 8px}.hero .quote-links a{font-size:.9rem}.hero .hero-reel-actions{row-gap:4px}}
     /* Keep hash targets in the layout, skip initial shaping of offscreen text. */
     @supports (content-visibility:auto){
-      main>:is(.section,.contact,.brand-strip,.ticker):not(:target):not(:focus-within){content-visibility:auto;contain-intrinsic-block-size:auto 680px}
+      main>:is(.section,.contact,.brand-strip,.ticker,.motion-example):not(:target):not(:focus-within){content-visibility:auto;contain-intrinsic-block-size:auto 680px}
       .ticker{contain-intrinsic-block-size:auto 65px}.brand-strip{contain-intrinsic-block-size:auto 160px} #contact{contain-intrinsic-block-size:auto 950px}
       #work{contain-intrinsic-block-size:auto 1120px}
       @media(max-width:700px){
@@ -495,19 +515,19 @@
     .hero .start-price{display:inline-block;color:#ffdab3;font-size:.9rem;font-weight:700;margin-top:12px;margin-bottom:14px;text-underline-offset:4px;text-decoration:underline}
     @media(max-width:540px){.hero .start-price{margin-top:6px}.hero-center{padding-bottom:56px}}
   </style>
-<link rel="preload" as="image" href="/assets/posters/cinelogicc-showreel-current.jpg" fetchpriority="high"><link rel="preload" as="image" href="/assets/cinelogic-wordmark.svg" fetchpriority="high"></head>
+<link rel="preload" as="image" href="/assets/cinelogic-wordmark.svg" fetchpriority="high"></head>
 <body>
   <header><div class="wrap nav">
     <a class="brand" href="#home" aria-label="Cinelogic">
       <img class="brand-wordmark" src="/assets/cinelogic-wordmark.svg" alt="" width="710" height="100">
-      <img class="brand-wordmark light-bg" src="/assets/cinelogic-wordmark-light-bg.svg" alt="" width="710" height="100">
+      <img loading="lazy" class="brand-wordmark light-bg" src="/assets/cinelogic-wordmark-light-bg.svg" alt="" width="710" height="100">
     </a>
     <button class="menu-btn" id="menuBtn" type="button" aria-controls="navLinks" aria-expanded="false"><span class="ar">القائمة</span><span class="en">Menu</span></button>
     <nav class="nav-links" id="navLinks"><a href="#services"><span class="ar">خدماتنا</span><span class="en">Services</span></a><a href="#work"><span class="ar">أعمالنا</span><span class="en">Selected Work</span></a><a href="#industries"><span class="ar">القطاعات</span><span class="en">Industries</span></a><a href="#founder"><span class="ar">المؤسس</span><span class="en">Founder</span></a><a href="#plans"><span class="ar">نماذج التعاون</span><span class="en">Engagement</span></a><a class="nav-cta" href="#contact"><span class="ar">ابدأ مشروعك ←</span><span class="en">Start a Project →</span></a><a class="lang-btn" id="langBtn" href="/en/" lang="en" hreflang="en" aria-label="EN — Switch to English">EN</a><button class="theme-btn" id="themeBtn" type="button" aria-label="التبديل إلى المظهر الكريمي" title="التبديل إلى المظهر الكريمي" aria-pressed="false"><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.4A8.5 8.5 0 0 1 8.6 3.6 8.5 8.5 0 1 0 20.4 15.4Z"/></svg></button></nav>
   </div></header>
   <main>
     <section class="hero" id="home" tabindex="-1" aria-labelledby="heroTitle">
-      <video id="showreel" class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="/assets/posters/cinelogicc-showreel-current.jpg" aria-hidden="true">
+      <video id="showreel" class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="/assets/videos/hero-preview.webp" aria-hidden="true">
         <source src="/assets/videos/cinelogic-hero-lite.mp4" type="video/mp4" media="(max-width: 760px) and (prefers-reduced-motion: no-preference)">
         <source src="/assets/videos/cinelogic-hero-8s.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
       </video>
@@ -530,7 +550,7 @@
         </div>
         <div class="hero-reel-error" id="showreelError" role="status" hidden><span class="ar">تعذر تشغيل الخلفية. حاول مرة أخرى.</span><span class="en">Background unavailable. Try again.</span></div>
       </div>
-      <script>
+      <script type="module">
       // Start independently of portfolio scripts, font loading and observer timing.
       (() => {
         const showreel = document.getElementById('showreel');
@@ -580,7 +600,12 @@
             label();
           });
         }
+        const reveal = () => showreel.classList.add('has-frame');
+        showreel.addEventListener('error', () => showreel.classList.remove('has-frame'));
+        if (showreel.readyState >= 2 && !showreel.paused) reveal();
         showreel.addEventListener('playing', () => {
+          if (showreel.requestVideoFrameCallback) showreel.requestVideoFrameCallback(reveal);
+          else reveal();
           if (!allowed()) return showreel.pause();
           blocked = false;
           label();
@@ -730,7 +755,7 @@
     </a>
   </div>
   <footer><div class="wrap foot-row"><span class="foot-brand">CINELOGIC · AI FILMMAKING & CREATIVE STUDIO</span><span><span class="ar">نحن لا نصنع إعلانات، نحن نصنع تجارب.</span><span class="en">We don’t make ads. We create experiences.</span> · © <span id="year"></span></span></div></footer>
-  <script>
+  <script type="module">
     const body = document.body;
     const langBtn = document.getElementById('langBtn');
     const themeBtn = document.getElementById('themeBtn');
@@ -824,6 +849,29 @@
     });
     updateWorkFilter(allWorks);
 
+    // Accessible totals are static. Animate only the visible glyphs, once on entry.
+    const stats = document.querySelector('.studio-stats');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    if (stats && !motion.matches && 'IntersectionObserver' in window) {
+      const numbers = Array.from(stats.querySelectorAll('[data-count]'), el =>
+        ({el, end:Number(el.dataset.count), node:el.firstChild}));
+      const seen = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        seen.disconnect();
+        const start = performance.now();
+        function count(now) {
+          const fraction = motion.matches || document.hidden ? 1 : Math.max(0, Math.min(1, (now-start)/1200));
+          for (const {node,end} of numbers) {
+            const value = String(Math.floor(end * (1 - (1-fraction)**2)));
+            if (node.data !== value) node.data = value;
+          }
+          if (fraction < 1) requestAnimationFrame(count);
+        }
+        count(start);
+      }, {threshold:0.05});
+      seen.observe(stats);
+    }
+
     // Keep floating actions off input controls and the comparison slider.
     const overlapTargets = new Set();
     const overlayObserver = new IntersectionObserver(entries => {
@@ -833,7 +881,7 @@
       }
       document.querySelector('.floating-actions').classList.toggle('clear-controls', overlapTargets.size > 0);
     });
-    document.querySelectorAll('#briefForm,#motionRange').forEach(el=>overlayObserver.observe(el));
+    document.querySelectorAll('#contact,#motion-example').forEach(el=>overlayObserver.observe(el));
     const backToTop = document.getElementById('backToTop');
     new IntersectionObserver(([hero]) => {
       backToTop.hidden = hero.isIntersecting;
