@@ -15,7 +15,12 @@ for(const route of newPages){
   assert(html.includes('src="/assets/brief.js"'));
   assert(read('llms.txt').includes('https://cinelogic.net'+route));
   if(route.endsWith('/estimate/'))assert(html.includes('id="planner"')&&html.includes('35'));
-  if(route.includes('case-studies/'))assert.equal(html.match(/class="growth-film"/g)?.length,4);
+  if(route.includes('case-studies/')){
+    const id=route.split('/').at(-2);
+    assert(['royal-clean','company-i'].includes(id));
+    assert.equal(html.match(/class="growth-film"/g)?.length,id==='royal-clean'?3:4);
+    assert(html.includes(en?'How do we start on your project?':'كيف نبدأ مع مشروعك؟'));
+  }
   const prefix=en?'/en/':'/';
   if(route.endsWith('/ai-vs-traditional-ads/')){
     assert.equal(html.match(/class="compare-summary">([^<]+)/)[1].trim().split(/\s+/).length,50);
@@ -29,6 +34,16 @@ for(const route of newPages){
     for(const path of ['','estimate/'])assert(read('.'+prefix+path+'index.html').includes('href="'+prefix+'ai-vs-traditional-ads/"'));
   }
   assert(!html.includes('undefined'));
+}
+for(const base of ['/','/en/']){
+  const royal=base+'case-studies/royal-clean/';
+  const retired=base+'case-studies/fly-cham/';
+  assert(routes.includes(royal)&&!routes.includes(retired));
+  assert(!read('llms.txt').includes(retired));
+  assert(read('_redirects').includes(retired+' '+base+'projects/fly-cham/ 301'));
+  for(const path of [base,base+'projects/royal-clean/',base+'watch/royal-clean/one-call/']){
+    assert(read('.'+path+'index.html').includes('href="'+royal+'"'));
+  }
 }
 const endpoint='https://cinelogic.net/_events/lead';
 const event={event:'whatsapp_click',channel:'planner',language:'ar',section:'estimate',sector:'products'};
@@ -44,6 +59,7 @@ try{
   assert.deepEqual(logs,[{message:'cinelogic_funnel',...event,source:'unknown',placement:'other',stage:'quote_handoff',quote_request:true}]);
   for(const route of routes){
     const html=read('.'+route+'index.html');
+    assert(!html.includes('case-studies/fly-cham'),route);
     assert.equal((html.match(/src="[^"]*assets\/brief\.js"/g)||[]).length,1,route);
   }
   for (const bad of [{source:'person@example.com'},{placement:'private text'},{quote_request:true},{channel:'brief'},{channel:'contact'},{section:'home'},{url:'https://wa.me/'}])
