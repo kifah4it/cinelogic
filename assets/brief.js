@@ -1,28 +1,76 @@
 (() => {
   const form = document.querySelector('#briefForm');
   const en = document.documentElement.lang === 'en';
-  const track = (event, channel) => {
-    // Only categorical events. Never send form answers or WhatsApp URLs to analytics.
-    (window.dataLayer ||= []).push({event, channel, page_lang: en ? 'en' : 'ar', page_path: location.pathname});
-    if (!window.fetch || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+  // Only coarse categories travel between pages in the same tab. No identifiers.
+  const optedOut = () => navigator.globalPrivacyControl || navigator.doNotTrack === '1';
+  const sources = {
+    search: ['google.com','google.ae','google.com.sa','google.de','google.co.uk','bing.com','duckduckgo.com','search.yahoo.com'],
+    ai: ['chatgpt.com','chat.openai.com','gemini.google.com','perplexity.ai','claude.ai','copilot.microsoft.com'],
+    social: ['instagram.com','facebook.com','linkedin.com','tiktok.com','threads.net','x.com'],
+    video: ['youtube.com','youtu.be','vimeo.com','player.vimeo.com'],
+    directory: ['stork.ai','studiolist.co','studiorank.ai','aicreatormap.com','studioindex.ai','digitalmarketingsupermarket.com','justadesignlist.com','syriancompaniesdirectory.com']
+  };
+  function classify(value) {
+    const host = value.toLowerCase().replace(/^(www|m|l|lm)\./,'');
+    for (const [category, hosts] of Object.entries(sources)) {
+      if (hosts.includes(host) || hosts.some(h => h.split('.')[0] === host)) return category;
+    }
+    return null;
+  }
+  const key = 'cinelogic-source-v1';
+  function trafficSource() {
+    if (optedOut()) {
+      try { sessionStorage.removeItem(key); } catch {}
+      return 'direct';
+    }
+    let ref;
+    try { if (document.referrer) ref = new URL(document.referrer); } catch {}
+    const tag = new URLSearchParams(location.search).get('utm_source');
+    const current = tag ? classify(tag) || 'other' :
+      ref && ref.origin !== location.origin ? classify(ref.hostname) || 'other' : null;
+    try {
+      const saved = sessionStorage.getItem(key);
+      if (current) sessionStorage.setItem(key, current);
+      else if (Object.keys(sources).includes(saved) || saved === 'other') return saved;
+    } catch {} // Storage disabled. The form still works.
+    return current || 'direct';
+  }
+  const source = trafficSource();
+  const track = (event, channel, placement = 'other') => {
+    if (optedOut()) return;
     const parts = location.pathname.replace(/^\/(en\/)?/,'').split('/');
     const section = parts[0] || 'home';
     const sector = document.getElementById('planner')?.elements.sector.value ||
       (section === 'industries' ? parts[1] : 'other');
-    // Send enumerated labels only. No query strings, referrer, cookies, budgets or form text.
+    const data = {event, language:en?'en':'ar', section, sector, channel, source, placement};
+    // One event per action. A quote handoff opens WhatsApp, it does not prove delivery.
+    const quote_request = event === 'whatsapp_click' && ['brief','planner'].includes(channel);
+    if (Array.isArray(window.dataLayer ||= [])) {
+      window.dataLayer.push({...data, page_lang:data.language, page_path:location.pathname, quote_request});
+    }
+    if (!window.fetch) return;
     fetch('/_events/lead',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
       keepalive:true,mode:'same-origin',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({event,language:en?'en':'ar',section,sector,channel})
+      body:JSON.stringify(data)
     }).catch(()=>{});
   };
-  document.addEventListener('click', event => {
-    const a = event.target.closest('a[href]');
-    if (!a) return;
-    if (a.hash === '#briefForm' || a.hash === '#contact') track('quote_click', a.dataset.cta || 'contact');
-    else if (a.origin === location.origin && /\/estimate\/$/.test(a.pathname)) track('planner_click','planner');
-    else if (a.hostname === 'wa.me') track('whatsapp_click', a.hasAttribute('data-plan') ? 'planner' : a.hasAttribute('data-wa') ? 'brief' : 'direct');
-    else if (a.protocol === 'mailto:') track('email_click', 'direct');
-  });
+  function onAction(event) {
+    if (event.defaultPrevented || (event.type === 'auxclick' && event.button !== 1)) return;
+    const a = event.target.closest?.('a[href]');
+    if (!a || a.hidden) return;
+    if (a.hostname === 'wa.me') {
+      const channel = a.hasAttribute('data-plan') ? 'planner' : a.hasAttribute('data-wa') ? 'brief' : 'direct';
+      const placement = channel !== 'direct' ? channel : a.matches('.whatsapp-float') ? 'floating' :
+        a.matches('.contact-whatsapp') ? 'contact' : 'other';
+      track('whatsapp_click',channel,placement);
+    } else if (a.protocol === 'mailto:') track('email_click','direct');
+    else if (a.origin === location.origin && (a.hash === '#briefForm' || a.hash === '#contact'))
+      track('quote_click',a.dataset.cta || 'contact',a.hash === '#briefForm' ? 'brief' : 'contact');
+    else if (a.origin === location.origin && /\/estimate\/$/.test(a.pathname) && a.pathname !== location.pathname)
+      track('planner_click','planner','planner');
+  }
+  document.addEventListener('click',onAction);
+  document.addEventListener('auxclick',onAction);
   const planner = document.querySelector('#planner');
   if (planner) {
     const fields = planner.elements;
