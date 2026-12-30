@@ -94,6 +94,9 @@ for (const i of [0,1]) {
     return `<a class="growth-poster" href="${base}projects/${id}/"><img width="${width}" height="${height}" src="${src}" alt="${esc(client(id).name[i])}" fetchpriority="high"><span>${t('شاهد أعمال','View work for')} ${esc(client(id).name[i])} ↗</span></a>`;
   };
   const guide=link('ai-vs-traditional-ads/',t('تكلفة إعلان AI مقابل التصوير التقليدي','AI vs. traditional filming costs'));
+  const local='services/ai-video-damascus/',learn='services/learn-ai-video/';
+  const hireLink=link(local,t('إنتاج فيديو AI في دمشق وسوريا','AI video production in Damascus'));
+  const learnLink=link(learn,t('كيف أعمل فيديو AI من صورة؟','Make an AI video from a photo'));
   function page(path,title,desc,body,type='WebPage',faqs=[]){
     const self=root+base+path, ar=root+'/'+path, english=root+'/en/'+path;
     const name=title+t(' | سينيلوجيك',' | Cinelogic');
@@ -101,6 +104,20 @@ for (const i of [0,1]) {
     if(type==='Service')node.provider={'@type':'Organization','@id':root+'/#organization',name:'Cinelogic',url:root+'/'};
     else node.isPartOf={'@id':root+'/#website'};
     if(type==='Article')Object.assign(node,{headline:title,author:{'@type':'Organization',name:'Cinelogic',url:root+'/'}});
+    if(path===local){
+      node.serviceType=t('إنتاج إعلانات الفيديو بالذكاء الاصطناعي','AI commercial video production');
+      node.areaServed=[{'@type':'City',name:'Damascus'},{'@type':'Country',name:'Syria'}];
+      node.provider.alternateName='سينيلوجيك';
+      node.provider.address={'@type':'PostalAddress',addressLocality:'Damascus',addressCountry:'SY'};
+      node.provider.founder={'@type':'Person',name:'Joudx Deeb'};
+      node.subjectOf=['company-i','royal-clean'].map(id=>({'@type':'Article',url:root+base+'case-studies/'+id+'/'}));
+    }
+    if(path===learn){
+      node.author['@id']=root+'/#organization';
+      node.image=root+'/assets/videos/fragrance-frame.webp';
+      node.educationalLevel=t('مبتدئ','Beginner');
+    }
+    if(path==='services/production-guides/')body+='<div class="growth-links">'+hireLink+learnLink+'</div>';
     const graph=[node,{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Cinelogic',item:root+base},{'@type':'ListItem',position:2,name:title,item:self}]}];
     if(faqs.length)graph.push({'@type':'FAQPage',inLanguage:lang,mainEntity:faqs.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))});
     const html=`<!doctype html>
@@ -173,6 +190,7 @@ for (const i of [0,1]) {
   fs.writeFileSync('_redirects',rules.join('\n')+'\n');
   const file='.'+base+'index.html';
   require('./comparison.cjs')({t,page,link,esc});
+  require('./damascus.cjs')({page,t,link,watch,films,duration,estimate,quote,esc,local,learn,hireLink,learnLink});
   const relatedGuides=require('./brief-guides.cjs')({page,t,link,watch,poster,films,estimate,quote,guide,esc});
   // Studio totals supplied by Cinelogic, distinct from the curated online catalogue.
   const metric=(number,plus,label)=>`<div class="studio-stat">
@@ -194,7 +212,7 @@ for (const i of [0,1]) {
     <p>${t('راقب كيف تتحول قطرات الماء على زجاجة العطر إلى مشهد كامل. شغل اللقطة واسحب المؤشر لتقارن أول كادر بالحركة في عرض الاستوديو.','Watch the droplets on the perfume bottle as the camera moves. Play this scene from our reel and drag the slider to compare its opening frame with the motion.')}</p>
     <button class="btn-gold" hidden type="button" id="motionToggle" aria-controls="motionClip">${t('تشغيل المشهد','Play scene')}</button>
     <p hidden role="status" id="motionError">${t('تعذر تحميل المشهد. حاول مرة أخرى.','Scene unavailable. Please try again.')}</p>
-    <div class="entry-tools">${link('industries/perfume/',t('إعلانات العطور','Perfume films'))}${link('#briefForm',t('اطلب فيديو لمنتجك','Request a product film'))}</div></div>
+    <div class="entry-tools">${learnLink}${hireLink}${link('industries/perfume/',t('إعلانات العطور','Perfume films'))}${link('#briefForm',t('اطلب فيديو لمنتجك','Request a product film'))}</div></div>
     <div><div class="frame-window" dir="ltr">
     <video muted loop playsinline preload="none" id="motionClip" data-src="/assets/videos/fragrance-motion.mp4" aria-hidden="true"></video>
     <img loading="lazy" width="800" height="450" src="/assets/videos/fragrance-frame.webp" alt="${t('قطرات على زجاجة عطر في الكادر الأول','Droplets on a perfume bottle in the opening frame')}"></div>
@@ -211,14 +229,14 @@ for (const i of [0,1]) {
     const dest='.'+base+(isService?'services/':'projects/')+g.slug+'/index.html';
     const match=sectors.filter(s=>(isService?s.service:s.brand)===g.slug||(g.slug==='beeorder'&&s.slug==='restaurants'));
     const related=stories.filter(s=>(isService?s.service:s.slug)===g.slug);
-    const nav=`<div class="growth-links">${relatedGuides(g.slug)}${match.map(s=>link('industries/'+s.slug+'/',s.label[i])).join('')}${related.map(storyLink).join('')}${link('estimate/'+(match.length===1?'?sector='+match[0].slug:''),title)}</div>`;
+    const nav=`<div class="growth-links">${['cinematic-advertising','company-i','royal-clean','corporate-educational-films'].includes(g.slug)?hireLink:''}${['motion-design','product-films','short-films-social'].includes(g.slug)?learnLink:''}${relatedGuides(g.slug)}${match.map(s=>link('industries/'+s.slug+'/',s.label[i])).join('')}${related.map(storyLink).join('')}${link('estimate/'+(match.length===1?'?sector='+match[0].slug:''),title)}</div>`;
     let html=fs.readFileSync(dest,'utf8').replace('</article></main>',nav+'</article></main>');
     if(!html.includes('/assets/brief.js'))html=html.replace('</body>','<script defer src="/assets/brief.js"></script></body>');
     fs.writeFileSync(dest,html);
   }
 }
 const map=fs.readFileSync('sitemap.xml','utf8').replace('</urlset>',extraMap+'</urlset>');
-if(paths.length!==36 || paths.some(p=>map.split('<loc>'+p+'</loc>').length!==2))throw Error('Growth sitemap mismatch');
+if(paths.length!==40 || paths.some(p=>map.split('<loc>'+p+'</loc>').length!==2))throw Error('Growth sitemap mismatch');
 fs.writeFileSync('sitemap.xml',map);
-fs.appendFileSync('llms.txt',directory);
-console.log('Built 36 bilingual planning, service and case study pages.');
+fs.appendFileSync('llms.txt',directory+'\n## Studio track record · خبرة الاستوديو\n\nCinelogic reports 80+ productions and 10+ ongoing clients across Syria, the UAE and Germany. The online portfolio is a selection. سينيلوجيك في دمشق، سوريا. تشمل الأمثلة أربعة أفلام لشركة I وثلاثة إعلانات لرويال كلين في كولن.\n');
+console.log('Built 40 bilingual planning, service and case study pages.');
