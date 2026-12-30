@@ -41,6 +41,26 @@ try{
   assert.equal((await post({...event,channel:'free text'})).status,400);
   assert.equal((await post(event,'https://example.org')).status,403);
   assert.equal((await post({...event,sector:'x'.repeat(400)})).status,413);
-  assert.deepEqual(logs,[{message:'cinelogic_funnel',...event}]);
+  assert.deepEqual(logs,[{message:'cinelogic_funnel',...event,source:'unknown',placement:'other',stage:'quote_handoff',quote_request:true}]);
+  for(const route of routes){
+    const html=read('.'+route+'index.html');
+    assert.equal((html.match(/src="[^"]*assets\/brief\.js"/g)||[]).length,1,route);
+  }
+  for (const bad of [{source:'person@example.com'},{placement:'private text'},{quote_request:true},{channel:'brief'},{channel:'contact'},{section:'home'},{url:'https://wa.me/'}])
+    assert.equal((await post({...event,...bad})).status,400);
+  assert.equal(logs.length,1);
+  for (const [name,channel,section,quote] of [
+    ['whatsapp_click','direct','home',false],['brief_ready','form','home',false],
+    ['whatsapp_click','brief','home',true],['whatsapp_click','planner','estimate',true],
+    ['quote_click','hero','home',false],['diagnostic','diagnostic','home',false]
+  ]) {
+    const payload={...event,event:name,channel,section,source:'ai',placement:'other'};
+    assert.equal((await post(payload)).status,204);
+    const row=logs.at(-1);
+    assert.equal(row.message,name==='diagnostic'?'cinelogic_test':'cinelogic_funnel');
+    assert.equal(row.quote_request,quote);
+    assert.equal(row.stage,quote?'quote_handoff':name);
+  }
+  assert.equal(logs.length,7);
 }finally{console.log=old}
 console.log('PASS growth page pairs, content, discovery, conversion event validation and privacy filters.');
