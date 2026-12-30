@@ -507,7 +507,10 @@
   </div></header>
   <main>
     <section class="hero" id="home" tabindex="-1" aria-labelledby="heroTitle">
-      <video id="showreel" class="hero-video" data-src="/assets/videos/cinelogic-hero-8s.mp4" muted loop playsinline preload="none" poster="/assets/posters/cinelogicc-showreel-current.jpg" aria-hidden="true"></video>
+      <video id="showreel" class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="/assets/posters/cinelogicc-showreel-current.jpg" aria-hidden="true">
+        <source src="/assets/videos/cinelogic-hero-lite.mp4" type="video/mp4" media="(max-width: 760px) and (prefers-reduced-motion: no-preference)">
+        <source src="/assets/videos/cinelogic-hero-8s.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+      </video>
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-center">
         <div class="hero-word">
@@ -527,6 +530,93 @@
         </div>
         <div class="hero-reel-error" id="showreelError" role="status" hidden><span class="ar">تعذر تشغيل الخلفية. حاول مرة أخرى.</span><span class="en">Background unavailable. Try again.</span></div>
       </div>
+      <script>
+      // Start independently of portfolio scripts, font loading and observer timing.
+      (() => {
+        const showreel = document.getElementById('showreel');
+        const button = document.getElementById('showreelPlayback');
+        const error = document.getElementById('showreelError');
+        const en = document.documentElement.lang === 'en';
+        const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+        const connection = navigator.connection;
+        const compact = matchMedia('(max-width: 760px)').matches || connection?.saveData ||
+          ['slow-2g','2g','3g'].includes(connection?.effectiveType);
+        const [lite, full] = showreel.querySelectorAll('source');
+        let visible = true, choice = 'auto', blocked = false, retries = 0;
+        const allowed = () => visible && !document.hidden && choice !== 'pause' &&
+          (choice === 'play' || !prefersReducedMotion.matches);
+        function label() {
+          button.textContent = showreel.paused
+            ? (en ? 'Play background' : 'تشغيل الخلفية')
+            : (en ? 'Pause background' : 'إيقاف الخلفية');
+        }
+        function updateBackground() {
+          if (!allowed()) {
+            showreel.autoplay = false;
+            showreel.pause();
+            label();
+            return;
+          }
+          if (!showreel.paused || blocked) return;
+          showreel.defaultMuted = showreel.muted = true;
+          showreel.playsInline = showreel.autoplay = true;
+          error.hidden = true;
+          if (!showreel.currentSrc && !showreel.hasAttribute('src') &&
+              (prefersReducedMotion.matches || (compact && !matchMedia(lite.media).matches))) {
+            showreel.src = compact ? lite.src : full.src;
+          } else if (showreel.error) showreel.load();
+          const attempt = showreel.play();
+          if (attempt) attempt.catch(reason => {
+            if (!allowed() || !showreel.paused || reason.name === 'AbortError') return;
+            if (reason.name === 'NotAllowedError') {
+              blocked = true;
+            } else if (retries++ === 0) {
+              showreel.src = lite.src;
+              updateBackground();
+              return;
+            } else {
+              error.hidden = false;
+            }
+            label();
+          });
+        }
+        showreel.addEventListener('playing', () => {
+          if (!allowed()) return showreel.pause();
+          blocked = false;
+          label();
+        });
+        ['play','pause','error'].forEach(event => showreel.addEventListener(event,label));
+        button.addEventListener('click', () => {
+          choice = showreel.paused ? 'play' : 'pause';
+          blocked = false;
+          visible = true;
+          updateBackground();
+        });
+        // Some embedded browsers require a trusted gesture. Never resume a manual pause.
+        function resumeBlocked(event) {
+          if (!blocked || !event.isTrusted || !allowed() || button.contains(event.target)) return;
+          blocked = false;
+          updateBackground();
+        }
+        ['click','touchend','keydown'].forEach(event =>
+          document.addEventListener(event,resumeBlocked,{passive:true,capture:true}));
+        updateBackground();
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            updateBackground();
+          }).observe(showreel);
+        }
+        document.addEventListener('visibilitychange', updateBackground);
+        window.addEventListener('pageshow', updateBackground);
+        const resetMotion = () => {
+          if (choice === 'play') choice = 'auto';
+          updateBackground();
+        };
+        if (prefersReducedMotion.addEventListener) prefersReducedMotion.addEventListener('change', resetMotion);
+        else prefersReducedMotion.addListener(resetMotion);
+      })();
+      </script>
       <a class="hero-scroll" href="#services"><span class="ar">اكتشف الاستوديو</span><span class="en">DISCOVER THE STUDIO</span><i aria-hidden="true">↓</i></a>
     </section>
     <!-- reel-proof -->
@@ -644,7 +734,6 @@
     const body = document.body;
     const langBtn = document.getElementById('langBtn');
     const themeBtn = document.getElementById('themeBtn');
-    const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const isEnglish = () => body.classList.contains('english');
 
     const getPreference = key => {
@@ -734,55 +823,6 @@
       else workMore.scrollIntoView({block:'nearest'});
     });
     updateWorkFilter(allWorks);
-
-    const showreel = document.getElementById('showreel');
-    const reelPlayback = document.getElementById('showreelPlayback');
-    const reelError = document.getElementById('showreelError');
-    const network = navigator.connection;
-    let inHero = false, userChoice = 'auto';
-    const limitPlayback = () => prefersReducedMotion.matches || network?.saveData ||
-      ['slow-2g','2g'].includes(network?.effectiveType);
-    function playbackLabel() {
-      reelPlayback.textContent = showreel.paused
-        ? (isEnglish() ? 'Play background' : 'تشغيل الخلفية')
-        : (isEnglish() ? 'Pause background' : 'إيقاف الخلفية');
-    }
-    function updateBackground() {
-      if (!inHero || document.hidden || userChoice === 'pause' ||
-          (userChoice === 'auto' && limitPlayback())) {
-        showreel.pause();
-        return;
-      }
-      if (!showreel.paused) return;
-      reelError.hidden = true;
-      showreel.muted = true;
-      showreel.playsInline = true;
-      if (!showreel.hasAttribute('src')) showreel.src = showreel.dataset.src;
-      else if (showreel.error) showreel.load();
-      showreel.play().catch(err => {
-        if (err.name === 'AbortError') return;
-        if (userChoice === 'play') reelError.hidden = false;
-        userChoice = 'pause';
-        playbackLabel();
-      });
-    }
-    ['play','pause','error'].forEach(event => showreel.addEventListener(event, playbackLabel));
-    reelPlayback.addEventListener('click', () => {
-      userChoice = showreel.paused ? 'play' : 'pause';
-      inHero = true;
-      updateBackground();
-    });
-    new IntersectionObserver(([entry]) => {
-      inHero = entry.intersectionRatio >= .15;
-      updateBackground();
-    }, {threshold:[0,.15]}).observe(showreel);
-    document.addEventListener('visibilitychange', updateBackground);
-    function playbackPreferenceChanged() {
-      if (userChoice === 'play') userChoice = 'auto';
-      updateBackground();
-    }
-    prefersReducedMotion.addEventListener('change', playbackPreferenceChanged);
-    network?.addEventListener?.('change', playbackPreferenceChanged);
 
     // Keep floating actions off input controls and the comparison slider.
     const overlapTargets = new Set();
