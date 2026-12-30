@@ -42,9 +42,13 @@ const assert = require('node:assert/strict');
 const services = require('../assets/services.json');
 for (const prefix of ['', 'en/']) {
   const home = fs.readFileSync(prefix+'index.html','utf8');
-  assert.match(home, /<video id="showreel"[^>]*data-src="[^"]+"[^>]*preload="none"/);
-  assert.doesNotMatch(home, /<video id="showreel"[^>]*\s(?:src=|autoplay)/);
-  assert(home.includes('data-src="/assets/videos/cinelogic-hero-8s.mp4" muted loop playsinline'));
+  const hero = home.match(/<video id="showreel"[\s\S]*?<\/video>/)[0];
+  assert.match(hero, /autoplay muted loop playsinline/);
+  assert.doesNotMatch(hero, /data-src|preload="none"|showreel-web/);
+  for (const variant of ['lite','8s']) {
+    assert(hero.includes('src="/assets/videos/cinelogic-hero-'+variant+'.mp4"'));
+  }
+  assert(home.includes('showreel.play()') && home.indexOf('showreel.play()') < home.indexOf('id="services"'));
   assert(home.includes('prefersReducedMotion.matches') && home.includes('showreel.play()'));
   assert(home.includes('id="motionRange"') && !home.includes('id="showreelAudio"'));
   assert.match(home, /class="quote-links"[\s\S]*?href="#briefForm"/);
