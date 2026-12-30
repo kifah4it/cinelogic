@@ -166,28 +166,47 @@ for (const i of [0,1]) {
     const rule=retired+suffix+' '+base+'projects/fly-cham/ 301';
     if(!rules.includes(rule))rules.push(rule);
   }
+  for (const old of ['cinelogicc-showreel','cinelogicc-showreel-joudx']) {
+    const rule='/assets/videos/'+old+'.mp4 /assets/videos/cinelogicc-showreel-web.mp4 301';
+    if (!rules.includes(rule)) rules.push(rule);
+  }
   fs.writeFileSync('_redirects',rules.join('\n')+'\n');
   const file='.'+base+'index.html';
   require('./comparison.cjs')({t,page,link,esc});
+  const relatedGuides=require('./brief-guides.cjs')({page,t,link,watch,poster,films,estimate,quote,guide,esc});
+  const portfolios=clients.filter(g=>g.slug!=='cinelogic-originals');
+  const count=portfolios.reduce((sum,g)=>sum+films(g.slug).length,0);
+  const proof=`<div class="reel-proof"><span>${count} ${t('فيلما إعلانيا وتعريفيا','commercial and brand films')}</span><span>${portfolios.length} ${t('ملف أعمال','portfolios')}</span><span>${t('من أعمالنا في سوريا وألمانيا والإمارات','Work for Syria, Germany and the UAE')}</span></div>`;
+  const motion=`<section class="wrap motion-example" id="motion-example">
+    <div><h2>${t('من الكادر إلى الإعلان','From frame to film')}</h2>
+    <p>${t('راقب كيف تتحول قطرات الماء على زجاجة العطر إلى مشهد كامل. شغل اللقطة واسحب المؤشر لتقارن أول كادر بالحركة في عرض الاستوديو.','Watch the droplets on the perfume bottle as the camera moves. Play this scene from our reel and drag the slider to compare its opening frame with the motion.')}</p>
+    <button class="btn-gold" hidden type="button" id="motionToggle" aria-controls="motionClip">${t('تشغيل المشهد','Play scene')}</button>
+    <p hidden role="status" id="motionError">${t('تعذر تحميل المشهد. حاول مرة أخرى.','Scene unavailable. Please try again.')}</p>
+    <div class="entry-tools">${link('industries/perfume/',t('إعلانات العطور','Perfume films'))}${link('#briefForm',t('اطلب فيديو لمنتجك','Request a product film'))}</div></div>
+    <div><div class="frame-window" dir="ltr">
+    <video muted loop playsinline preload="none" id="motionClip" data-src="/assets/videos/fragrance-motion.mp4" poster="/assets/videos/fragrance-frame.webp" aria-hidden="true"></video>
+    <img loading="lazy" width="800" height="450" src="/assets/videos/fragrance-frame.webp" alt="${t('قطرات على زجاجة عطر في الكادر الأول','Droplets on a perfume bottle in the opening frame')}"></div>
+    <input dir="ltr" class="frame-range" type="range" min="0" max="100" value="50" id="motionRange" aria-label="${t('نسبة الصورة الثابتة من عرض المشهد','Still frame share of the scene')}">
+    <div class="frame-labels" dir="ltr"><span>${t('الكادر الأول','Opening frame')}</span><span>${t('المشهد المتحرك','Motion')}</span></div></div></section>`;
   const cards=sectors.map((s,n)=>`<a href="${base}industries/${s.slug}/"><b>0${n+1} ↗</b><strong>${s.label[i]}</strong><small>${s.line[i]}</small></a>`).join('');
   const examples=stories.map(s=>`<a href="${base}case-studies/${s.slug}/"><b>${s.kind[i]} · ${s.label[i]} ↗</b><strong>${s.question[i]}</strong></a>`).join('');
-  const block=`<section id="industries" class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">CINELOGIC</div><h2>${t('اختر قطاعك','Explore your industry')}</h2></div></div><div class="sector-list">${cards}</div><div class="section-head" style="margin-block:36px 18px;align-items:center"><div><h3 style="font-size:clamp(1.4rem,2.4vw,2rem);margin:0">${t('كيف ندرس طلبك؟','How do we approach your brief?')}</h3></div><p>${t('نبدأ بجمهورك والهدف من الإعلان، ثم نختار المشاهد المناسبة. هذان مثالان من أعمالنا.','We start with your audience and the goal of your ad. These two projects show how that shapes the scenes we choose.')}</p></div><div class="sector-list">${examples}</div><div class="entry-tools">${link('estimate/',title)}${guide}</div></div></section>`;
+  const block=`<section id="industries" class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">CINELOGIC</div><h2>${t('اختر قطاعك','Explore your industry')}</h2></div></div><div class="sector-list">${cards}</div><div class="section-head" style="margin-block:36px 18px;align-items:center"><div><h3 style="font-size:clamp(1.4rem,2.4vw,2rem);margin:0">${t('كيف ندرس طلبك؟','How do we approach your brief?')}</h3></div><p>${t('نبدأ بجمهورك والهدف من الإعلان، ثم نختار المشاهد المناسبة. هذان مثالان من أعمالنا.','We start with your audience and the goal of your ad. These two projects show how that shapes the scenes we choose.')}</p></div><div class="sector-list">${examples}</div><div class="entry-tools">${link('services/for-agencies/',t('إنتاج للوكالات','Agency production'))}${link('estimate/',title)}${guide}${link('services/production-guides/',t('دليل إنتاج الإعلانات','Production guides'))}</div></div></section>`;
   let home=fs.readFileSync(file,'utf8');
   if(!home.includes('<!-- industry-links -->'))throw Error('Missing industry slot');
-  fs.writeFileSync(file,home.replace('<!-- industry-links -->',block));
+  fs.writeFileSync(file,home.replace('<!-- reel-proof -->',proof).replace('<!-- industry-links -->',block+motion));
   for(const g of [...clients,...services]){
     const isService=services.includes(g);
     const dest='.'+base+(isService?'services/':'projects/')+g.slug+'/index.html';
     const match=sectors.filter(s=>(isService?s.service:s.brand)===g.slug||(g.slug==='beeorder'&&s.slug==='restaurants'));
     const related=stories.filter(s=>(isService?s.service:s.slug)===g.slug);
-    const nav=`<div class="growth-links">${match.map(s=>link('industries/'+s.slug+'/',s.label[i])).join('')}${related.map(storyLink).join('')}${link('estimate/'+(match.length===1?'?sector='+match[0].slug:''),title)}</div>`;
+    const nav=`<div class="growth-links">${relatedGuides(g.slug)}${match.map(s=>link('industries/'+s.slug+'/',s.label[i])).join('')}${related.map(storyLink).join('')}${link('estimate/'+(match.length===1?'?sector='+match[0].slug:''),title)}</div>`;
     let html=fs.readFileSync(dest,'utf8').replace('</article></main>',nav+'</article></main>');
     if(!html.includes('/assets/brief.js'))html=html.replace('</body>','<script defer src="/assets/brief.js"></script></body>');
     fs.writeFileSync(dest,html);
   }
 }
 const map=fs.readFileSync('sitemap.xml','utf8').replace('</urlset>',extraMap+'</urlset>');
-if(paths.length!==16 || paths.some(p=>map.split('<loc>'+p+'</loc>').length!==2))throw Error('Growth sitemap mismatch');
+if(paths.length!==36 || paths.some(p=>map.split('<loc>'+p+'</loc>').length!==2))throw Error('Growth sitemap mismatch');
 fs.writeFileSync('sitemap.xml',map);
 fs.appendFileSync('llms.txt',directory);
-console.log('Built 8 industry pages, 4 case studies, 2 budget planners and 2 comparison guides.');
+console.log('Built 36 bilingual planning, service and case study pages.');

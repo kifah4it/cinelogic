@@ -44,6 +44,9 @@ for (const prefix of ['', 'en/']) {
   const home = fs.readFileSync(prefix+'index.html','utf8');
   assert.match(home, /<video id="showreel"[^>]*data-src="[^"]+"[^>]*preload="none"/);
   assert.doesNotMatch(home, /<video id="showreel"[^>]*\s(?:src=|autoplay)/);
+  assert(home.includes('data-src="/assets/videos/cinelogic-hero-8s.mp4" muted loop playsinline'));
+  assert(home.includes('prefersReducedMotion.matches') && home.includes('showreel.play()'));
+  assert(home.includes('id="motionRange"') && !home.includes('id="showreelAudio"'));
   assert.match(home, /class="quote-links"[\s\S]*?href="#briefForm"/);
   assert.match(home, /<form[^>]+id="briefForm"/);
   assert.match(home, /src="\/assets\/brief.js"/);
@@ -60,4 +63,4 @@ for (const file of files.filter(f => /^(en\/)?watch\//.test(f.replaceAll('\\','/
   assert(html.includes('href="'+prefix+'#briefForm"'), file);
   assert(services.some(s => html.includes('href="'+prefix+'services/'+s.slug+'/"')), file);
 }
-console.log('PASS bilingual service and film quote links and click-to-load home reel.');
+console.log('PASS bilingual service and film quote links and muted home preview with playback controls.');

@@ -8,7 +8,7 @@
     ai: ['chatgpt.com','chat.openai.com','gemini.google.com','perplexity.ai','claude.ai','copilot.microsoft.com'],
     social: ['instagram.com','facebook.com','linkedin.com','tiktok.com','threads.net','x.com'],
     video: ['youtube.com','youtu.be','vimeo.com','player.vimeo.com'],
-    directory: ['stork.ai','studiolist.co','studiorank.ai','aicreatormap.com','studioindex.ai','digitalmarketingsupermarket.com','justadesignlist.com','syriancompaniesdirectory.com']
+    directory: ['stork.ai','studiolist.co','studiorank.ai','aicreatormap.com','studioindex.ai','digitalmarketingsupermarket.com','justadesignlist.com','syriancompaniesdirectory.com','ksalinks.net','designmunk.com']
   };
   function classify(value) {
     const host = value.toLowerCase().replace(/^(www|m|l|lm)\./,'');
@@ -41,7 +41,7 @@
     const parts = location.pathname.replace(/^\/(en\/)?/,'').split('/');
     const section = parts[0] || 'home';
     const sector = document.getElementById('planner')?.elements.sector.value ||
-      (section === 'industries' ? parts[1] : 'other');
+      (section === 'industries' && ['products','restaurants','real-estate','ecommerce'].includes(parts[1]) ? parts[1] : 'other');
     const data = {event, language:en?'en':'ar', section, sector, channel, source, placement};
     // One event per action. A quote handoff opens WhatsApp, it does not prove delivery.
     const quote_request = event === 'whatsapp_click' && ['brief','planner'].includes(channel);
@@ -118,6 +118,27 @@
     planner.hidden=false;
   }
   if (!form) return;
+  const clip = document.getElementById('motionClip');
+  if (clip) {
+    const range = document.getElementById('motionRange');
+    const toggle = document.getElementById('motionToggle');
+    const warning = document.getElementById('motionError');
+    const label = () => {
+      toggle.textContent = clip.paused ? (en ? 'Play scene' : 'تشغيل المشهد') : (en ? 'Pause scene' : 'إيقاف المشهد');
+    };
+    range.addEventListener('input', () => clip.parentElement.style.setProperty('--split', range.value + '%'));
+    toggle.addEventListener('click', () => {
+      if (!clip.paused) return clip.pause();
+      warning.hidden = true;
+      if (!clip.hasAttribute('src')) clip.src = clip.dataset.src;
+      else if (clip.error) clip.load();
+      clip.play().catch(e => { if (e.name !== 'AbortError') warning.hidden = false; label(); });
+    });
+    ['play','pause','ended'].forEach(e => clip.addEventListener(e,label));
+    new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) clip.pause(); }).observe(clip);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) clip.pause(); });
+    toggle.hidden = false;
+  }
 
   // Carry only a first-party public film or service path, never the query string.
   const from = document.referrer ? new URL(document.referrer) : null;
@@ -143,6 +164,11 @@
       (en ? 'Deadline' : 'التسليم') + ' · ' + choice('timing'),
       (en ? 'Placement' : 'المنصة') + ' · ' + choice('platform'),
       f.get('detail').trim(),
+      f.get('goal') && (en ? 'Goal' : 'الهدف') + ' · ' + choice('goal'),
+      f.get('lengthSec') && (en ? 'Seconds' : 'المدة بالثواني') + ' · ' + f.get('lengthSec'),
+      f.get('concept') && (en ? 'Concept' : 'الفكرة') + ' · ' + choice('concept'),
+      f.get('budget') && (en ? 'Budget' : 'الميزانية') + ' · USD ' + f.get('budget'),
+      f.get('productLink')?.trim(),
       reference && (en ? 'Reference' : 'المرجع') + ' · https://cinelogic.net' + reference
     ].filter(Boolean).join('\n');
     const wa = new URL('https://wa.me/963994412211');

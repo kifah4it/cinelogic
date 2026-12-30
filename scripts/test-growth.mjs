@@ -4,8 +4,8 @@ import worker from '../worker.mjs';
 const read=p=>readFileSync(p,'utf8');
 const routes=[...read('sitemap.xml').matchAll(/<loc>https:\/\/cinelogic\.net(\/[^<]*)<\/loc>/g)].map(m=>m[1]);
 assert.equal(new Set(routes).size,routes.length);
-const newPages=routes.filter(p=>/\/(industries|case-studies|estimate|ai-vs-traditional-ads)\//.test(p));
-assert.equal(newPages.length,16);
+const newPages=routes.filter(p=>/\/(industries|case-studies|estimate|ai-vs-traditional-ads|services\/(?:for-agencies|production-guides|ad-duration-cost|product-continuity|uae|saudi-arabia|germany))\//.test(p));
+assert.equal(newPages.length,36);
 for(const route of newPages){
   const html=read('.'+route+'index.html');
   const en=route.startsWith('/en/');

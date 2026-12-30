@@ -262,9 +262,8 @@
     .hero-shade{z-index:-1;background:linear-gradient(180deg,#0b0b0c55,#0b0b0c9e 40%,#0b0b0cbd)}
     .hero-center{width:min(100%,1500px);padding:114px 24px 86px;text-align:center}
     .hero-word{position:relative;width:min(88%,960px);margin:0 auto;filter:drop-shadow(0 4px 24px #0b0b0caa)}
-    .hero-word img,.hero-word canvas{display:block;width:100%}
+    .hero-word img{display:block;width:100%}
     .hero-word img{height:auto}
-    .hero-word canvas{position:absolute;inset:0;height:100%;opacity:.62;pointer-events:none}
     .hero-intro{margin-top:24px}
     .hero .hero-kicker{margin:0;font:700 clamp(.875rem,1.6vw,1.125rem)/1.5 var(--en);color:var(--warm-white)}
     .hero-kicker .en{letter-spacing:normal}
@@ -447,7 +446,26 @@
   .hero-center{min-width:0;width:100%}
   .service-grid>.service{content-visibility:auto;contain-intrinsic-block-size:auto 235px}
 }
-#briefForm{scroll-margin-top:20px}
+.motion-example [hidden]{display:none!important}
+@media(max-width:900px){.floating-actions.clear-controls{display:none}}
+#briefForm{scroll-margin-top:80px}
+#briefForm summary{cursor:pointer;color:var(--link,var(--text));padding:14px 0;font-size:1rem}
+#briefForm .brief-fields>*{min-width:0}
+#briefForm details{margin:10px 0}
+#briefForm details .brief-fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+#briefForm .brief-hint{font-size:.9rem!important;color:var(--muted)!important}
+.reel-proof{display:flex;gap:12px 32px;flex-wrap:wrap;justify-content:center;text-align:center;padding:22px 16px;border-block:1px solid var(--line);font-weight:700}
+.motion-example{display:grid;gap:clamp(22px,5vw,68px);grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;padding-block:clamp(28px,5vw,65px)}
+.motion-example h2{font-size:clamp(1.65rem,3vw,2.6rem);line-height:1.4;margin-bottom:12px}
+.motion-example p{font-size:1rem;color:var(--muted);margin-bottom:20px;line-height:1.85}
+.motion-example .entry-tools{margin-top:15px}
+.frame-window{--split:50%;position:relative;aspect-ratio:16/9;border-radius:var(--radius-frame);overflow:hidden;background:#171717}
+.frame-window :is(video,img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame-window img{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.frame-window:after{content:"";position:absolute;left:var(--split);height:100%;border-left:2px solid white}
+.frame-range{display:block;width:100%;min-height:44px;accent-color:var(--amber);cursor:ew-resize;margin:0}
+.frame-labels{display:flex;justify-content:space-between;font-size:.9rem}
+@media(max-width:760px){.motion-example{grid-template-columns:minmax(0,1fr)}.reel-proof{font-size:.85rem;gap:8px 18px}}
 #briefForm :is(input,select){font-size:1rem;min-height:48px}
 #briefForm label{font-size:.9rem}
 #briefForm button,#briefForm a{min-height:44px;font-size:.9rem;padding:10px 16px}
@@ -489,12 +507,11 @@
   </div></header>
   <main>
     <section class="hero" id="home" tabindex="-1" aria-labelledby="heroTitle">
-      <video id="showreel" class="hero-video" data-src="/assets/videos/cinelogicc-showreel-web.mp4" muted loop playsinline preload="none" poster="/assets/posters/cinelogicc-showreel-current.jpg" aria-hidden="true"></video>
+      <video id="showreel" class="hero-video" data-src="/assets/videos/cinelogic-hero-8s.mp4" muted loop playsinline preload="none" poster="/assets/posters/cinelogicc-showreel-current.jpg" aria-hidden="true"></video>
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-center">
         <div class="hero-word">
           <img id="heroWordmark" fetchpriority="high" decoding="sync" src="/assets/cinelogic-wordmark.svg" alt="Cinelogic" width="710" height="100">
-          <canvas id="heroWordmarkVideo" aria-hidden="true"></canvas>
         </div>
         <div class="hero-intro">
           <h1 class="hero-kicker" id="heroTitle"><span class="ar">إنتاج إعلانات بالذكاء الاصطناعي للمنتجات والعلامات التجارية</span><span class="en">AI commercial production for brands and agencies</span></h1>
@@ -506,13 +523,13 @@
           <a class="start-price ar" href="/estimate/">تبدأ المشاريع من 35 دولارا · خطط لميزانيتك</a><a class="start-price en" href="/en/estimate/">Plan your budget</a>
         </div>
         <div class="hero-reel-actions">
-          <button class="hero-audio-btn" id="showreelPlayback" type="button"><span class="ar">تشغيل العرض</span><span class="en">Play reel</span></button>
-          <button class="hero-audio-btn" id="showreelAudio" type="button" aria-pressed="false"><span aria-hidden="true">♪</span><span class="ar">صوت العرض</span><span class="en">Reel audio</span></button>
+          <button class="hero-audio-btn" id="showreelPlayback" type="button"><span class="ar">تشغيل الخلفية</span><span class="en">Play background</span></button>
         </div>
-        <div class="hero-reel-error" id="showreelError" role="status" hidden><span class="ar">تعذّر تشغيل العرض. جرّب مرة أخرى.</span><span class="en">The reel could not play. Try again.</span></div>
+        <div class="hero-reel-error" id="showreelError" role="status" hidden><span class="ar">تعذر تشغيل الخلفية. حاول مرة أخرى.</span><span class="en">Background unavailable. Try again.</span></div>
       </div>
       <a class="hero-scroll" href="#services"><span class="ar">اكتشف الاستوديو</span><span class="en">DISCOVER THE STUDIO</span><i aria-hidden="true">↓</i></a>
     </section>
+    <!-- reel-proof -->
     <div class="ticker"><div class="wrap ticker-row"><span class="ar">فكرة واضحة</span><span class="en">CLEAR IDEA</span><span>✦</span><span class="ar">صورة متماسكة</span><span class="en">VISUAL CONTINUITY</span><span>✦</span><span class="ar">حركة مقنعة</span><span class="en">BELIEVABLE MOTION</span><span>✦</span><span class="ar">تجربة تترك أثرًا</span><span class="en">A STORY THAT STAYS</span></div></div>
     <section class="brand-strip" aria-label="علامات وقطاعات مختارة" data-aria-en="Selected brands and sectors"><div class="brand-strip-label"><span class="ar">علامات وقطاعات ظهرت في أعمالنا</span><span class="en">BRANDS AND SECTORS FEATURED IN OUR WORK</span></div><div class="brand-marquee wrap"><span>FLY CHAM</span><span>BeeORDER</span><span>NISSO UMZUG</span><span>AL FARAH GOURMET</span><span>MOTHERLAND SCHOOL</span><span>RJBI</span><span>TAWAZON</span><span>COMPANY I</span><span>ROYAL CLEAN</span><span>AN-NUR</span></div></section>
     <section class="section" id="services"><div class="wrap">
@@ -594,7 +611,14 @@
 <label><span class="ar">نوع المشروع</span><span class="en">Project type</span><select name="project" required><option value="" data-en="—">—</option><option value="إعلان سينمائي|Cinematic advertisement" data-en="Cinematic ad">إعلان سينمائي</option><option value="فيديو منتج|Product film" data-en="Product film">فيديو منتج</option><option value="حملة متكاملة|Connected campaign" data-en="Connected campaign">حملة متكاملة</option><option value="فيلم تعريفي|Brand or corporate film" data-en="Brand film">فيلم تعريفي</option><option value="موشن غرافيك|Motion graphics" data-en="Motion graphics">موشن غرافيك</option><option value="مشروع آخر|Other project" data-en="Other project">مشروع آخر</option></select></label>
 <label><span class="ar">موعد التسليم</span><span class="en">Deadline</span><select name="timing" required><option value="" data-en="—">—</option><option value="خلال أسبوعين|Within two weeks" data-en="Within two weeks">خلال أسبوعين</option><option value="خلال شهر|Within a month" data-en="Within a month">خلال شهر</option><option value="أكثر من شهر|More than a month" data-en="More than a month">أكثر من شهر</option><option value="مرن|Flexible" data-en="Flexible">مرن</option></select></label>
 <label><span class="ar">المنصة</span><span class="en">Placement</span><select name="platform" required><option value="" data-en="—">—</option><option value="ريلز وتيك توك|Reels or TikTok" data-en="Reels or TikTok">ريلز وتيك توك</option><option value="يوتيوب|YouTube" data-en="YouTube">يوتيوب</option><option value="متجر إلكتروني|Online store" data-en="Online store">متجر إلكتروني</option><option value="عدة منصات|Multiple channels" data-en="Multiple channels">عدة منصات</option><option value="أخرى أو غير محدد|Other or undecided" data-en="Other or undecided">أخرى أو غير محدد</option></select></label>
-<label><span class="ar">المنتج ومدة الإعلان، اختياري</span><span class="en">Product and ad length, optional</span><input name="detail" maxlength="220" placeholder="معطر، 30 ثانية" data-placeholder-en="Fragrance, 30 seconds"></label></div>
+<label><span class="ar">المنتج أو الخدمة، اختياري</span><span class="en">Product or service, optional</span><input name="detail" maxlength="220" placeholder="معطر منزلي" data-placeholder-en="Home fragrance"></label></div>
+<details><summary><span class="ar">تفاصيل إضافية لتسعير أدق، اختياري</span><span class="en">Add details for a more precise quote (optional)</span></summary><div class="brief-fields">
+<label><span class="ar">هدف الإعلان</span><span class="en">Goal</span><select name="goal"><option value="" data-en="—">—</option><option value="طلبات شراء|Orders" data-en="Orders">طلبات شراء</option><option value="حجوزات|Bookings" data-en="Bookings">حجوزات</option><option value="استفسارات|Inquiries" data-en="Inquiries">استفسارات</option><option value="تعريف بالعلامة|Brand awareness" data-en="Brand awareness">تعريف بالعلامة</option></select></label>
+<label><span class="ar">المدة بالثواني</span><span class="en">Length in seconds</span><input name="lengthSec" type="number" min="1" inputmode="numeric" placeholder="15 / 30 / 60"></label>
+<label><span class="ar">الفكرة</span><span class="en">Concept</span><select name="concept"><option value="" data-en="—">—</option><option value="أحتاج فكرة|I need a concept" data-en="I need a concept">أحتاج فكرة</option><option value="عندي فكرة|I have a concept" data-en="I have a concept">عندي فكرة</option><option value="النص جاهز|Script ready" data-en="Script ready">النص جاهز</option></select></label>
+<label><span class="ar">الميزانية بالدولار</span><span class="en">Budget in USD</span><input name="budget" type="number" min="1" step="any" inputmode="decimal" placeholder="USD"></label>
+<label><span class="ar">رابط عام أو حساب المنتج</span><span class="en">Public product link or handle</span><input name="productLink" maxlength="200" dir="ltr" placeholder="@brand"></label>
+</div></details>
 <p><span class="ar">اكتب معلومات عامة فقط. راجع الرسالة في واتساب قبل الإرسال.</span><span class="en">Use public product details only. Review the message in WhatsApp before sending.</span></p>
 <button class="brief-submit" type="submit" disabled><span class="ar">جهز طلب واتساب</span><span class="en">Prepare WhatsApp brief</span></button>
 <a class="btn-gold" data-wa href="https://wa.me/963994412211" hidden target="_blank" rel="noopener noreferrer"><span class="ar">افتح الطلب في واتساب</span><span class="en">Open brief in WhatsApp</span></a>
@@ -713,89 +737,63 @@
 
     const showreel = document.getElementById('showreel');
     const reelPlayback = document.getElementById('showreelPlayback');
-    const reelAudio = document.getElementById('showreelAudio');
     const reelError = document.getElementById('showreelError');
-    const wordmark = document.getElementById('heroWordmark');
-    const wordmarkCanvas = document.getElementById('heroWordmarkVideo');
-    let wordmarkContext;
-    let wordmarkFrame = null;
-    let reelOnScreen = true;
-
-    function drawWordmarkFrame() {
-      if (!wordmark.naturalWidth || showreel.readyState < 2) return;
-      wordmarkContext ||= wordmarkCanvas.getContext('2d');
-      if (!wordmarkContext) return;
-      const { width, height } = wordmarkCanvas;
-      const scale = Math.max(width / showreel.videoWidth, height / showreel.videoHeight);
-      const videoWidth = showreel.videoWidth * scale;
-      const videoHeight = showreel.videoHeight * scale;
-      wordmarkContext.clearRect(0, 0, width, height);
-      wordmarkContext.drawImage(showreel, (width - videoWidth) / 2, (height - videoHeight) / 2, videoWidth, videoHeight);
-      wordmarkContext.globalCompositeOperation = 'destination-in';
-      wordmarkContext.drawImage(wordmark, 0, 0, width, height);
-      wordmarkContext.globalCompositeOperation = 'source-over';
+    const network = navigator.connection;
+    let inHero = false, userChoice = 'auto';
+    const limitPlayback = () => prefersReducedMotion.matches || network?.saveData ||
+      ['slow-2g','2g'].includes(network?.effectiveType);
+    function playbackLabel() {
+      reelPlayback.textContent = showreel.paused
+        ? (isEnglish() ? 'Play background' : 'تشغيل الخلفية')
+        : (isEnglish() ? 'Pause background' : 'إيقاف الخلفية');
     }
-    function startWordmarkFrames() {
-      if (wordmarkFrame !== null || showreel.paused || !reelOnScreen || prefersReducedMotion.matches) return;
-      wordmarkFrame = showreel.requestVideoFrameCallback?.(() => {
-        wordmarkFrame = null;
-        drawWordmarkFrame();
-        startWordmarkFrames();
-      }) ?? null;
-    }
-    function stopWordmarkFrames() {
-      if (wordmarkFrame === null) return;
-      showreel.cancelVideoFrameCallback(wordmarkFrame);
-      wordmarkFrame = null;
-    }
-    // Poster-only visits never need canvas buffers or frame observers.
-    function observeReel() {
-      new ResizeObserver(([entry]) => {
-        const scale = Math.min(devicePixelRatio, 1.5);
-        wordmarkCanvas.width = Math.max(1, Math.round(entry.contentRect.width * scale));
-        wordmarkCanvas.height = Math.max(1, Math.round(entry.contentRect.height * scale));
-        drawWordmarkFrame();
-      }).observe(wordmark);
-      new IntersectionObserver(([entry]) => {
-        reelOnScreen = entry.isIntersecting;
-        if (reelOnScreen) startWordmarkFrames();
-        else stopWordmarkFrames();
-      }).observe(wordmark);
-    }
-    showreel.addEventListener('loadedmetadata', observeReel, {once:true});
-    showreel.addEventListener('loadeddata', drawWordmarkFrame);
-    showreel.addEventListener('playing', startWordmarkFrames);
-    showreel.addEventListener('pause', stopWordmarkFrames);
-    function syncReelPlayback() {
-      reelPlayback.textContent = isEnglish() ? (showreel.paused ? 'Play reel' : 'Pause reel') : (showreel.paused ? 'تشغيل العرض' : 'إيقاف مؤقت');
-    }
-    function playReel(userInitiated = false) {
+    function updateBackground() {
+      if (!inHero || document.hidden || userChoice === 'pause' ||
+          (userChoice === 'auto' && limitPlayback())) {
+        showreel.pause();
+        return;
+      }
+      if (!showreel.paused) return;
       reelError.hidden = true;
+      showreel.muted = true;
+      showreel.playsInline = true;
       if (!showreel.hasAttribute('src')) showreel.src = showreel.dataset.src;
       else if (showreel.error) showreel.load();
-      showreel.play().catch(error => {
-        if (userInitiated && error.name !== 'AbortError') reelError.hidden = false;
+      showreel.play().catch(err => {
+        if (err.name === 'AbortError') return;
+        if (userChoice === 'play') reelError.hidden = false;
+        userChoice = 'pause';
+        playbackLabel();
       });
     }
-    showreel.addEventListener('play', syncReelPlayback);
-    showreel.addEventListener('pause', syncReelPlayback);
-    showreel.addEventListener('error', () => {
-      syncReelPlayback();
-      reelError.hidden = false;
-    });
-    showreel.addEventListener('volumechange', () => reelAudio.setAttribute('aria-pressed', String(!showreel.muted)));
+    ['play','pause','error'].forEach(event => showreel.addEventListener(event, playbackLabel));
     reelPlayback.addEventListener('click', () => {
-      if (showreel.paused) playReel(true);
-      else showreel.pause();
+      userChoice = showreel.paused ? 'play' : 'pause';
+      inHero = true;
+      updateBackground();
     });
-    reelAudio.addEventListener('click', () => { showreel.muted = !showreel.muted; if (!showreel.muted && showreel.paused) playReel(true); });
-    prefersReducedMotion.addEventListener('change', () => {
-      if (prefersReducedMotion.matches) {
-        showreel.pause();
-      }
-    });
-    // Keep the poster until a visitor chooses playback.
+    new IntersectionObserver(([entry]) => {
+      inHero = entry.intersectionRatio >= .15;
+      updateBackground();
+    }, {threshold:[0,.15]}).observe(showreel);
+    document.addEventListener('visibilitychange', updateBackground);
+    function playbackPreferenceChanged() {
+      if (userChoice === 'play') userChoice = 'auto';
+      updateBackground();
+    }
+    prefersReducedMotion.addEventListener('change', playbackPreferenceChanged);
+    network?.addEventListener?.('change', playbackPreferenceChanged);
 
+    // Keep floating actions off input controls and the comparison slider.
+    const overlapTargets = new Set();
+    const overlayObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) overlapTargets.add(entry.target);
+        else overlapTargets.delete(entry.target);
+      }
+      document.querySelector('.floating-actions').classList.toggle('clear-controls', overlapTargets.size > 0);
+    });
+    document.querySelectorAll('#briefForm,#motionRange').forEach(el=>overlayObserver.observe(el));
     const backToTop = document.getElementById('backToTop');
     new IntersectionObserver(([hero]) => {
       backToTop.hidden = hero.isIntersecting;
