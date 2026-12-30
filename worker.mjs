@@ -2,6 +2,8 @@
 const fields = {
   event: ['quote_click','whatsapp_click','email_click','brief_start','brief_ready','planner_click','planner_start','diagnostic'],
   language: ['ar','en'],
+  source: ['direct','search','ai','social','video','directory','other','unknown'],
+  placement: ['floating','contact','brief','planner','other'],
   section: ['home','estimate','projects','services','watch','case-studies','industries','ai-vs-traditional-ads'],
   channel: ['contact','hero','brief','direct','form','planner','service','watch','film','diagnostic'],
   sector: ['products','real-estate','restaurants','ecommerce','other']
@@ -22,10 +24,20 @@ async function lead(request, url) {
   }
   let data;
   try {data=JSON.parse(raw)} catch {return end(400)}
-  if (!data || Object.keys(data).length!==Object.keys(fields).length ||
+  // Accept the old five-field payload until cached scripts expire.
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return end(400);
+  data = {source:'unknown',placement:'other',...data};
+  if (Object.keys(data).length!==Object.keys(fields).length ||
       !Object.entries(fields).every(([k,allowed])=>allowed.includes(data[k]))) return end(400);
   if ((data.event==='diagnostic')!==(data.channel==='diagnostic')) return end(400);
-  console.log({message:data.event==='diagnostic'?'cinelogic_test':'cinelogic_funnel',...data});
+  const whatsapp = data.event === 'whatsapp_click';
+  if (whatsapp && !['direct','brief','planner'].includes(data.channel)) return end(400);
+  if (whatsapp && data.channel === 'planner' && data.section !== 'estimate') return end(400);
+  if (whatsapp && data.channel === 'brief' && data.section !== 'home') return end(400);
+  // Count a prepared quote opening WhatsApp as a subset of all WhatsApp clicks.
+  const quote_request = whatsapp && data.channel !== 'direct';
+  const stage = quote_request ? 'quote_handoff' : data.event;
+  console.log({message:data.event==='diagnostic'?'cinelogic_test':'cinelogic_funnel',...data,stage,quote_request});
   return end(204);
 }
 export default {
