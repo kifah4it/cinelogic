@@ -4,8 +4,8 @@ import worker from '../worker.mjs';
 const read=p=>readFileSync(p,'utf8');
 const routes=[...read('sitemap.xml').matchAll(/<loc>https:\/\/cinelogic\.net(\/[^<]*)<\/loc>/g)].map(m=>m[1]);
 assert.equal(new Set(routes).size,routes.length);
-const newPages=routes.filter(p=>/\/(industries|case-studies|estimate|ai-vs-traditional-ads|services\/(?:for-agencies|production-guides|ad-duration-cost|product-continuity|uae|saudi-arabia|germany))\//.test(p));
-assert.equal(newPages.length,36);
+const newPages=routes.filter(p=>/\/(industries|case-studies|estimate|ai-vs-traditional-ads|services\/(?:ai-video-damascus|learn-ai-video|for-agencies|production-guides|ad-duration-cost|product-continuity|uae|saudi-arabia|germany))\//.test(p));
+assert.equal(newPages.length,40);
 for(const route of newPages){
   const html=read('.'+route+'index.html');
   const en=route.startsWith('/en/');
@@ -22,6 +22,18 @@ for(const route of newPages){
     assert(html.includes(en?'How do we start on your project?':'كيف نبدأ مع مشروعك؟'));
   }
   const prefix=en?'/en/':'/';
+  if(/(ai-video-damascus|learn-ai-video)\/$/.test(route)){
+    const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph'];
+    const local=route.endsWith('/ai-video-damascus/');
+    assert.equal(graph[0]['@type'],local?'Service':'Article');
+    if(local)assert.equal(graph[0].provider.address.addressLocality,'Damascus');
+    for(const path of [prefix,prefix+'services/production-guides/'])assert(read('.'+path+'index.html').includes('href="'+route+'"'));
+    const questions=graph.find(n=>n['@type']==='FAQPage').mainEntity;
+    assert.equal(questions.length,3);
+    for(const q of questions)assert(html.includes('<h2>'+q.name+'</h2><p>'+q.acceptedAnswer.text+'</p>'));
+    assert(html.includes('href="'+prefix+'watch/company-i/micellar-ad/"'));
+    assert(html.includes('href="'+prefix+'#briefForm"'));
+  }
   if(route.endsWith('/ai-vs-traditional-ads/')){
     assert.equal(html.match(/class="compare-summary">([^<]+)/)[1].trim().split(/\s+/).length,50);
     assert(html.includes('href="'+prefix+'estimate/"'));
