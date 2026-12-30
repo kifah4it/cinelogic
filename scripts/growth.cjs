@@ -174,9 +174,21 @@ for (const i of [0,1]) {
   const file='.'+base+'index.html';
   require('./comparison.cjs')({t,page,link,esc});
   const relatedGuides=require('./brief-guides.cjs')({page,t,link,watch,poster,films,estimate,quote,guide,esc});
-  const portfolios=clients.filter(g=>g.slug!=='cinelogic-originals');
-  const count=portfolios.reduce((sum,g)=>sum+films(g.slug).length,0);
-  const proof=`<div class="reel-proof"><span>${count} ${t('فيلما إعلانيا وتعريفيا','commercial and brand films')}</span><span>${portfolios.length} ${t('ملف أعمال','portfolios')}</span><span>${t('من أعمالنا في سوريا وألمانيا والإمارات','Work for Syria, Germany and the UAE')}</span></div>`;
+  // Studio totals supplied by Cinelogic, distinct from the curated online catalogue.
+  const metric=(number,plus,label)=>`<div class="studio-stat">
+    <dt>${label}</dt>
+    <dd><span class="stat-value" dir="ltr" aria-hidden="true">${plus&&!en?'+':''}<span data-count="${number}">${number}</span>${plus&&en?'+':''}</span><span class="stat-text">${number}${plus?'+':''}</span></dd>
+  </div>`;
+  const proof=`<section class="reel-proof" aria-label="${t('سينيلوجيك بالأرقام','Cinelogic in numbers')}">
+    <div class="wrap">
+      <dl class="studio-stats">
+        ${metric(80,true,t('عملا إنتاجيا','Productions'))}
+        ${metric(10,true,t('عملاء مستمرين','Ongoing clients'))}
+        ${metric(3,false,t('دول','Countries'))}
+      </dl>
+      <p class="studio-markets">${t('سوريا · الإمارات · ألمانيا','Syria · UAE · Germany')}</p>
+    </div>
+  </section>`;
   const motion=`<section class="wrap motion-example" id="motion-example">
     <div><h2>${t('من الكادر إلى الإعلان','From frame to film')}</h2>
     <p>${t('راقب كيف تتحول قطرات الماء على زجاجة العطر إلى مشهد كامل. شغل اللقطة واسحب المؤشر لتقارن أول كادر بالحركة في عرض الاستوديو.','Watch the droplets on the perfume bottle as the camera moves. Play this scene from our reel and drag the slider to compare its opening frame with the motion.')}</p>
@@ -184,7 +196,7 @@ for (const i of [0,1]) {
     <p hidden role="status" id="motionError">${t('تعذر تحميل المشهد. حاول مرة أخرى.','Scene unavailable. Please try again.')}</p>
     <div class="entry-tools">${link('industries/perfume/',t('إعلانات العطور','Perfume films'))}${link('#briefForm',t('اطلب فيديو لمنتجك','Request a product film'))}</div></div>
     <div><div class="frame-window" dir="ltr">
-    <video muted loop playsinline preload="none" id="motionClip" data-src="/assets/videos/fragrance-motion.mp4" poster="/assets/videos/fragrance-frame.webp" aria-hidden="true"></video>
+    <video muted loop playsinline preload="none" id="motionClip" data-src="/assets/videos/fragrance-motion.mp4" aria-hidden="true"></video>
     <img loading="lazy" width="800" height="450" src="/assets/videos/fragrance-frame.webp" alt="${t('قطرات على زجاجة عطر في الكادر الأول','Droplets on a perfume bottle in the opening frame')}"></div>
     <input dir="ltr" class="frame-range" type="range" min="0" max="100" value="50" id="motionRange" aria-label="${t('نسبة الصورة الثابتة من عرض المشهد','Still frame share of the scene')}">
     <div class="frame-labels" dir="ltr"><span>${t('الكادر الأول','Opening frame')}</span><span>${t('المشهد المتحرك','Motion')}</span></div></div></section>`;
