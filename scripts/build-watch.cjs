@@ -56,7 +56,7 @@ function render(f, en) {
     || matches.find(s => s.works.some(([c, p]) => c === f.client && p === f.project))
     || matches[0] || services.find(s => s.key === 'cinematic');
   const home = en ? '/en/' : '/';
-  const study = ['company-i', 'fly-cham'].includes(f.client)
+  const study = ['company-i', 'royal-clean'].includes(f.client)
     ? '<a href="' + home + 'case-studies/' + f.client + '/">' + (en ? 'Explore the case study' : 'اقرأ دراسة الحالة') + '</a>' : '';
   const player = f.localFile
     ? `<video controls playsinline preload="metadata" poster="${esc(f.thumbnail)}" width="${width}" height="${height}" aria-label="${esc(name)}"><source src="/${f.localFile}" type="video/mp4"><a href="/${f.localFile}">${en ? 'Open the video' : 'افتح الفيديو'}</a></video>`

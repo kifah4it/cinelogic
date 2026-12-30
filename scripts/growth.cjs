@@ -59,11 +59,20 @@ const sectors = [
   }
 ];
 const stories=[
- {slug:'fly-cham',label:['فلاي شام','Fly Cham'],title:['حملة فلاي شام من إطلاق البطاقات إلى فيلم العلامة','Fly Cham commercial production case study'],
- intro:['كيف نشرح فئات بطاقات الصعود دون إبطاء إعلان الإطلاق؟ قسمنا الرسالة بين فيلم يجذب الانتباه وفيلم موشن يتيح للمسافر مقارنة المزايا.','How do you explain boarding pass tiers without slowing down a launch spot? We separated the announcement from a motion explainer where passengers can compare benefits.'],
- detail:['يقدم إعلان الإطلاق البطاقات خلال 26 ثانية. يخصص فيلم الموشن 30 ثانية لشرح الفئات. وينقل الفيلمان الآخران التركيز إلى الطائرة وهوية الناقل، فيستطيع فريق التسويق اختيار الفيلم المناسب لكل رسالة.','The 26-second launch introduces the passes. The 30-second explainer focuses on tiers. Two separate films shift the focus to the aircraft and airline identity so the team can choose a film for each message.'],
- service:'corporate-educational-films',sector:'other'},
- {slug:'company-i',label:['شركة I','Company I'],title:['كيف قدمنا منتجات شركة I في أربعة أفلام','Company I product film case study'],
+ {slug:'royal-clean',label:['رويال كلين','Royal Clean'],
+ kind:['إعلان خدمة','Service campaign'],
+ question:['كيف نبني الثقة قبل أول زيارة؟','How do we build trust before the first visit?'],
+ title:['كيف قدمنا خدمات رويال كلين في كولن بثلاثة إعلانات؟','How three ads introduced Royal Clean in Cologne'],
+ intro:['قبل أن يسلم مدير مكتب مفتاحه لفريق تنظيف، يريد أن يعرف من سيدخل المكان وكيف سيتعامل معه. في حملة رويال كلين في كولن بألمانيا، بدأ أحد الأفلام بلقاء صاحب الشركة مع عميل جديد.','Before handing over the keys, an office manager wants to know who will enter the building and how the team will care for it. One Royal Clean film in Cologne, Germany, opens with the owner meeting a new client.'],
+ ask:['من يطلب الخدمة؟ ما الذي يجعله يتردد؟ وما أول خطوة تريد منه أن يتخذها؟ يختلف إعلان يخاطب مدير مكتب عن إعلان لعائلة تستعد للانتقال إلى بيتها بعد الترميم.','Who needs the service? What might stop them from calling? What should they do next? An office manager and a family moving into a renovated home have different concerns.'],
+ detail:['في إعلان المكتب، يستمع صاحب الشركة لاحتياجات العميل قبل شرح خطة التنظيف. في إعلان المنزل، نرى ما يفصل انتهاء الترميم عن جاهزية البيت للسكن. وفي الفيلم الثالث تبدأ القصة بمكالمة، مع حوار بالألمانية وشخصيات تحافظ على مظهرها بين اللقطات.','In the office ad, the owner listens before explaining the cleaning plan. The second film shows the work between finishing a renovation and moving in. The third starts with a phone call and uses German dialogue and consistent characters across shots.'],
+ apply:['أرسل لنا اسم الخدمة والمدينة وأكثر سؤال يطرحه عملاؤك قبل الحجز. نستخدم السؤال لاختيار المشهد الأول، ثم نحدد ما يستحق أن يراه المشاهد قبل أن يتصل.','Send your service, city and the question customers most often ask before booking. We use it to choose the opening scene and decide what viewers need to see before they call.'],
+ service:'cinematic-advertising',sector:'other'},
+ {slug:'company-i',label:['شركة I','Company I'],kind:['إعلان منتج','Product campaign'],
+ question:['كيف نميز كل منتج ضمن مجموعة واحدة؟','How can each product stand out in a range?'],
+ title:['كيف قدمنا منتجات شركة I في أربعة أفلام؟','How we introduced Company I products in four films'],
+ ask:['هل تريد إطلاق منتج واحد أم تقديم المجموعة؟ ما التفصيل الذي يجب أن يتذكره المشتري؟ وأين سيشاهد الإعلان؟ تحدد الإجابات أي عبوة تظهر أولا ومتى ننتقل إلى لقطة المجموعة.','Are you launching one product or introducing a range? Which detail should buyers remember? Where will they see the ad? These answers shape the first shot and when to reveal the whole range.'],
+ apply:['أرسل صور العبوات والشعار وحدد المنتج الأهم ومنصة النشر. نختار معك اللقطة التي تظهر ميزته، ونراجع وضوح الاسم والملصق على مقاس الشاشة المستهدف.','Send packshots, your logo, the lead product and the channel. We choose a shot that shows its distinctive feature and check that the name and label stay readable at the target size.'],
  intro:['التحدي البصري هو تمييز المعطر والتونر والميسلار مع إبقاء هوية شركة I واضحة. أعطينا كل عبوة لقطة تعرف بها، ثم جمعنا المنتجات بإيقاع موسيقي واحد.','Each bottle needed a distinct introduction while keeping Company I recognisable. We gave the fragrance, toner and micellar water their own shots, then brought the range together through music.'],
  detail:['في إعلان المعطر تتبع الكاميرا السائل والرشاش على خلفية داكنة. في التونر والميسلار يترك التكوين مساحة لقراءة العبوة. وفي فيلم المجموعة تربط الموسيقى بين المنتجات خلال 95 ثانية.','The fragrance spot follows the liquid and spray against a dark background. Toner and micellar compositions leave space for the label. Music connects the full collection across a 95-second cut.'],
  service:'product-films',sector:'products'}
@@ -77,7 +86,7 @@ for (const i of [0,1]) {
   const estimate=(key='')=>link('estimate/'+(key?'?sector='+key:''),t('خطط لميزانيتك','Plan your budget'),'quote-action');
   const quote=link('#briefForm',t('اطلب عرض سعر','Request a quote'),'case-contact');
   const service=slug=>link('services/'+slug+'/',services.find(s=>s.slug===slug).heading[lang]);
-  const storyLink=x=>link('case-studies/'+x.slug+'/',t('دراسة حالة · ','Case study · ')+x.label[i]);
+  const storyLink=x=>link('case-studies/'+x.slug+'/',t('مثال على ','Example · ')+x.kind[i]+' · '+x.label[i]);
   const watch=(id,film=films(id)[0])=>link('watch/'+id+'/'+film.slug+'/',film.title[lang]+' · '+duration(film)+t(' ثانية',' sec'),'growth-film');
   const poster=id=>{
     const src=client(id).poster.replace(/^assets\//,'/assets/');
@@ -122,11 +131,13 @@ for (const i of [0,1]) {
   }
   for(const s of stories){
     const g=client(s.slug), ff=films(s.slug), total=ff.reduce((v,f)=>v+duration(f),0);
-    const facts=`${g.projects.length} ${t('مشاريع','projects')} · ${ff.length} ${t('أفلام','films')} · ${total} ${t('ثانية','seconds')}`;
-    page('case-studies/'+s.slug+'/',s.title[i],facts+'. '+s.intro[i].split(t('؟','?'))[0]+(s.slug==='fly-cham'?t('؟','?'):''),
-    `<div class="growth-top"><div><p class="case-kicker">${t('دراسة حالة','Case study')} · ${s.label[i]}</p><h1>${s.title[i]}</h1><p>${s.intro[i]}</p><p class="growth-facts">${facts}</p></div>${poster(s.slug)}</div>
-    <section><h2>${t('قرار الإخراج','The directing decision')}</h2><p>${s.detail[i]}</p></section>
+    const facts=[ff.length+' '+t('أفلام','films'),total+' '+t('ثانية إجمالا','seconds in total')].join(' · ');
+    page('case-studies/'+s.slug+'/',s.title[i],s.question[i]+' '+s.label[i]+' · '+facts+'. '+t('شاهد كيف ندرس طلبك ونختار فكرة الإعلان.','See how we turn a brief into a film concept.'),
+    `<div class="growth-top"><div><p class="case-kicker">${s.kind[i]} · ${s.label[i]}</p><h1>${s.title[i]}</h1><p>${s.intro[i]}</p><p class="growth-facts">${facts}</p></div>${poster(s.slug)}</div>
+    <section><h2>${t('ما الذي نسألك عنه قبل كتابة الفكرة؟','What do we ask before writing the concept?')}</h2><p>${s.ask[i]}</p></section>
+    <section><h2>${t('كيف ترجمنا الفكرة إلى مشاهد؟','How did the idea translate into scenes?')}</h2><p>${s.detail[i]}</p></section>
     <section><h2>${t('الأفلام المنشورة','Published films')}</h2><div class="film-list">${ff.map(f=>watch(s.slug,f)).join('')}</div><p>${t('المدة الإجمالية هي مجموع مدد الأفلام المعروضة في هذه الدراسة.','Total runtime is the sum of the films shown in this case study.')}</p></section>
+    <section><h2>${t('كيف نبدأ مع مشروعك؟','How do we start on your project?')}</h2><p>${s.apply[i]}</p><div class="growth-links">${link('#briefForm',t('أرسل تفاصيل مشروعك','Share your brief'),'quote-action')}</div></section>
     <div class="growth-links">${service(s.service)}${storyLink(stories.find(x=>x!==s))}${estimate(s.sector)}</div>`,'Article');
   }
   const field=(name,label,choices)=>`<label>${label}<select name="${name}">${choices.map(([value,label])=>`<option value="${value}">${label}</option>`).join('')}</select></label>`;
@@ -147,10 +158,20 @@ for (const i of [0,1]) {
   <p>${t('ستظهر اختياراتك والميزانية المدخلة في مسودة واتساب عند الضغط. يمكنك تعديلها قبل الإرسال.','Your selections and any budget you enter will appear in WhatsApp when you click. Edit the draft before sending.')}</p></div></form>
   <noscript>${t('فعل جافاسكربت للحساب أو راسلنا مباشرة.','Enable JavaScript to calculate or contact us directly.')} <a href="https://wa.me/963994412211">WhatsApp</a></noscript>
   <div class="growth-links">${stories.map(storyLink).join('')}${guide}</div>`,'WebPage',[[t('هل سعر إعلان 30 ثانية هو 35 دولارا؟','Does a 30-second commercial cost US$35?'),t('35 دولارا هو سعر البداية للمشاريع. قد يحتاج إعلان قصير بحركة معقدة إلى عمل أكثر من إعلان أطول بلقطات بسيطة. أرسل المدة وصور المنتج لنحدد السعر.','US$35 is the studio starting price. A short, complex animation can take more work than a longer sequence of simple shots. Share your duration and product references for a quote.')]]);
+  // Keep old bookmarks useful without associating one client with another.
+  const retired=base+'case-studies/fly-cham';
+  fs.rmSync('.'+retired+'/index.html',{force:true});
+  const rules=fs.readFileSync('_redirects','utf8').trim().split('\n');
+  for(const suffix of ['','/']){
+    const rule=retired+suffix+' '+base+'projects/fly-cham/ 301';
+    if(!rules.includes(rule))rules.push(rule);
+  }
+  fs.writeFileSync('_redirects',rules.join('\n')+'\n');
   const file='.'+base+'index.html';
   require('./comparison.cjs')({t,page,link,esc});
   const cards=sectors.map((s,n)=>`<a href="${base}industries/${s.slug}/"><b>0${n+1} ↗</b><strong>${s.label[i]}</strong><small>${s.line[i]}</small></a>`).join('');
-  const block=`<section id="industries" class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">CINELOGIC</div><h2>${t('اختر قطاعك','Explore your industry')}</h2></div></div><div class="sector-list">${cards}</div><div class="entry-tools">${stories.map(storyLink).join('')}${link('estimate/',title)}${guide}</div></div></section>`;
+  const examples=stories.map(s=>`<a href="${base}case-studies/${s.slug}/"><b>${s.kind[i]} · ${s.label[i]} ↗</b><strong>${s.question[i]}</strong></a>`).join('');
+  const block=`<section id="industries" class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">CINELOGIC</div><h2>${t('اختر قطاعك','Explore your industry')}</h2></div></div><div class="sector-list">${cards}</div><div class="section-head" style="margin-block:36px 18px;align-items:center"><div><h3 style="font-size:clamp(1.4rem,2.4vw,2rem);margin:0">${t('كيف ندرس طلبك؟','How do we approach your brief?')}</h3></div><p>${t('نبدأ بجمهورك والهدف من الإعلان، ثم نختار المشاهد المناسبة. هذان مثالان من أعمالنا.','We start with your audience and the goal of your ad. These two projects show how that shapes the scenes we choose.')}</p></div><div class="sector-list">${examples}</div><div class="entry-tools">${link('estimate/',title)}${guide}</div></div></section>`;
   let home=fs.readFileSync(file,'utf8');
   if(!home.includes('<!-- industry-links -->'))throw Error('Missing industry slot');
   fs.writeFileSync(file,home.replace('<!-- industry-links -->',block));
