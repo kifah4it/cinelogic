@@ -8,7 +8,7 @@
     ai: ['chatgpt.com','chat.openai.com','gemini.google.com','perplexity.ai','claude.ai','copilot.microsoft.com'],
     social: ['instagram.com','facebook.com','linkedin.com','tiktok.com','threads.net','x.com'],
     video: ['youtube.com','youtu.be','vimeo.com','player.vimeo.com'],
-    directory: ['stork.ai','studiolist.co','studiorank.ai','aicreatormap.com','studioindex.ai','digitalmarketingsupermarket.com','justadesignlist.com','syriancompaniesdirectory.com','ksalinks.net','designmunk.com']
+    directory: ['syria-jobs.com','stork.ai','studiolist.co','studiorank.ai','aicreatormap.com','studioindex.ai','digitalmarketingsupermarket.com','justadesignlist.com','syriancompaniesdirectory.com','ksalinks.net','designmunk.com']
   };
   function classify(value) {
     const host = value.toLowerCase().replace(/^(www|m|l|lm)\./,'');
@@ -58,7 +58,9 @@
     if (event.defaultPrevented || (event.type === 'auxclick' && event.button !== 1)) return;
     const a = event.target.closest?.('a[href]');
     if (!a || a.hidden) return;
-    if (a.hostname === 'wa.me') {
+    if (a.origin === location.origin && a.closest('.hero-intro') && ['case','film'].includes(a.dataset.sample))
+      track('sample_click','hero',a.dataset.sample);
+    else if (a.hostname === 'wa.me') {
       const channel = a.hasAttribute('data-plan') ? 'planner' : a.hasAttribute('data-wa') ? 'brief' : 'direct';
       const placement = channel !== 'direct' ? channel : a.matches('.whatsapp-float') ? 'floating' :
         a.matches('.contact-whatsapp') ? 'contact' : 'other';
