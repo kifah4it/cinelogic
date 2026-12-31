@@ -4,7 +4,7 @@ const fields = {
   language: ['ar','en'],
   source: ['direct','search','ai','social','video','directory','other','unknown'],
   placement: ['floating','contact','brief','planner','other'],
-  section: ['home','estimate','projects','services','watch','case-studies','industries','ai-vs-traditional-ads'],
+  section: ['home','joudx-deeb','estimate','projects','services','watch','case-studies','industries','ai-vs-traditional-ads'],
   channel: ['contact','hero','brief','direct','form','planner','service','watch','film','diagnostic'],
   sector: ['products','real-estate','restaurants','ecommerce','other']
 };

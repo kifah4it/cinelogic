@@ -80,7 +80,7 @@ try{
   for (const [name,channel,section,quote] of [
     ['whatsapp_click','direct','home',false],['brief_ready','form','home',false],
     ['whatsapp_click','brief','home',true],['whatsapp_click','planner','estimate',true],
-    ['quote_click','hero','home',false],['diagnostic','diagnostic','home',false]
+    ['quote_click','contact','joudx-deeb',false],['quote_click','hero','home',false],['diagnostic','diagnostic','home',false]
   ]) {
     const payload={...event,event:name,channel,section,source:'ai',placement:'other'};
     assert.equal((await post(payload)).status,204);
@@ -89,6 +89,25 @@ try{
     assert.equal(row.quote_request,quote);
     assert.equal(row.stage,quote?'quote_handoff':name);
   }
-  assert.equal(logs.length,7);
+  assert.equal(logs.length,8);
 }finally{console.log=old}
 console.log('PASS growth page pairs, content, discovery, conversion event validation and privacy filters.');
+for(const prefix of ['/','/en/']){
+  const path=prefix+'joudx-deeb/';
+  assert(routes.includes(path));
+  assert(read('llms.txt').includes('https://cinelogic.net'+path));
+  for(const src of ['','case-studies/royal-clean/','case-studies/company-i/','services/ai-video-damascus/','services/learn-ai-video/'])
+    assert(read('.'+prefix+src+'index.html').includes('href="'+path+'"'),prefix+src);
+  const html=read('.'+path+'index.html');
+  const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph'];
+  const [profile,person,org]=graph;
+  assert.equal(profile['@type'],'ProfilePage');
+  assert.equal(profile.mainEntity['@id'],person['@id']);
+  assert.equal(person['@id'],org.founder['@id']);
+  assert.equal(person.worksFor['@id'],org['@id']);
+  assert.equal(profile.hasPart.length,3);
+  for(const work of profile.hasPart) assert(html.includes('href="'+new URL(work.url).pathname+'"'));
+  assert(html.includes('href="'+prefix+'#briefForm"'));
+  assert(html.includes('href="'+prefix+'estimate/"'));
+}
+console.log('PASS bilingual director discovery, conversion routes, film references and profile graph.');

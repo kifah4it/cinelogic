@@ -109,9 +109,10 @@ for (const i of [0,1]) {
       node.areaServed=[{'@type':'City',name:'Damascus'},{'@type':'Country',name:'Syria'}];
       node.provider.alternateName='سينيلوجيك';
       node.provider.address={'@type':'PostalAddress',addressLocality:'Damascus',addressCountry:'SY'};
-      node.provider.founder={'@type':'Person',name:'Joudx Deeb'};
+      node.provider.founder={'@type':'Person','@id':root+'/#founder',name:'Joudx Deeb',url:root+base+'joudx-deeb/'};
       node.subjectOf=['company-i','royal-clean'].map(id=>({'@type':'Article',url:root+base+'case-studies/'+id+'/'}));
     }
+    if(path===learn||path.startsWith('case-studies/'))body+='<div class="growth-links">'+link('joudx-deeb/',t('تعرف على المخرج جودكس ديب','Meet creative director Joudx Deeb'))+'</div>';
     if(path===learn){
       node.author['@id']=root+'/#organization';
       node.image=root+'/assets/videos/fragrance-frame.webp';
@@ -223,7 +224,7 @@ for (const i of [0,1]) {
   const block=`<section id="industries" class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">CINELOGIC</div><h2>${t('اختر قطاعك','Explore your industry')}</h2></div></div><div class="sector-list">${cards}</div><div class="section-head" style="margin-block:36px 18px;align-items:center"><div><h3 style="font-size:clamp(1.4rem,2.4vw,2rem);margin:0">${t('كيف ندرس طلبك؟','How do we approach your brief?')}</h3></div><p>${t('نبدأ بجمهورك والهدف من الإعلان، ثم نختار المشاهد المناسبة. هذان مثالان من أعمالنا.','We start with your audience and the goal of your ad. These two projects show how that shapes the scenes we choose.')}</p></div><div class="sector-list">${examples}</div><div class="entry-tools">${link('services/for-agencies/',t('إنتاج للوكالات','Agency production'))}${link('estimate/',title)}${guide}${link('services/production-guides/',t('دليل إنتاج الإعلانات','Production guides'))}</div></div></section>`;
   let home=fs.readFileSync(file,'utf8');
   if(!home.includes('<!-- industry-links -->'))throw Error('Missing industry slot');
-  fs.writeFileSync(file,home.replace('<!-- reel-proof -->',proof).replace('<!-- industry-links -->',block+motion));
+  fs.writeFileSync(file,home.replace('<div class="founder-signature">','<div class="entry-tools">'+link('joudx-deeb/',t('أعمال جودكس ديب وطريقته في الإخراج','Explore Joudx Deeb’s directing work'))+'</div><div class="founder-signature">').replace('<!-- reel-proof -->',proof).replace('<!-- industry-links -->',block+motion));
   for(const g of [...clients,...services]){
     const isService=services.includes(g);
     const dest='.'+base+(isService?'services/':'projects/')+g.slug+'/index.html';
