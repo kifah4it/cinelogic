@@ -56,6 +56,17 @@ function render(f, en) {
     || matches.find(s => s.works.some(([c, p]) => c === f.client && p === f.project))
     || matches[0] || services.find(s => s.key === 'cinematic');
   const home = en ? '/en/' : '/';
+  // Point the viewer back to the specific directing note for this film.
+  const notes = {
+    'company-i/fragrance-commercial': ['كيف تظهر رائحة العطر في الصورة؟', 'How do you show scent on screen?'],
+    'royal-clean/one-call': ['كيف تبدأ قصة الإعلان بمكالمة؟', 'Why open a cleaning ad with a phone call?'],
+    'al-farah-gourmet/brand-story': ['كيف نروي تاريخ علامة غذائية؟', 'How do you tell the story of a food brand?']
+  };
+  const note = notes[f.client + '/' + f.slug];
+  const profile = home + 'joudx-deeb/';
+  const credit = note || f.client === 'cinelogic'
+    ? `<p class="watch-credit"><a href="${profile}${note ? '#' + f.slug : ''}">${en ? 'Joudx Deeb' : 'جودكس ديب'} · ${note ? note[i] : en ? 'Meet the creative director' : 'تعرف على مخرج سينيلوجيك'}</a></p>` : '';
+  if (credit) graph['@graph'][0].mentions = {'@type':'Person','@id':root + '/#founder',name:'Joudx Deeb',alternateName:'جودكس ديب',url:root + profile};
   const study = ['company-i', 'royal-clean'].includes(f.client)
     ? '<a href="' + home + 'case-studies/' + f.client + '/">' + (en ? 'Explore the case study' : 'اقرأ دراسة الحالة') + '</a>' : '';
   const player = f.localFile
@@ -78,7 +89,7 @@ function render(f, en) {
 <div class="film-next">
 <a class="quote-action" href="${home}#briefForm">${en ? 'Get a quote for a similar film' : 'اطلب عرض سعر لفيلم مشابه'}</a>
 <a href="${home}services/${service.slug}/">${esc(service.heading[lang])}</a>${study}
-</div><p>${esc(description)}</p>${f.production ? `<p class="watch-credit">${esc(f.production[lang])}</p>` : ''}<p><a href="${clientRoute}">${en ? 'Explore the client portfolio' : 'استعرض ملف الأعمال'}</a>${f.youtube ? ` · <a href="https://www.youtube.com/watch?v=${f.youtube}" target="_blank" rel="noopener noreferrer">${en ? 'Watch on YouTube' : 'شاهد على يوتيوب'}</a>` : ''}</p></div>
+</div><p>${esc(description)}</p>${credit}${f.production ? `<p class="watch-credit">${esc(f.production[lang])}</p>` : ''}<p><a href="${clientRoute}">${en ? 'Explore the client portfolio' : 'استعرض ملف الأعمال'}</a>${f.youtube ? ` · <a href="https://www.youtube.com/watch?v=${f.youtube}" target="_blank" rel="noopener noreferrer">${en ? 'Watch on YouTube' : 'شاهد على يوتيوب'}</a>` : ''}</p></div>
 </article></main><footer class="case-wrap watch-footer"><a href="${en ? '/en/#contact' : '/#contact'}">${en ? 'Discuss a project with Cinelogic' : 'ناقش مشروعك مع سينيلوجيك'}</a><p>CINELOGIC · AI FILMMAKING &amp; CREATIVE STUDIO</p></footer>
 <script defer src="/assets/brief.js"></script></body></html>\n`;
 }

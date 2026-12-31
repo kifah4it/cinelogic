@@ -41,7 +41,7 @@ const style=`
 .director section{padding-block:var(--air);border-bottom:1px solid var(--line)}
 .director h2{font-size:clamp(1.74rem,3.1vw,2.6rem);line-height:1.42;margin:4px 0 18px}
 .director section:last-child{border:none}
-.edits{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,32px);margin:28px 0 0}
+.edits li{scroll-margin-top:100px}.edits{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,32px);margin:28px 0 0}
 .edits h3{font-size:1.34rem;margin:6px 0 8px}
 .edits .clip{position:relative;display:block;color:inherit;text-decoration:none}
 .edits .still{display:block;overflow:hidden;position:relative;aspect-ratio:1.5;background:var(--panel);border-radius:9px;margin-bottom:14px}
@@ -99,12 +99,12 @@ for(const en of [false,true]){
     const film=clients.find(c=>c.slug===id).projects.flatMap(p=>p.films).find(f=>f.slug===slug);
     const seconds=meta[film.youtube].durationSeconds;
     const time=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
-    return {brand,market,note,detail,label,time,watch:base+'watch/'+id+'/'+slug+'/',title:film.title[lang],image:'https://i.ytimg.com/vi/'+film.youtube+'/hqdefault.jpg'};
+    return {slug,brand,market,note,detail,label,time,watch:base+'watch/'+id+'/'+slug+'/',title:film.title[lang],image:'https://i.ytimg.com/vi/'+film.youtube+'/hqdefault.jpg'};
   });
   const person={...org.founder,url,jobTitle:role,image:root+portrait,description:bio,worksFor:{'@id':orgId},knowsAbout:['AI filmmaking','Creative direction','Product advertising','Brand storytelling']};
   const schema={'@context':'https://schema.org','@graph':[
     {'@type':'ProfilePage','@id':url+'#profile',url,inLanguage:lang,name:title,description:desc,mainEntity:{'@id':personId},about:{'@id':personId},isPartOf:{'@id':root+'/#website'},breadcrumb:{'@id':url+'#crumbs'},hasPart:work.map(f=>({'@type':'WebPage',url:root+f.watch,name:f.title}))},
-    person,{'@type':'Organization','@id':orgId,name:'Cinelogic',alternateName:'سينيلوجيك',url:root+'/',logo:org.logo,address:org.address,founder:{'@id':personId}},
+    person,{'@type':'Organization','@id':orgId,name:'Cinelogic',alternateName:'سينيلوجيك',url:root+'/',logo:org.logo,sameAs:org.sameAs,address:org.address,founder:{'@id':personId}},
     {'@type':'BreadcrumbList','@id':url+'#crumbs',itemListElement:[{'@type':'ListItem',position:1,name:'Cinelogic',item:root+base},{'@type':'ListItem',position:2,name,item:url}]}
   ]};
   const cta=`<a class="gold" href="${base}#briefForm">${t('ناقش مشروعك مع جودكس','Discuss your project')} <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13L13 3M4 3h9v9"/></svg></a>`;
@@ -136,7 +136,7 @@ for(const en of [false,true]){
 <div><dt>3</dt><dd>${t('دول · سوريا والإمارات وألمانيا','Countries · Syria, UAE and Germany')}</dd></div></dl>
 <section id="films"><p class="k">${t('من أعمال سينيلوجيك','Selected work from Cinelogic')}</p>
 <h2>${t('ثلاثة أفلام، وثلاثة قرارات إخراجية','Three films, three directing choices')}</h2>
-<ul class="edits">${work.map(f=>`<li><a class="clip" href="${f.watch}" aria-label="${escape(t('شاهد ','Watch ')+f.title)}"><span class="still"><img src="${f.image}" loading="lazy" referrerpolicy="no-referrer" width="480" height="360" alt=""><span dir="ltr">▶ ${f.time}</span></span><span class="k">${f.market}</span><h3>${f.brand}</h3></a><p>${f.note}</p><a class="more" href="${base+f.detail}">${f.label}</a></li>`).join('')}</ul>
+<ul class="edits">${work.map(f=>`<li id="${f.slug}"><a class="clip" href="${f.watch}" aria-label="${escape(t('شاهد ','Watch ')+f.title)}"><span class="still"><img src="${f.image}" loading="lazy" referrerpolicy="no-referrer" width="480" height="360" alt=""><span dir="ltr">▶ ${f.time}</span></span><span class="k">${f.market}</span><h3>${f.brand}</h3></a><p>${f.note}</p><a class="more" href="${base+f.detail}">${f.label}</a></li>`).join('')}</ul>
 </section>
 <section class="frame"><div><p class="k">${t('داخل الاستوديو','Inside the studio')}</p><h2>${t('ماذا يتحرك في الكادر؟','What moves in the frame?')}</h2>
 <p>${t('راقب قطرات الماء أولا، ثم شغل اللقطة من جديد وركز على حواف الزجاجة. بهذه الطريقة يراجع جودكس حركة التفاصيل وثبات المنتج قبل اعتماد المشهد.',
