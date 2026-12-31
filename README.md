@@ -15,11 +15,20 @@ Cinelogic is an AI commercial video production studio based in Damascus, serving
 | [مقارنة تكلفة إعلان بالذكاء الاصطناعي والتصوير التقليدي](https://cinelogic.net/ai-vs-traditional-ads/) | [AI production vs. traditional filming](https://cinelogic.net/en/ai-vs-traditional-ads/) |
 | [حاسبة ميزانية الإعلان](https://cinelogic.net/estimate/) | [Free video budget planner](https://cinelogic.net/en/estimate/) |
 
+## Creative direction · الإخراج الإبداعي
+
+[جودكس ديب، مؤسس سينيلوجيك](https://cinelogic.net/joudx-deeb/) · [Joudx Deeb, Creative Director & AI Filmmaker](https://cinelogic.net/en/joudx-deeb/)
+
+Explore directing choices from Damascus, Cologne and Abu Dhabi. The silent motion study shows how to check a product shot for consistency.
+
+- [إنتاج الفيديو بالذكاء الاصطناعي في دمشق](https://cinelogic.net/services/ai-video-damascus/) · [AI video production in Damascus](https://cinelogic.net/en/services/ai-video-damascus/)
+- [تمرين عملي لتحريك صورة منتج](https://cinelogic.net/services/learn-ai-video/) · [Make an AI video from one photo](https://cinelogic.net/en/services/learn-ai-video/)
+
 ## Explore the work
 
 | Project | What to look for | العربية | English |
 | --- | --- | --- | --- |
-| Fly Cham | How a boarding pass launch film and an animated explainer serve different parts of a campaign | [حملة بطاقات الصعود](https://cinelogic.net/case-studies/fly-cham/) | [Campaign breakdown](https://cinelogic.net/en/case-studies/fly-cham/) |
+| Royal Clean | How a service business builds trust through a first meeting, a renovation and a phone call in German | [ثلاثة إعلانات لرويال كلين](https://cinelogic.net/case-studies/royal-clean/) | [Campaign breakdown](https://cinelogic.net/en/case-studies/royal-clean/) |
 | Company I | How camera movement and framing change across four skincare and fragrance films | [أفلام المنتجات](https://cinelogic.net/case-studies/company-i/) | [Product film breakdown](https://cinelogic.net/en/case-studies/company-i/) |
 
 ## Build and verify
