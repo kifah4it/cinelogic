@@ -90,6 +90,13 @@ try{
     assert.equal(row.stage,quote?'quote_handoff':name);
   }
   assert.equal(logs.length,8);
+  for(const placement of ['case','film']){
+    const sample={...event,channel:'hero',event:'sample_click',placement,section:'home',language:'en'};
+    assert.equal((await post(sample)).status,204);
+    assert.equal(logs.at(-1).quote_request,false);
+    for(const patch of [{event:'whatsapp_click'}, {section:'watch'}, {channel:'planner'}, {placement:'brief'}])
+      assert.equal((await post({...sample,...patch})).status,400);
+  }
 }finally{console.log=old}
 console.log('PASS growth page pairs, content, discovery, conversion event validation and privacy filters.');
 for(const prefix of ['/','/en/']){
@@ -106,6 +113,15 @@ for(const prefix of ['/','/en/']){
   assert.equal(person['@id'],org.founder['@id']);
   assert.equal(person.worksFor['@id'],org['@id']);
   assert.equal(profile.hasPart.length,3);
+  for (const host of ['aicreatormap.com','syria-jobs.com']) {
+    const listing=org.sameAs.find(url=>new URL(url).host===host);
+    assert(listing && read('llms.txt').includes(listing));
+  }
+  for (const work of profile.hasPart) {
+    const watch=read('.'+new URL(work.url).pathname+'index.html');
+    const slug=new URL(work.url).pathname.split('/').at(-2);
+    assert(watch.includes('href="'+path+'#'+slug+'"') && html.includes('id="'+slug+'"'));
+  }
   for(const work of profile.hasPart) assert(html.includes('href="'+new URL(work.url).pathname+'"'));
   assert(html.includes('href="'+prefix+'#briefForm"'));
   assert(html.includes('href="'+prefix+'estimate/"'));

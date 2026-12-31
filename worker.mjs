@@ -1,9 +1,9 @@
 // Static pages keep native asset routing. Record only allowlisted funnel categories.
 const fields = {
-  event: ['quote_click','whatsapp_click','email_click','brief_start','brief_ready','planner_click','planner_start','diagnostic'],
+  event: ['sample_click','quote_click','whatsapp_click','email_click','brief_start','brief_ready','planner_click','planner_start','diagnostic'],
   language: ['ar','en'],
   source: ['direct','search','ai','social','video','directory','other','unknown'],
-  placement: ['floating','contact','brief','planner','other'],
+  placement: ['case','film','floating','contact','brief','planner','other'],
   section: ['home','joudx-deeb','estimate','projects','services','watch','case-studies','industries','ai-vs-traditional-ads'],
   channel: ['contact','hero','brief','direct','form','planner','service','watch','film','diagnostic'],
   sector: ['products','real-estate','restaurants','ecommerce','other']
@@ -30,6 +30,9 @@ async function lead(request, url) {
   if (Object.keys(data).length!==Object.keys(fields).length ||
       !Object.entries(fields).every(([k,allowed])=>allowed.includes(data[k]))) return end(400);
   if ((data.event==='diagnostic')!==(data.channel==='diagnostic')) return end(400);
+  const sample = data.event === 'sample_click';
+  if (sample !== ['case','film'].includes(data.placement) ||
+      (sample && (data.section !== 'home' || data.channel !== 'hero'))) return end(400);
   const whatsapp = data.event === 'whatsapp_click';
   if (whatsapp && !['direct','brief','planner'].includes(data.channel)) return end(400);
   if (whatsapp && data.channel === 'planner' && data.section !== 'estimate') return end(400);
