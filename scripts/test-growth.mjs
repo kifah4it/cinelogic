@@ -129,7 +129,7 @@ for(const prefix of ['/','/en/']){
   assert.equal(person['@id'],org.founder['@id']);
   assert.equal(person.worksFor['@id'],org['@id']);
   assert.equal(profile.hasPart.length,3);
-  for (const host of ['aicreatormap.com','syria-jobs.com']) {
+  for (const host of ['aicreatormap.com','syria-jobs.com','www.a1.gallery']) {
     const listing=org.sameAs.find(url=>new URL(url).host===host);
     assert(listing && read('llms.txt').includes(listing));
   }
