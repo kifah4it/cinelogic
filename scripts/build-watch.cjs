@@ -58,6 +58,8 @@ function render(f, en) {
   const home = en ? '/en/' : '/';
   // Point the viewer back to the specific directing note for this film.
   const notes = {
+    'company-i/micellar-ad': ['كيف تميز العبوتين خلال 15 ثانية؟', 'How do you distinguish two products in 15 seconds?'],
+    'royal-clean/after-renovation': ['كيف تعرض خدمة في 30 ثانية؟', 'How do you present a service in 30 seconds?'],
     'company-i/fragrance-commercial': ['كيف تظهر رائحة العطر في الصورة؟', 'How do you show scent on screen?'],
     'royal-clean/one-call': ['كيف تبدأ قصة الإعلان بمكالمة؟', 'Why open a cleaning ad with a phone call?'],
     'al-farah-gourmet/brand-story': ['كيف نروي تاريخ علامة غذائية؟', 'How do you tell the story of a food brand?']

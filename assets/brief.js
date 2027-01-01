@@ -80,12 +80,22 @@
   const planner = document.querySelector('#planner');
   if (planner) {
     const fields = planner.elements;
-    const key = new URLSearchParams(location.search).get('sector');
-    if (key && Array.from(fields.sector.options).some(o => o.value === key)) {
-      fields.sector.value = key;
-      const alt = document.querySelector('a.case-language');
-      if (alt) alt.search = '?sector=' + key;
+    // Only carry public, validated choices between languages. No brief text or budget.
+    const params = new URLSearchParams(location.search);
+    const alt = document.querySelector('a.case-language');
+    for (const name of ['sector','seconds']) {
+      const value = params.get(name);
+      if (value && Array.from(fields[name].options).some(o => o.value === value)) {
+        fields[name].value = value;
+      }
     }
+    function syncAlternate() {
+      if (!alt) return;
+      alt.search = new URLSearchParams({sector:fields.sector.value, seconds:fields.seconds.value});
+      if (location.hash === '#planner') alt.hash = '#planner';
+    }
+    syncAlternate();
+    planner.addEventListener('change',syncAlternate);
     const t = (ar, english) => en ? english : ar;
     const result = planner.querySelector('output');
     const send = planner.querySelector('[data-plan]');

@@ -30,5 +30,34 @@ module.exports = function localize(html, en) {
     output += token;
   }
   if (depth) throw Error('Unbalanced inactive-language markup');
+  // Prioritize the above-fold resources before the structured data and styles.
+  const links = [];
+  output = output.replace(/<link\b[^>]*rel="preload"[^>]*>/g, tag=>{
+    links.push(tag);
+    return '';
+  }).replace(/<meta name="viewport"[^>]*>/, tag=>[tag,...links].join('\n  '));
+  // The build already sets lang, dir, body class and language link. Rewriting
+  // them on startup invalidates the font selection and layout for the page.
+  output = output.replace(/    function syncLanguage\(\) \{[\s\S]*?    syncLanguage\(\);/,`    function syncLink() {
+      langBtn.href = (isEnglish() ? '/' : '/en/') + location.hash;
+    }
+    if (location.hash) syncLink();
+    window.addEventListener('hashchange', syncLink);
+    if (body.dataset.theme === 'cream') syncTheme();`)
+    .replace(/    const getPreference = key => \{[\s\S]*?    \};\s*/, '\n    ')
+    .replace(/<body(?: class="english")?>/, tag=>tag+`<script>try{if(localStorage.getItem('cinelogic-theme')==='cream')document.body.dataset.theme='cream'}catch{}</script>`);
+  // Keep all project links available without JS. Set the initial state of
+  // filters at build time and only change card visibility if it has to change.
+  output = output.replace(/<button class="filter( active)?" data-filter="[^"]+">/g, (tag,active)=>
+    tag.slice(0,-1)+' aria-pressed="'+Boolean(active)+'">')
+    .replace('    updateWorkFilter(allWorks);\n\n    // Accessible totals',`    for (const card of cards.slice(initialWorkCount)) card.hidden = true;
+    if (cards.length > initialWorkCount) workMore.hidden = false;
+
+    // Accessible totals`)
+    .replace('button.textContent = showreel.paused','const nextLabel = showreel.paused')
+    .replace(" : 'إيقاف الخلفية');"," : 'إيقاف الخلفية');\n          if (button.textContent !== nextLabel) button.textContent = nextLabel;");
+  if (output.includes('function syncLanguage') || !output.includes('function syncLink') ||
+      !output.includes('button.textContent !== nextLabel') || !output.includes('cards.slice(initialWorkCount)'))
+    throw Error('Homepage startup markup changed');
   return output;
 };
