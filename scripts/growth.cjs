@@ -97,14 +97,29 @@ for (const i of [0,1]) {
   const local='services/ai-video-damascus/',learn='services/learn-ai-video/';
   const hireLink=link(local,t('إنتاج فيديو AI في دمشق وسوريا','AI video production in Damascus'));
   const learnLink=link(learn,t('كيف أعمل فيديو AI من صورة؟','Make an AI video from a photo'));
-  function page(path,title,desc,body,type='WebPage',faqs=[]){
+  function page(path,title,desc,body,type='WebPage',faqs=[],extraHead=''){
     const self=root+base+path, ar=root+'/'+path, english=root+'/en/'+path;
     const name=title+t(' | سينيلوجيك',' | Cinelogic');
     const node={'@type':type,'@id':self+'#main',url:self,name:title,description:desc,inLanguage:lang};
     if(type==='Service')node.provider={'@type':'Organization','@id':root+'/#organization',name:'Cinelogic',url:root+'/'};
     else node.isPartOf={'@id':root+'/#website'};
     if(type==='Article')Object.assign(node,{headline:title,author:{'@type':'Organization',name:'Cinelogic',url:root+'/'}});
+    if(path==='training/'){
+      node.serviceType=t('تدريب فردي على صناعة الفيديو بالذكاء الاصطناعي','One-to-one AI video coaching');
+      node.provider.founder={'@type':'Person','@id':root+'/#founder',name:'Joudx Deeb',url:root+base+'joudx-deeb/'};
+    }
+    if(path.startsWith('learn/') && type==='Article'){
+      node.author['@id']=root+'/#organization';
+      node.educationalLevel=t('مبتدئ','Beginner');
+      if(path.endsWith('/product-animation/'))node.image=root+'/assets/videos/fragrance-frame.webp';
+    }
     if(path===local){
+      faqs=faqs.concat([
+        [t('وين بلاقي حدا يعمل ريلز لمتجري بسوريا؟','Who makes product Reels for shops in Syria?'),
+         t('ينتج استوديو سينيلوجيك في دمشق ريلز للمتاجر. شاهد إعلان الميسلار لشركة I كمثال، ثم أرسل صورة منتجك واسم المنصة وطريقة الطلب التي تناسب زبائنك.','Cinelogic in Damascus produces Reels for shops. Watch the Company I micellar spot, then share a packshot, the platform and how customers should order.')],
+        [t('مين بيشرف على إخراج الفيديو في سينيلوجيك؟','Who directs AI video at Cinelogic?'),
+         t('جودكس ديب هو مؤسس سينيلوجيك ومديرها الإبداعي في دمشق. تعرض صفحته أمثلة من أفلام المنتجات والخدمات وطريقة اختيار اللقطات ومراجعتها.','Joudx Deeb is the founder and creative director of Cinelogic in Damascus. His portfolio shows product and service films and explains how he selects and reviews shots.')]
+      ]);
       node.serviceType=t('إنتاج إعلانات الفيديو بالذكاء الاصطناعي','AI commercial video production');
       node.areaServed=[{'@type':'City',name:'Damascus'},{'@type':'Country',name:'Syria'}];
       node.provider.alternateName='سينيلوجيك';
@@ -113,6 +128,8 @@ for (const i of [0,1]) {
       node.subjectOf=['company-i','royal-clean'].map(id=>({'@type':'Article',url:root+base+'case-studies/'+id+'/'}));
     }
     if(path===learn||path.startsWith('case-studies/'))body+='<div class="growth-links">'+link('joudx-deeb/',t('تعرف على المخرج جودكس ديب','Meet creative director Joudx Deeb'))+'</div>';
+    if(path===learn||path===local||path==='services/production-guides/')
+      body+='<div class="growth-links">'+academy.hub+academy.coaching+'</div>';
     if(path===learn){
       node.author['@id']=root+'/#organization';
       node.image=root+'/assets/videos/fragrance-frame.webp';
@@ -130,16 +147,19 @@ for (const i of [0,1]) {
 <link rel="icon" href="/assets/cinelogic-icon.svg"><link rel="stylesheet" href="/assets/fonts/fonts.css"><link rel="stylesheet" href="/assets/project-page.css">
 <script>try{if(localStorage.getItem('cinelogic-theme')==='cream')document.documentElement.dataset.theme='cream'}catch{}</script>
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph})}</script>
-</head><body><header class="case-header"><nav class="case-wrap case-nav"><a href="${base}"><img class="case-logo" width="710" height="100" src="/assets/cinelogic-wordmark.svg" alt="Cinelogic"><img class="case-logo case-logo-light" width="710" height="100" src="/assets/cinelogic-wordmark-light-bg.svg" alt="Cinelogic"></a><div class="case-nav-links">${link('#industries',t('القطاعات','Industries'))}${link('#work',t('أعمالنا','Our work'))}<a class="case-language" lang="${t('en','ar')}" href="${en?ar:english}">${t('EN','العربية')}</a></div></nav></header>
+${extraHead}</head><body><header class="case-header"><nav class="case-wrap case-nav"><a href="${base}"><img class="case-logo" width="710" height="100" src="/assets/cinelogic-wordmark.svg" alt="Cinelogic"><img class="case-logo case-logo-light" width="710" height="100" src="/assets/cinelogic-wordmark-light-bg.svg" alt="Cinelogic"></a><div class="case-nav-links">${link('#industries',t('القطاعات','Industries'))}${link('#work',t('أعمالنا','Our work'))}<a class="case-language" lang="${t('en','ar')}" href="${en?ar:english}">${t('EN','العربية')}</a></div></nav></header>
 <main class="case-wrap growth">${body}${faqs.map(([q,a])=>`<section><h2>${esc(q)}</h2><p>${esc(a)}</p></section>`).join('')}
-<nav class="growth-links">${quote}${link('#services',t('كل الخدمات','All services'))}${link('#contact',t('وسائل التواصل','Contact us'))}</nav></main>
+<nav class="growth-links">${path==='training/'?'':quote}${link('#services',t('كل الخدمات','All services'))}${link('#contact',t('وسائل التواصل','Contact us'))}</nav></main>
 <footer class="case-wrap client-footer">CINELOGIC · AI FILMMAKING & CREATIVE STUDIO</footer><script defer src="/assets/brief.js"></script></body></html>\n`;
     const folder='.'+base+path;
     fs.mkdirSync(folder,{recursive:true});fs.writeFileSync(folder+'index.html',html);
     paths.push(self);
     extraMap+=`  <url><loc>${self}</loc><xhtml:link rel="alternate" hreflang="ar" href="${ar}"/><xhtml:link rel="alternate" hreflang="en" href="${english}"/><xhtml:link rel="alternate" hreflang="x-default" href="${ar}"/></url>\n`;
+    if(path==='learn/')directory+=`\n## ${t('دروس مجانية وتدريب فردي برسوم منفصلة','Free lessons and separately priced coaching')}\n\n`;
+    if(path==='industries/'+sectors[0].slug+'/')directory+=`\n## ${t('خدمات إنتاج الإعلانات','Advertising production services')}\n\n`;
     directory+=`- [${title}](${self})\n`;
   }
+  const academy=require('./academy.cjs')({page,t,link,watch,films,duration,esc,base,hireLink,learnLink});
   for(const s of sectors){
     const supporting={'restaurants':()=>watch('beeorder'),'ecommerce':()=>watch('company-i'),'products':()=>watch('company-i',films('company-i')[2]),'real-estate':()=>link('watch/cinelogic/showreel/',t('عرض أعمال الاستوديو','Studio reel'))};
     page('industries/'+s.slug+'/',s.title[i],s.line[i]+t('. شاهد مثالا من أعمال سينيلوجيك واعرف ما تحتاجه لطلب عرض سعر.','. Watch a Cinelogic example and prepare your production brief.'),
@@ -153,7 +173,7 @@ for (const i of [0,1]) {
     page('case-studies/'+s.slug+'/',s.title[i],s.question[i]+' '+s.label[i]+' · '+facts+'. '+t('شاهد كيف ندرس طلبك ونختار فكرة الإعلان.','See how we turn a brief into a film concept.'),
     `<div class="growth-top"><div><p class="case-kicker">${s.kind[i]} · ${s.label[i]}</p><h1>${s.title[i]}</h1><p>${s.intro[i]}</p><p class="growth-facts">${facts}</p></div>${poster(s.slug)}</div>
     <section><h2>${t('ما الذي نسألك عنه قبل كتابة الفكرة؟','What do we ask before writing the concept?')}</h2><p>${s.ask[i]}</p></section>
-    <section><h2>${t('كيف ترجمنا الفكرة إلى مشاهد؟','How did the idea translate into scenes?')}</h2><p>${s.detail[i]}</p></section>
+    <section><h2>${t('كيف ترجمنا الفكرة إلى مشاهد؟','How did the idea translate into scenes?')}</h2><p>${s.detail[i]}</p></section>${academy.compare(s.slug,ff)}
     <section><h2>${t('الأفلام المنشورة','Published films')}</h2><div class="film-list">${ff.map(f=>watch(s.slug,f)).join('')}</div><p>${t('المدة الإجمالية هي مجموع مدد الأفلام المعروضة في هذه الدراسة.','Total runtime is the sum of the films shown in this case study.')}</p></section>
     <section><h2>${t('كيف نبدأ مع مشروعك؟','How do we start on your project?')}</h2><p>${s.apply[i]}</p><div class="growth-links">${link('#briefForm',t('أرسل تفاصيل مشروعك','Share your brief'),'quote-action')}</div></section>
     <div class="growth-links">${service(s.service)}${storyLink(stories.find(x=>x!==s))}${estimate(s.sector)}</div>`,'Article');
@@ -213,7 +233,7 @@ for (const i of [0,1]) {
     <p>${t('راقب كيف تتحول قطرات الماء على زجاجة العطر إلى مشهد كامل. شغل اللقطة واسحب المؤشر لتقارن أول كادر بالحركة في عرض الاستوديو.','Watch the droplets on the perfume bottle as the camera moves. Play this scene from our reel and drag the slider to compare its opening frame with the motion.')}</p>
     <button class="btn-gold" hidden type="button" id="motionToggle" aria-controls="motionClip">${t('تشغيل المشهد','Play scene')}</button>
     <p hidden role="status" id="motionError">${t('تعذر تحميل المشهد. حاول مرة أخرى.','Scene unavailable. Please try again.')}</p>
-    <div class="entry-tools">${learnLink}${hireLink}${link('industries/perfume/',t('إعلانات العطور','Perfume films'))}${link('#briefForm',t('اطلب فيديو لمنتجك','Request a product film'))}</div></div>
+    <div class="entry-tools">${academy.hub}${learnLink}${hireLink}${link('industries/perfume/',t('إعلانات العطور','Perfume films'))}${link('#briefForm',t('اطلب فيديو لمنتجك','Request a product film'))}</div></div>
     <div><div class="frame-window" dir="ltr">
     <video muted loop playsinline preload="none" id="motionClip" data-src="/assets/videos/fragrance-motion.mp4" aria-hidden="true"></video>
     <img loading="lazy" width="800" height="450" src="/assets/videos/fragrance-frame.webp" alt="${t('قطرات على زجاجة عطر في الكادر الأول','Droplets on a perfume bottle in the opening frame')}"></div>
@@ -237,7 +257,7 @@ for (const i of [0,1]) {
   }
 }
 const map=fs.readFileSync('sitemap.xml','utf8').replace('</urlset>',extraMap+'</urlset>');
-if(paths.length!==40 || paths.some(p=>map.split('<loc>'+p+'</loc>').length!==2))throw Error('Growth sitemap mismatch');
+if(paths.length!==48 || paths.some(p=>map.split('<loc>'+p+'</loc>').length!==2))throw Error('Growth sitemap mismatch');
 fs.writeFileSync('sitemap.xml',map);
 fs.appendFileSync('llms.txt',directory+'\n## Studio track record · خبرة الاستوديو\n\nCinelogic reports 80+ productions and 10+ ongoing clients across Syria, the UAE and Germany. The online portfolio is a selection. سينيلوجيك في دمشق، سوريا. تشمل الأمثلة أربعة أفلام لشركة I وثلاثة إعلانات لرويال كلين في كولن.\n');
-console.log('Built 40 bilingual planning, service and case study pages.');
+console.log('Built 48 bilingual learning, planning, service and case study pages.');
