@@ -25,9 +25,13 @@
     }
     let ref;
     try { if (document.referrer) ref = new URL(document.referrer); } catch {}
-    const tag = new URLSearchParams(location.search).get('utm_source');
+    const query = new URLSearchParams(location.search);
+    const tag = query.get('utm_source');
+    // A1 uses rel=noreferrer and appends ?ref=a1.gallery. Keep only the category.
+    const directory = sources.directory.includes((query.get('ref') || '').toLowerCase());
     const current = tag ? classify(tag) || 'other' :
-      ref && ref.origin !== location.origin ? classify(ref.hostname) || 'other' : null;
+      ref && ref.origin !== location.origin ? classify(ref.hostname) || 'other' :
+      directory ? 'directory' : null;
     try {
       const saved = sessionStorage.getItem(key);
       if (current) sessionStorage.setItem(key, current);
