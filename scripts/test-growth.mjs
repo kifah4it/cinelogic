@@ -128,7 +128,18 @@ for(const prefix of ['/','/en/']){
   assert.equal(profile.mainEntity['@id'],person['@id']);
   assert.equal(person['@id'],org.founder['@id']);
   assert.equal(person.worksFor['@id'],org['@id']);
-  assert.equal(profile.hasPart.length,3);
+  assert.equal(profile.hasPart.length,5);
+  assert.equal(new Set(profile.hasPart.map(f=>f.url)).size,5);
+  for(const lesson of ['product-animation','character-consistency'])
+    assert(html.includes('href="'+prefix+'learn/'+lesson+'/"'));
+  for (const [slug,sector,seconds] of [['micellar-ad','products',15],['after-renovation','other',30]]) {
+    const current=profile.hasPart.find(f=>f.url.endsWith('/'+slug+'/'));
+    const filmPage=read('.'+new URL(current.url).pathname+'index.html');
+    const media=JSON.parse(filmPage.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find(n=>n['@type']==='VideoObject');
+    assert.equal(media.duration,'PT0M'+seconds+'S');
+    const card=html.split('<article id="'+slug+'">')[1].split('</article>')[0];
+    assert(card.includes('href="'+prefix+'estimate/?sector='+sector+'&amp;seconds='+seconds+'#planner"'));
+  }
   for (const host of ['aicreatormap.com','syria-jobs.com','www.a1.gallery']) {
     const listing=org.sameAs.find(url=>new URL(url).host===host);
     assert(listing && read('llms.txt').includes(listing));

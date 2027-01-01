@@ -52,6 +52,12 @@ const style=`
 .frame{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(22px,5vw,64px);align-items:center}
 .frame video{display:block;max-width:100%;height:auto;border-radius:10px;background:#181818}
 .frame figcaption{font-size:.9rem;margin-top:10px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,26px);margin-top:24px}
+.choices article{padding:clamp(18px,3vw,30px);border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.choices article{scroll-margin-top:90px}.choices h3{font-size:1.4rem;line-height:1.5;margin:6px 0 12px}
+.choices .act{gap:8px 18px}
+.choices a{line-height:1.55}
+@media(max-width:760px){.choices{grid-template-columns:minmax(0,1fr)}}
 .director .brief p{max-width:68ch}
 @media(max-width:760px){
 .bio,.edits,.frame{grid-template-columns:minmax(0,1fr)}
@@ -101,9 +107,29 @@ for(const en of [false,true]){
     const time=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
     return {slug,brand,market,note,detail,label,time,watch:base+'watch/'+id+'/'+slug+'/',title:film.title[lang],image:'https://i.ytimg.com/vi/'+film.youtube+'/hqdefault.jpg'};
   });
+  // Offer planning examples with the same running time as each published film.
+  const examples=[
+    ['company-i','micellar-ad','products',t('شركة I · منتجات العناية','Company I · Skin care'),
+      t('شو بيميز المنتج؟','What makes the product stand out?'),
+      t('جرب توقف إعلان الميسلار والتونر عند أول ظهور للعبوتين. هل تقدر تميز كل منتج من لونه واسمه على شاشة الموبايل؟',
+        'Pause the micellar water and toner ad when the two bottles appear. Can you tell them apart by colour and name on a phone?')],
+    ['royal-clean','after-renovation','other',t('رويال كلين · خدمات التنظيف','Royal Clean · Cleaning services'),
+      t('إمتى بيحتاجك الزبون؟','When does a customer need you?'),
+      t('في الفترة بين انتهاء الترميم والانتقال للبيت، شو لازم يتنظف؟ راقب كيف يربط الإعلان خدمة رويال كلين بموعد السكن.',
+        'Renovation is over and move-in day is close. What still needs cleaning? Watch how Royal Clean connects the service to that deadline.')]
+  ].map(([id,slug,sector,brand,question,note])=>{
+    const film=clients.find(c=>c.slug===id).projects.flatMap(p=>p.films).find(f=>f.slug===slug);
+    const seconds=meta[film.youtube].durationSeconds;
+    const watch=base+'watch/'+id+'/'+slug+'/';
+    assert(fs.existsSync('.'+watch+'index.html'));
+    const options=read('.'+base+'estimate/index.html').match(/<select name="seconds">([\s\S]*?)<\/select>/)[1];
+    assert(options.includes('value="'+seconds+'"'), 'Missing budget planner duration');
+    return {slug,brand,question,note,watch,title:film.title[lang],length:seconds+t(' ثانية',' sec'),
+      plan:base+'estimate/?sector='+sector+'&amp;seconds='+seconds+'#planner'};
+  });
   const person={...org.founder,url,jobTitle:role,image:root+portrait,description:bio,worksFor:{'@id':orgId},knowsAbout:['AI filmmaking','Creative direction','Product advertising','Brand storytelling']};
   const schema={'@context':'https://schema.org','@graph':[
-    {'@type':'ProfilePage','@id':url+'#profile',url,inLanguage:lang,name:title,description:desc,mainEntity:{'@id':personId},about:{'@id':personId},isPartOf:{'@id':root+'/#website'},breadcrumb:{'@id':url+'#crumbs'},hasPart:work.map(f=>({'@type':'WebPage',url:root+f.watch,name:f.title}))},
+    {'@type':'ProfilePage','@id':url+'#profile',url,inLanguage:lang,name:title,description:desc,mainEntity:{'@id':personId},about:{'@id':personId},isPartOf:{'@id':root+'/#website'},breadcrumb:{'@id':url+'#crumbs'},hasPart:[...work,...examples].map(f=>({'@type':'WebPage',url:root+f.watch,name:f.title}))},
     person,{'@type':'Organization','@id':orgId,name:'Cinelogic',alternateName:'سينيلوجيك',url:root+'/',logo:org.logo,sameAs:org.sameAs,address:org.address,founder:{'@id':personId}},
     {'@type':'BreadcrumbList','@id':url+'#crumbs',itemListElement:[{'@type':'ListItem',position:1,name:'Cinelogic',item:root+base},{'@type':'ListItem',position:2,name,item:url}]}
   ]};
@@ -138,10 +164,19 @@ for(const en of [false,true]){
 <h2>${t('ثلاثة أفلام، وثلاثة قرارات إخراجية','Three films, three directing choices')}</h2>
 <ul class="edits">${work.map(f=>`<li id="${f.slug}"><a class="clip" href="${f.watch}" aria-label="${escape(t('شاهد ','Watch ')+f.title)}"><span class="still"><img src="${f.image}" loading="lazy" referrerpolicy="no-referrer" width="480" height="360" alt=""><span dir="ltr">▶ ${f.time}</span></span><span class="k">${f.market}</span><h3>${f.brand}</h3></a><p>${f.note}</p><a class="more" href="${base+f.detail}">${f.label}</a></li>`).join('')}</ul>
 </section>
+<section id="duration" aria-labelledby="pick-length">
+<p class="k">${t('من الفكرة إلى الميزانية','From concept to budget')}</p>
+<h2 id="pick-length">${t('إعلان 15 أو 30 ثانية؟','Should your ad run for 15 or 30 seconds?')}</h2>
+<p>${t('إذا عندك ميزة واحدة بتبين من أول لقطة، جرب 15 ثانية. إذا بدك توضح مشكلة الزبون وكيف بتنحل، ابدأ بنصف دقيقة. شاهد المثال الأقرب لمشروعك وافتح الحاسبة بنفس المدة.',
+'Try 15 seconds for one feature you can show in a single shot. Allow 30 seconds to introduce a customer’s problem and show the solution. Watch an example, then open the planner with its running time selected.')}</p>
+<div class="choices">${examples.map(e=>`<article id="${e.slug}"><p class="k">${e.brand}</p><h3>${e.question}</h3><p>${e.note}</p>
+<div class="act"><a href="${e.watch}">${t('شاهد الإعلان','Watch ad')} · ${e.length}</a><a class="gold" href="${e.plan}">${t('خطط لإعلان','Plan a spot')} · ${e.length}</a></div></article>`).join('')}</div>
+</section>
 <section class="frame"><div><p class="k">${t('داخل الاستوديو','Inside the studio')}</p><h2>${t('ماذا يتحرك في الكادر؟','What moves in the frame?')}</h2>
 <p>${t('راقب قطرات الماء أولا، ثم شغل اللقطة من جديد وركز على حواف الزجاجة. بهذه الطريقة يراجع جودكس حركة التفاصيل وثبات المنتج قبل اعتماد المشهد.',
 'Follow the water droplets first. Replay the shot and watch the edges of the bottle. This is how Joudx checks small movements and product consistency before approving a shot.')}</p>
-<a class="more" href="${base}services/learn-ai-video/">${t('جرب التمرين على صورة من عندك','Try the exercise with your own photo')}</a>
+<div class="act"><a href="${base}learn/product-animation/">${t('جرب تحريك المنتج خطوة بخطوة','Try the product animation lesson')}</a>
+<a href="${base}learn/character-consistency/">${t('تعلم تثبيت الشخصية بين اللقطات','Keep characters consistent across shots')}</a></div>
 <div class="act"><a href="${base}learn/">${t('دروس صناعة فيديو AI','AI video lessons')}</a><a href="${base}training/">${t('تدريب خاص مع جودكس ديب','Private coaching with Joudx Deeb')}</a></div></div>
 <figure><video controls muted playsinline preload="none" width="800" height="450" poster="/assets/videos/fragrance-frame.webp" src="/assets/videos/fragrance-motion.mp4" aria-label="${t('تمرين صامت لحركة الماء على الزجاج','Silent study of water on glass')}"></video>
 <figcaption>${t('تجربة حركة من سينيلوجيك · لقطة صامتة','Cinelogic motion study · Silent shot')}</figcaption></figure></section>

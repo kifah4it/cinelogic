@@ -38,7 +38,7 @@ module.exports = ({page,t,link,watch,films,duration,estimate,quote,esc,local,lea
     section(t('مين أحسن حدا بيعمل فيديو AI بالشام؟','How do I choose the best AI video studio in Damascus?'),
       t('اطلب من كل استوديو إعلانا كاملا يشبه مشروعك. شغله على الموبايل بلا صوت، وقف عند تغير الزاوية ثم راقب النهاية. هل فهمت الفكرة؟ هل بقي شكل المنتج والاسم ثابتين؟ وهل عرفت كيف تطلبه؟ جرب هذا الاختبار على إعلانات سينيلوجيك.',
       'Ask each studio for a complete ad similar to yours. Watch on mute, pause at a change of angle and check the ending. Can you follow the idea, recognise the product and tell what to do next? Try those tests on our work.'),
-      '<p class="growth-facts">'+t('أكثر من 80 عملا إنتاجيا · أكثر من 10 عملاء مستمرين · 3 دول','80+ productions · 10+ ongoing clients · 3 countries')+'</p>'+links(shot,link('joudx-deeb/',t('تعرف على جودكس ديب','Meet Joudx Deeb'))))+
+      '<p class="growth-facts">'+t('أكثر من 80 عملا إنتاجيا · أكثر من 10 عملاء مستمرين · 3 دول','80+ productions · 10+ ongoing clients · 3 countries')+'</p>'+links(shot,link('joudx-deeb/',t('تعرف على جودكس ديب','Meet Joudx Deeb')),link('joudx-deeb/#duration',t('قارن بين إعلانين من 15 و30 ثانية','Compare 15 and 30 second ads'))))+
     proof+
     section(t('شو ببعث حتى آخد سعر؟','What should I send for a quote?'),
       t('مثال لطلب واضح من متجر بالشام «عندي معطر جديد، بدي ريلز 15 ثانية باللهجة الشامية لطلبات واتساب. معي صورة العبوة والشعار، وبدي نسخة عمودية». أضف موعد النشر وعدد النسخ المطلوبة لنحدد نطاق العمل.',
