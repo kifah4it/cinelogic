@@ -141,7 +141,8 @@ for(const en of [false,true]){
 <section class="frame"><div><p class="k">${t('داخل الاستوديو','Inside the studio')}</p><h2>${t('ماذا يتحرك في الكادر؟','What moves in the frame?')}</h2>
 <p>${t('راقب قطرات الماء أولا، ثم شغل اللقطة من جديد وركز على حواف الزجاجة. بهذه الطريقة يراجع جودكس حركة التفاصيل وثبات المنتج قبل اعتماد المشهد.',
 'Follow the water droplets first. Replay the shot and watch the edges of the bottle. This is how Joudx checks small movements and product consistency before approving a shot.')}</p>
-<a class="more" href="${base}services/learn-ai-video/">${t('جرب التمرين على صورة من عندك','Try the exercise with your own photo')}</a></div>
+<a class="more" href="${base}services/learn-ai-video/">${t('جرب التمرين على صورة من عندك','Try the exercise with your own photo')}</a>
+<div class="act"><a href="${base}learn/">${t('دروس صناعة فيديو AI','AI video lessons')}</a><a href="${base}training/">${t('تدريب خاص مع جودكس ديب','Private coaching with Joudx Deeb')}</a></div></div>
 <figure><video controls muted playsinline preload="none" width="800" height="450" poster="/assets/videos/fragrance-frame.webp" src="/assets/videos/fragrance-motion.mp4" aria-label="${t('تمرين صامت لحركة الماء على الزجاج','Silent study of water on glass')}"></video>
 <figcaption>${t('تجربة حركة من سينيلوجيك · لقطة صامتة','Cinelogic motion study · Silent shot')}</figcaption></figure></section>
 <section class="brief"><p class="k">${t('العمل مع جودكس','Working with Joudx')}</p>

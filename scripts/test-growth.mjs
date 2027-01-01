@@ -4,8 +4,8 @@ import worker from '../worker.mjs';
 const read=p=>readFileSync(p,'utf8');
 const routes=[...read('sitemap.xml').matchAll(/<loc>https:\/\/cinelogic\.net(\/[^<]*)<\/loc>/g)].map(m=>m[1]);
 assert.equal(new Set(routes).size,routes.length);
-const newPages=routes.filter(p=>/\/(industries|case-studies|estimate|ai-vs-traditional-ads|services\/(?:ai-video-damascus|learn-ai-video|for-agencies|production-guides|ad-duration-cost|product-continuity|uae|saudi-arabia|germany))\//.test(p));
-assert.equal(newPages.length,40);
+const newPages=routes.filter(p=>/\/(learn|training|industries|case-studies|estimate|ai-vs-traditional-ads|services\/(?:ai-video-damascus|learn-ai-video|for-agencies|production-guides|ad-duration-cost|product-continuity|uae|saudi-arabia|germany))\//.test(p));
+assert.equal(newPages.length,48);
 for(const route of newPages){
   const html=read('.'+route+'index.html');
   const en=route.startsWith('/en/');
@@ -29,10 +29,25 @@ for(const route of newPages){
     if(local)assert.equal(graph[0].provider.address.addressLocality,'Damascus');
     for(const path of [prefix,prefix+'services/production-guides/'])assert(read('.'+path+'index.html').includes('href="'+route+'"'));
     const questions=graph.find(n=>n['@type']==='FAQPage').mainEntity;
-    assert.equal(questions.length,3);
+    assert.equal(questions.length,local?5:3);
     for(const q of questions)assert(html.includes('<h2>'+q.name+'</h2><p>'+q.acceptedAnswer.text+'</p>'));
     assert(html.includes('href="'+prefix+'watch/company-i/micellar-ad/"'));
     assert(html.includes('href="'+prefix+'#briefForm"'));
+  }
+  if(/\/(learn|training)\//.test(route)){
+    const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph'];
+    const questions=graph.find(n=>n['@type']==='FAQPage').mainEntity;
+    assert.equal(questions.length,2);
+    for(const q of questions)assert(html.split('<main')[1].includes('<h2>'+q.name+'</h2><p>'+q.acceptedAnswer.text+'</p>'));
+    assert(read('.'+prefix+'learn/index.html').includes('href="'+route+'"') || route===prefix+'learn/');
+    if(route.endsWith('/training/')){
+      assert.equal(graph[0].provider.founder.name,'Joudx Deeb');
+      assert.equal(html.match(/https:\/\/wa\.me\/963994412211\?text=/g).length,3);
+      assert(!html.includes('#briefForm')&&!html.includes('$35'));
+    } else {
+      assert(html.includes('href="'+prefix+'training/"'));
+      if(route.endsWith('/product-animation/'))assert.equal(html.match(/data-cue="/g).length,3);
+    }
   }
   if(route.endsWith('/ai-vs-traditional-ads/')){
     assert.equal(html.match(/class="compare-summary">([^<]+)/)[1].trim().split(/\s+/).length,50);
@@ -80,6 +95,7 @@ try{
   for (const [name,channel,section,quote] of [
     ['whatsapp_click','direct','home',false],['brief_ready','form','home',false],
     ['whatsapp_click','brief','home',true],['whatsapp_click','planner','estimate',true],
+    ['whatsapp_click','direct','training',false],['quote_click','contact','learn',false],
     ['quote_click','contact','joudx-deeb',false],['quote_click','hero','home',false],['diagnostic','diagnostic','home',false]
   ]) {
     const payload={...event,event:name,channel,section,source:'ai',placement:'other'};
@@ -87,9 +103,9 @@ try{
     const row=logs.at(-1);
     assert.equal(row.message,name==='diagnostic'?'cinelogic_test':'cinelogic_funnel');
     assert.equal(row.quote_request,quote);
-    assert.equal(row.stage,quote?'quote_handoff':name);
+    assert.equal(row.stage,quote?'quote_handoff':section==='training'?'training_interest':name);
   }
-  assert.equal(logs.length,8);
+  assert.equal(logs.length,10);
   for(const placement of ['case','film']){
     const sample={...event,channel:'hero',event:'sample_click',placement,section:'home',language:'en'};
     assert.equal((await post(sample)).status,204);

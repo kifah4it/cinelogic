@@ -8,7 +8,7 @@
     ai: ['chatgpt.com','chat.openai.com','gemini.google.com','perplexity.ai','claude.ai','copilot.microsoft.com'],
     social: ['instagram.com','facebook.com','linkedin.com','tiktok.com','threads.net','x.com'],
     video: ['youtube.com','youtu.be','vimeo.com','player.vimeo.com'],
-    directory: ['syria-jobs.com','stork.ai','studiolist.co','studiorank.ai','aicreatormap.com','studioindex.ai','digitalmarketingsupermarket.com','justadesignlist.com','syriancompaniesdirectory.com','ksalinks.net','designmunk.com']
+    directory: ['syria-jobs.com','stork.ai','studiolist.co','studiorank.ai','aicreatormap.com','studioindex.ai','digitalmarketingsupermarket.com','justadesignlist.com','syriancompaniesdirectory.com','ksalinks.net','designmunk.com','aifilmmakersdirectory.com','agencygallery.com','syriadir.com','mawthuq.sy','uidiscovery.com','a1.gallery']
   };
   function classify(value) {
     const host = value.toLowerCase().replace(/^(www|m|l|lm)\./,'');
@@ -118,6 +118,41 @@
     planner.addEventListener('input',()=>track('planner_start','planner'),{once:true});
     recalculate();
     planner.hidden=false;
+  }
+  const cues=document.querySelector('.cues');
+  const lesson=document.querySelector('#lesson-clip');
+  if(cues && lesson){
+    const note=document.querySelector('#cue-note');
+    let selected;
+    const clear=()=>cues.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));
+    const seek=()=>{
+      if(!selected || !Number.isFinite(lesson.duration))return;
+      lesson.pause();
+      lesson.currentTime=Math.max(0,lesson.duration-.05)*Number(selected.dataset.cue);
+      clear();
+      selected.setAttribute('aria-pressed','true');
+      note.textContent=selected.textContent+' · '+lesson.currentTime.toFixed(1)+(en?' s':' ثانية');
+      selected=null;
+    };
+    lesson.addEventListener('loadedmetadata',seek);
+    lesson.addEventListener('play',()=>{clear();selected=null;note.textContent=''});
+    lesson.addEventListener('seeked',()=>{
+      const btn=cues.querySelector('[aria-pressed=true]');
+      if(btn && Math.abs(lesson.currentTime-(lesson.duration-.05)*Number(btn.dataset.cue))>.08){
+        clear();note.textContent='';
+      }
+    });
+    lesson.addEventListener('error',()=>{note.textContent=en?'Clip unavailable. Try the player again.':'تعذر تحميل المشهد. جرب تشغيل الفيديو من جديد.'});
+    cues.addEventListener('click',event=>{
+      const btn=event.target.closest('[data-cue]');
+      if(!btn)return;
+      selected=btn;
+      if(lesson.readyState<1){
+        note.textContent=en?'Loading the shot…':'جار تحميل اللقطة…';
+        lesson.preload='auto';lesson.load();
+      } else seek();
+    });
+    cues.hidden=false;
   }
   if (!form) return;
   const clip = document.getElementById('motionClip');

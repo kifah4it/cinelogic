@@ -4,7 +4,7 @@ const fields = {
   language: ['ar','en'],
   source: ['direct','search','ai','social','video','directory','other','unknown'],
   placement: ['case','film','floating','contact','brief','planner','other'],
-  section: ['home','joudx-deeb','estimate','projects','services','watch','case-studies','industries','ai-vs-traditional-ads'],
+  section: ['learn','training','home','joudx-deeb','estimate','projects','services','watch','case-studies','industries','ai-vs-traditional-ads'],
   channel: ['contact','hero','brief','direct','form','planner','service','watch','film','diagnostic'],
   sector: ['products','real-estate','restaurants','ecommerce','other']
 };
@@ -39,7 +39,8 @@ async function lead(request, url) {
   if (whatsapp && data.channel === 'brief' && data.section !== 'home') return end(400);
   // Count a prepared quote opening WhatsApp as a subset of all WhatsApp clicks.
   const quote_request = whatsapp && data.channel !== 'direct';
-  const stage = quote_request ? 'quote_handoff' : data.event;
+  const stage = quote_request ? 'quote_handoff' :
+    whatsapp && data.section==='training' ? 'training_interest' : data.event;
   console.log({message:data.event==='diagnostic'?'cinelogic_test':'cinelogic_funnel',...data,stage,quote_request});
   return end(204);
 }
