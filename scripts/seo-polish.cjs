@@ -11,6 +11,7 @@ const lines = [
   '> Cinelogic is an AI-assisted commercial and video production studio based in Damascus, Syria, founded by Joudx Deeb. The studio develops concepts and scripts, directs films, edits video and produces sound for brands and agencies. سينيلوجيك استوديو لإنتاج الإعلانات وأفلام المنتجات والشركات بالذكاء الاصطناعي في دمشق، أسسه جودكس ديب.',
   '', '## Studio', pair('', 'الاستوديو', 'Studio'), pair('joudx-deeb/', 'جودكس ديب، مؤسس سينيلوجيك', 'Joudx Deeb, Creative Director & AI Filmmaker'),
   pair('#process', 'مراحل الإنتاج', 'Production process'),
+  '- [A1 Gallery · Cinelogic](https://www.a1.gallery/@cinelogic)',
   '- [AI Creator Map · Cinelogic](https://aicreatormap.com/en/studios/cinelogic)',
   '- [دليل الشركات السوري · سينيلوجيك](https://syria-jobs.com/سينيلوجيك-cinelogic/)',
   '', '## Services', ...services.map(s => pair('services/'+s.slug+'/', s.heading.ar, s.heading.en)),
